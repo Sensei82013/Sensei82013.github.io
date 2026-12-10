@@ -15,7 +15,7 @@
 }
 .home-tesla { padding-top: .8rem; align-items: start; }
 .home-tesla .home-copy { padding-top: 1.6rem; }
-.home-tesla img { justify-self: center; width: auto; max-height: 33.5rem; }
+.home-tesla img { --image-max-height: 33.5rem; justify-self: center; }
 .home-flyback {
   display: grid;
   grid-template-columns: 4fr 5fr 3fr;
@@ -29,10 +29,10 @@
 .home-story .home-copy { max-width: 68ch; margin-inline: auto; }
 .racing-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: center; }
 .racing-images img:first-child { grid-row: span 2; }
-.home-extruder > img { width: auto; max-height: 16rem; justify-self: center; }
+.home-extruder > img { --image-max-height: 16rem; justify-self: center; }
 .extruder-images { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: center; }
 .home-extruder > p { grid-column: 1 / -1; }
-.home-reflow img, .home-photography img { width: auto; max-height: 26rem; justify-self: center; }
+.home-reflow img, .home-photography img { --image-max-height: 26rem; justify-self: center; }
 .home-projects { text-align: center; padding-top: 1.25rem; }
 
 @media (max-width: 850px) {
@@ -44,6 +44,6 @@
   .home-section { padding-block: 1.5rem; }
   .home-tesla, .home-extruder, .home-reflow, .home-photography, .home-flyback, .racing-images { grid-template-columns: minmax(0, 1fr); }
   .home-tesla .home-copy { grid-row: 1; padding-top: 0; }
-  .home-tesla img { max-height: 20rem; }
+  .home-tesla img { --image-max-height: 20rem; }
   .racing-images img:first-child { grid-row: auto; }
 }
