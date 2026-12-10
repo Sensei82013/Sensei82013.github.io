@@ -10,36 +10,48 @@
   <link rel="stylesheet" href="./project.css">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
+  <script src="../../site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="connect-bar"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">Let's connect!<span aria-hidden="true">➡</span></a></div>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="header-inner">
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
       <a class="brand" href="../../">Tobi Spitz</a>
-      <nav class="nav" aria-label="Main">
-        <a href="../../projects/" aria-current="true">Projects</a>
+      <nav id="main-nav" class="nav" aria-label="Main">
+        <div class="nav-projects">
+          <a href="../../projects/" aria-current="true">Projects</a>
+          <details class="project-menu">
+            <summary aria-label="Show project pages"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+            <ul><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/" aria-current="page">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/kicad-tools/">KiCad Tools</a></li><li><a href="../../projects/air-quality-dashboard/">Air Quality Dashboard</a></li><li><a href="../../projects/claude-music-keyboard/">Claude Music Keyboard</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li></ul>
+          </details>
+        </div>
         <a href="../../photography/">Photography</a>
         <a href="../../about/">About</a>
-        <a class="contact-link" href="mailto:tobi.spitz25@gmail.com">Say hello ↗</a>
       </nav>
+      <button class="search-toggle" aria-label="Search this site"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
   </header>
+  <dialog class="site-search" aria-labelledby="search-title">
+    <form method="dialog"><button class="search-close" aria-label="Close search">×</button></form>
+    <h2 id="search-title">Search this site</h2>
+    <label for="site-query">Page or project name</label>
+    <input id="site-query" type="search" autocomplete="off">
+    <ul class="search-results"><li><a href="../../">Home</a></li><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/kicad-tools/">KiCad Tools</a></li><li><a href="../../projects/air-quality-dashboard/">Air Quality Dashboard</a></li><li><a href="../../projects/claude-music-keyboard/">Claude Music Keyboard</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li><li><a href="../../photography/">Photography</a></li><li><a href="../../about/">About Tobi</a></li></ul>
+    <p class="search-empty" hidden>No matching pages.</p>
+  </dialog>
   <main id="main" class="wrap project">
-<div class="project-intro">
-    <div class="page-heading">
+<div class="page-heading">
       <a class="breadcrumb" href="../../projects/">← All projects</a>
-      <p class="eyebrow">02 / Circular making</p>
       <h1>Filament Extruder</h1>
       <p class="lede">My first attempt at combatting the single-use plastic problem.</p>
       <div class="actions"><a class="button" href="https://github.com/Sensei82013/PET-Bottle-Recycler">Related repo: PET Bottle Recycler <span aria-hidden="true">↗</span></a></div>
-      <dl class="project-facts"><div><dt>Context</dt><dd>Senior design capstone</dd></div><div><dt>Control</dt><dd>STM32 · C++</dd></div></dl>
     </div>
-      <img class="project-cover limited-image" src="../../assets/home-06.webp" width="925" height="1170" style="--image-ratio: calc(925 / 1170)" alt="CAD rendering of the filament extruder" fetchpriority="high" decoding="async">
-    </div>
-    <nav class="project-toc" aria-label="On this page"><span class="eyebrow">Build log</span><a href="#prototype">The prototype</a><a href="#electronics">Electronics</a><a href="#materials">Bill of materials</a></nav>
     <article class="content">
+      <img class="project-cover limited-image" src="../../assets/home-06.webp" width="925" height="1170" style="--image-ratio: calc(925 / 1170)" alt="CAD rendering of the filament extruder" fetchpriority="high" decoding="async">
       <div class="content-block">
-        <p class="eyebrow">01 / The prototype</p><h2 id="prototype">From first print to senior design.</h2><p>Built 7 months after I 3D printed for the first time.</p>
+        <h2>Senior design capstone project, built 7 months after I 3D printed for the first time.</h2>
         <p>In the video, I quickly demo and run down the technical features of my 1st prototype.</p>
       </div>
       <div class="content-block">
@@ -64,7 +76,6 @@
 </div>
       </div>
       <div class="content-block">
-        <p class="eyebrow">02 / The electronics</p><h2 id="electronics">The STM32 controller</h2>
         <p>It was required to include a custom PCB in the final design, therefore I designed this board with a STM32F44 microcontroller, after prototyping with a Nucleo dev board.</p>
       </div>
       <div class="content-block">
@@ -77,6 +88,7 @@
         <div class="media-grid">
 <img src="../../assets/filament-extruder-06.webp" width="1169" height="620" alt="" loading="lazy" decoding="async">
 </div>
+        <h3>Here are the different functions of the STM32 Micro.</h3>
         <h3>Main features are:</h3>
         <ul><li>GPIO pins,</li><li>ADCs for thermistors</li><li>I2C for the LCD and</li><li>3 PWM signals for the heating elements and the steppermotors.</li></ul>
       </div>
@@ -98,7 +110,7 @@
 </div>
       </div>
       <div class="content-block">
-        <h2 id="materials">Bill of materials</h2>
+        <h2>Bill Of Materials</h2>
         <h3>Made this BOM to keep track of budget health and record the parts used. Check it out!</h3>
         <p><a class="button" href="https://docs.google.com/spreadsheets/d/1Y3meIMZ_FIqvb-USp2bK7ndBz6YbIQZytB2zZ8BjFMU/view">Filament Extruder bill of materials <span aria-hidden="true">↗</span></a></p>
       </div>
@@ -109,12 +121,8 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span class="brand">Tobi Spitz</span>
-      <nav class="footer-links" aria-label="Contact">
-        <a href="mailto:tobi.spitz25@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>
-        <a href="https://github.com/Sensei82013">GitHub</a>
-      </nav>
+      <div><p>Email me at: <a href="mailto:tobi.spitz25@gmail.com">tobi.spitz25@gmail.com</a></p><small>"Whether you think you can or you think you can't, you are right"</small></div>
+      <nav class="footer-links" aria-label="Contact"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a><a href="https://github.com/Sensei82013">GitHub</a><a href="../../photography/">Photography</a></nav>
     </div>
   </footer>
 </body>

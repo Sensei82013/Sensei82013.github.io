@@ -1,8 +1,7 @@
-main { --accent: #874e40; --paper: #f3ece8; }
-.project .page-heading { border: 0; margin-bottom: 1rem; }
-.project .page-heading h1 { max-width: 13ch; font-size: clamp(3rem, 6vw, 5rem); }
-.keyboard-motif { display: grid; grid-template-columns: repeat(14, 1fr); height: 7rem; background: #fdfcf9; border: 1px solid #c5c0b8; margin-bottom: 2.5rem; pointer-events: none; }
-.keyboard-motif span { position: relative; border-right: 1px solid #c5c0b8; }
-.keyboard-motif span:last-child { border: 0; }
-.keyboard-motif .accidental::after { content: ''; position: absolute; height: 62%; width: 60%; right: -30%; background: #393c38; z-index: 1; }
-.project .content { padding-left: 1.5rem; border-left: 3px solid #b47d6c; }
+main {
+  --accent: #863f35;
+  --heading-font: var(--mono);
+  --paper: #fbf0ed;
+}
+.page-heading { border-bottom: .35rem double #29211f; }
+.content-block h2 { font-family: var(--heading-font); }

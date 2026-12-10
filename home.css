@@ -1,53 +1,68 @@
 .home { width: min(100% - 3rem, 79.5rem); }
-.home-intro { display: grid; grid-template-columns: 3fr 1fr; gap: 2rem; align-items: end; padding: clamp(3rem, 7vw, 6.5rem) 0 3.5rem; }
-.home-intro h1 { max-width: 18ch; margin: 1rem 0 1.3rem; font: 400 clamp(2.8rem, 5.7vw, 5.1rem)/1.08 Georgia, serif; letter-spacing: -.045em; }
-.home-intro p:not(.eyebrow) { max-width: 48ch; color: var(--muted); }
-.intro-aside { border-left: 1px solid var(--line); padding-left: 1.5rem; display: grid; gap: .5rem; font-size: .9rem; }
-.intro-aside a { width: fit-content; }
-.section-index { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-.home-section { padding: clamp(2rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--line); }
-.home-copy { display: grid; justify-items: start; gap: 1rem; }
-.home h2 { font: 400 clamp(2rem, 3.5vw, 3.25rem)/1.12 Georgia, serif; letter-spacing: -.035em; }
-.home-copy > p { max-width: 48ch; }
-.home-muted { color: var(--muted); font-size: .95rem; }
-.home-tesla, .home-extruder, .home-reflow, .home-photography { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(1.6rem, 4vw, 4rem); }
-.home-tesla { background: #edf0f1; padding-inline: clamp(1.25rem, 4vw, 4rem); border: 0; margin-bottom: 1.5rem; }
-.home-tesla .home-copy { grid-column: 1; grid-row: 1; }
-.home-tesla img { grid-column: 2; grid-row: 1; --image-max-height: 33.5rem; justify-self: center; }
-.home-tesla h2 { font-size: clamp(2.4rem, 4vw, 3.8rem); }
-.home-flyback { display: grid; grid-template-columns: 4fr 5fr 3fr; align-items: center; gap: 1.6rem; }
-.home-flyback h2 { font-size: clamp(1.8rem, 2.7vw, 2.6rem); }
+.home-section { padding-block: 2rem; text-align: center; border-bottom: 2px solid #aaa; }
+.home-copy { display: grid; justify-items: center; gap: .85rem; }
+.home h1, .home h2 { font-family: var(--mono); }
+.home h1 { font-size: clamp(1.9rem, 3.45vw, 2.85rem); }
+.home h2 { font-size: clamp(1.65rem, 3vw, 2.55rem); }
+.home-copy h1, .home-copy h2 { margin-bottom: .6rem; }
+.home-muted, .home-soon { color: #646464; }
+.home-soon { margin-top: 1.6rem; font-size: clamp(1.8rem, 3.35vw, 3rem); }
+.home-tesla, .home-extruder, .home-reflow, .home-photography {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 1.6rem;
+}
+.home-tesla { padding-top: .8rem; align-items: start; }
+.home-tesla .home-copy { padding-top: 1.6rem; }
+.home-tesla img { --image-max-height: 33.5rem; justify-self: center; }
+.home-flyback {
+  display: grid;
+  grid-template-columns: 4fr 5fr 3fr;
+  align-items: start;
+  gap: 1.6rem;
+}
+.home-flyback h2 { font-size: clamp(1.6rem, 2.7vw, 2.35rem); }
 .home-flyback img { width: 100%; }
-.home figcaption { margin-top: .6rem; font-size: .8rem; color: var(--muted); }
-.home-racing, .home-story { display: grid; gap: 2rem; }
-.home-racing .home-copy { max-width: 42rem; }
+.home figcaption { margin-top: .4rem; font-size: .88rem; }
+.home-racing, .home-story { display: grid; gap: 1.4rem; }
+.home-story .home-copy { max-width: 68ch; margin-inline: auto; }
 .racing-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: center; }
 .racing-images img:first-child { grid-row: span 2; }
 .home-extruder > img { --image-max-height: 16rem; justify-self: center; }
 .extruder-images { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: center; }
 .home-extruder > p { grid-column: 1 / -1; }
 .home-reflow img, .home-photography img { --image-max-height: 26rem; justify-self: center; }
-.home-story { grid-template-columns: 1fr 2fr; background: #eef1e9; padding-inline: clamp(1.25rem, 4vw, 4rem); margin-top: 2rem; border: 0; }
-.home-story .home-copy { grid-column: 2; max-width: 60ch; }
-.home-story::before { content: '06 / A different kind of project'; font-size: .75rem; color: #4e634a; text-transform: uppercase; letter-spacing: .09em; }
-.home-photography { padding-top: 4rem; }
-.home-projects { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 2rem; }
+.home-projects { text-align: center; padding-top: 1.25rem; }
 
 @media (max-width: 850px) {
   .home-flyback { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-flyback .home-copy { grid-column: 1 / -1; grid-row: 1; max-width: 36rem; }
-  .home-intro { grid-template-columns: 1fr; }
-  .intro-aside { display: flex; flex-wrap: wrap; gap: 1rem; border: 0; padding: 0; }
+  .home-flyback .home-copy { grid-column: 1 / -1; grid-row: 1; }
 }
 @media (max-width: 650px) {
   .home { width: calc(100% - 2rem); }
-  .home-intro { padding: 2.5rem 0; }
-  .home-intro h1 { font-size: clamp(2.6rem, 11vw, 3.5rem); }
-  .home-section { padding-block: 2rem; }
-  .home-tesla, .home-extruder, .home-reflow, .home-photography, .home-flyback, .racing-images, .home-story { grid-template-columns: minmax(0, 1fr); }
-  .home-tesla .home-copy { grid-row: 1; }
-  .home-tesla img { grid-column: 1; grid-row: 2; --image-max-height: 20rem; }
-  .home-story .home-copy { grid-column: 1; }
+  .home-section { padding-block: 1.5rem; }
+  .home-tesla, .home-extruder, .home-reflow, .home-photography, .home-flyback, .racing-images { grid-template-columns: minmax(0, 1fr); }
+  .home-tesla .home-copy { grid-row: auto; padding-top: 0; }
+  .home-tesla img { --image-max-height: 20rem; }
   .racing-images img:first-child { grid-row: auto; }
-  .home-projects { flex-direction: column; }
+}
+
+/* Match the reference's open, image-left first fold. */
+.home { width: min(90%, 1280px); }
+.home-tesla { grid-template-columns: 1fr 2fr; padding-top: 16px; }
+.home-tesla img { --image-max-height: 480px; }
+.home-tesla .home-copy { padding-top: 24px; }
+.home-tesla h1 { font-size: clamp(28px, 3.45vw, 48px); }
+.home-muted { color: #999; }
+.home-soon { color: #b7b7b7; font-size: clamp(32px, 3.8vw, 48px); font-family: Montserrat, sans-serif; font-weight: 400; }
+.home-extruder > img { grid-column: 2; grid-row: 1; }
+.home-extruder > .home-copy { grid-column: 1; grid-row: 1; }
+.home-reflow > img { grid-column: 1; grid-row: 1; }
+.home-reflow > .home-copy { grid-column: 2; grid-row: 1; }
+@media (max-width: 650px) {
+  .home-tesla { grid-template-columns: 1fr; }
+  .home-tesla .home-copy { grid-row: auto; padding-top: 0; }
+  .home-tesla img { --image-max-height: 480px; }
+  .home-extruder > img, .home-extruder > .home-copy, .home-reflow > img, .home-reflow > .home-copy { grid-column: auto; grid-row: auto; }
 }

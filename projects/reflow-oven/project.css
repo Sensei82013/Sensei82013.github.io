@@ -1,6 +1,7 @@
-main { --accent: #38604b; --paper: #edf1eb; }
-.project-intro { border-top: 1px solid var(--line); margin-top: 2rem; }
-.project .page-heading h1 { font-style: italic; font-size: clamp(3rem, 5vw, 4.8rem); }
-.project .content-block h2 { max-width: 28ch; }
+main {
+  --accent: #245140;
+  --paper: #eff6f0;
+}
+.page-heading { border-bottom: 3px solid #af693d; }
+.content-block h2 { color: var(--accent); }
 .project-cover { border: 1px solid #b1c3b7; }
-.content-block:has(> .eyebrow) { background: var(--paper); padding: 1.5rem; }

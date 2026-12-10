@@ -9,20 +9,37 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
+  <script src="../../site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="connect-bar"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">Let's connect!<span aria-hidden="true">➡</span></a></div>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="header-inner">
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
       <a class="brand" href="../../">Tobi Spitz</a>
-      <nav class="nav" aria-label="Main">
-        <a href="../../projects/">Projects</a>
+      <nav id="main-nav" class="nav" aria-label="Main">
+        <div class="nav-projects">
+          <a href="../../projects/">Projects</a>
+          <details class="project-menu">
+            <summary aria-label="Show project pages"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+            <ul><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/kicad-tools/">KiCad Tools</a></li><li><a href="../../projects/air-quality-dashboard/">Air Quality Dashboard</a></li><li><a href="../../projects/claude-music-keyboard/">Claude Music Keyboard</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li></ul>
+          </details>
+        </div>
         <a href="../../photography/" aria-current="true">Photography</a>
         <a href="../../about/">About</a>
-        <a class="contact-link" href="mailto:tobi.spitz25@gmail.com">Say hello ↗</a>
       </nav>
+      <button class="search-toggle" aria-label="Search this site"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
   </header>
+  <dialog class="site-search" aria-labelledby="search-title">
+    <form method="dialog"><button class="search-close" aria-label="Close search">×</button></form>
+    <h2 id="search-title">Search this site</h2>
+    <label for="site-query">Page or project name</label>
+    <input id="site-query" type="search" autocomplete="off">
+    <ul class="search-results"><li><a href="../../">Home</a></li><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/kicad-tools/">KiCad Tools</a></li><li><a href="../../projects/air-quality-dashboard/">Air Quality Dashboard</a></li><li><a href="../../projects/claude-music-keyboard/">Claude Music Keyboard</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li><li><a href="../../photography/">Photography</a></li><li><a href="../../about/">About Tobi</a></li></ul>
+    <p class="search-empty" hidden>No matching pages.</p>
+  </dialog>
   <main id="main" class="wrap">
 <div class="page-heading">
       <a class="breadcrumb" href="../../photography/">← All collections</a>
@@ -74,12 +91,8 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span class="brand">Tobi Spitz</span>
-      <nav class="footer-links" aria-label="Contact">
-        <a href="mailto:tobi.spitz25@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>
-        <a href="https://github.com/Sensei82013">GitHub</a>
-      </nav>
+      <div><p>Email me at: <a href="mailto:tobi.spitz25@gmail.com">tobi.spitz25@gmail.com</a></p><small>"Whether you think you can or you think you can't, you are right"</small></div>
+      <nav class="footer-links" aria-label="Contact"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a><a href="https://github.com/Sensei82013">GitHub</a><a href="../../photography/">Photography</a></nav>
     </div>
   </footer>
 </body>

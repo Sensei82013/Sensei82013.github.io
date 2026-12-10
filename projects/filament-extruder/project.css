@@ -1,6 +1,7 @@
-main { --accent: #8a472a; --paper: #f3eee6; }
-.project-intro { border-top: 3px solid var(--accent); }
-.project .page-heading h1 { font-family: var(--heading-font); font-weight: 500; }
+main {
+  --accent: #7b3824;
+  --heading-font: var(--mono);
+  --paper: #fbf1e8;
+}
+.page-heading { border-top: 4px solid #ac5939; }
 .project-cover { margin-inline: auto; }
-.project-toc { background: var(--paper); padding: 1rem; border: 0; }
-.content-block h3 { font-size: 1.1rem; font-weight: 500; }
