@@ -4,7 +4,10 @@
   const projects = document.querySelector('.project-menu');
   const search = document.querySelector('.site-search');
   // Parts 2 and 3 retain the original album's "Yosemitie" spelling.
-  const searchText = (value) => value.toLowerCase().replaceAll('yosemitie', 'yosemite');
+  const searchText = (value) => {
+    const label = value.toLowerCase();
+    return `${label} ${label.replaceAll('yosemitie', 'yosemite')}`;
+  };
   const closeNavigation = () => {
     nav.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
@@ -31,7 +34,7 @@
     search.querySelector('input').focus();
   });
   search.querySelector('input').addEventListener('input', (event) => {
-    const query = searchText(event.target.value.trim());
+    const query = event.target.value.trim().toLowerCase();
     let count = 0;
     for (const item of search.querySelectorAll('.search-results li')) {
       item.hidden = !searchText(item.textContent).includes(query);
