@@ -35,4 +35,16 @@
   for (const section of sections) {
     if (section.getBoundingClientRect().top >= viewportBottom) observer.observe(section);
   }
+
+  for (const details of main.querySelectorAll('details.coil-dropdown')) {
+    const content = details.querySelector(':scope > .dropdown-content');
+    if (!content) continue;
+    details.addEventListener('toggle', () => {
+      if (details.open && !content.classList.contains('is-revealing')) {
+        observer.observe(content);
+      } else {
+        observer.unobserve(content);
+      }
+    });
+  }
 })();

@@ -41,7 +41,7 @@ main { --accent: #1c1c1c; --heading-font: var(--mono); }
   .coil-intro h1 { font-size: 26px; margin-bottom: 32px; }
   .coil-intro p { font-size: 16px; line-height: 2.1; }
   .coil-hero .media-grid { flex-direction: column; align-items: center; gap: 28px; }
-  .coil-hero img { width: auto; height: auto; max-height: 480px; max-width: 100%; }
+  .coil-hero img { width: min(100%, calc(480px * var(--image-ratio))); height: auto; max-width: 100%; }
   .coil-dropdown-grid { grid-template-columns: 1fr; gap: 24px; width: min(100%, 256px); margin-inline: auto; }
   .coil-dropdown summary, #lightning > summary { font-size: 24px; }
   .coil-theory { padding: 24px 16px; }
