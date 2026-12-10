@@ -51,8 +51,8 @@
 /* Match the reference's open, image-left first fold. */
 .home { width: min(90%, 1280px); }
 .home-tesla { grid-template-columns: 1fr 2fr; padding-top: 16px; }
-.home-tesla img { --image-max-height: 480px; }
-.home-tesla .home-copy { padding-top: 24px; }
+.home-tesla img { --image-max-height: 530px; justify-self: end; margin-right: 8px; }
+.home-tesla .home-copy { padding-top: 18px; }
 .home-tesla h1 { font-size: clamp(28px, 3.45vw, 48px); }
 .home-muted { color: #999; }
 .home-soon { color: #b7b7b7; font-size: clamp(32px, 3.8vw, 48px); font-family: Montserrat, sans-serif; font-weight: 400; }
@@ -63,6 +63,6 @@
 @media (max-width: 650px) {
   .home-tesla { grid-template-columns: 1fr; }
   .home-tesla .home-copy { grid-row: auto; padding-top: 0; }
-  .home-tesla img { --image-max-height: 480px; }
+  .home-tesla img { --image-max-height: 480px; justify-self: center; margin-right: 0; }
   .home-extruder > img, .home-extruder > .home-copy, .home-reflow > img, .home-reflow > .home-copy { grid-column: auto; grid-row: auto; }
 }

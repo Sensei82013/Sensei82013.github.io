@@ -1,11 +1,11 @@
 main { --accent: #1c1c1c; --heading-font: var(--mono); }
 .project { width: min(90%, 1280px); }
-.coil-intro { text-align: center; padding: 40px 0 60px; }
-.coil-intro h1 { font: 700 32px/1.5 var(--mono); margin-bottom: 36px; }
+.coil-intro { text-align: center; padding: 30px 0 54px; }
+.coil-intro h1 { font: 700 32px/1.5 var(--mono); margin-bottom: 32px; }
 .coil-intro p { font: 400 16px/1.5 var(--mono); }
 .coil-hero { margin-bottom: 48px; }
-.coil-hero .media-grid { display: flex; align-items: start; justify-content: center; gap: 100px; }
-.coil-hero img { height: 480px; width: auto; max-width: calc(50% - 50px); object-fit: contain; }
+.coil-hero .media-grid { display: flex; align-items: start; justify-content: center; gap: 140px; }
+.coil-hero img { height: 540px; width: auto; max-width: calc(50% - 70px); object-fit: contain; }
 .content { gap: 32px; }
 .content-block { padding: 16px 0; }
 .coil-theory { background: #f4f4f4; padding: 32px 24px; }
@@ -30,7 +30,7 @@ main { --accent: #1c1c1c; --heading-font: var(--mono); }
 .coil-manufacturing h2 { font: 400 40px/1.4 var(--mono); }
 .content-block .media-grid { justify-items: center; }
 .coil-back { text-align: center; padding-block: 24px; }
-[id] { scroll-margin-top: 90px; }
+[id] { scroll-margin-top: 16px; }
 @media (max-width: 900px) {
   .coil-dropdown-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
   .coil-hero .media-grid { gap: 50px; }
