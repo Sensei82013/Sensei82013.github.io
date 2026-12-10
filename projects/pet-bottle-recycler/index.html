@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="./project.css">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <script src="../../motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +32,7 @@
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/PET-Bottle-Recycler">View GitHub repository <span aria-hidden="true">↗</span></a></div>
     </div>
     <article class="content">
-      <img class="project-cover" src="../../assets/pet-0.webp" width="1350" height="1002" alt="CAD rendering of the PET bottle recycler" fetchpriority="high" decoding="async">
+      <img class="project-cover limited-image" src="../../assets/pet-0.webp" width="1350" height="1002" style="--image-ratio: calc(1350 / 1002)" alt="CAD rendering of the PET bottle recycler" fetchpriority="high" decoding="async">
       <div class="content-block">
         <p>This project is meant to automate teadious aspects of the PET-bottle to-&gt; 3D printer filament recycling process, commonly done via pultrusion.</p><h2>How it works</h2><p>The machine uses an Arduino Mega 2560 and a RAMPS 1.4 shield to control the motors that handle the bottle. The repository includes the CAD, control code, and bill of materials.</p><p>See also the <a href="../../projects/filament-extruder/">Filament Extruder</a>, an earlier project for recycling shredded prints.</p>
       </div>

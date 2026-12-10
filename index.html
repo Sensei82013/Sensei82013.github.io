@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./home.css">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <script src="./motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +26,7 @@
   </header>
   <main id="main" class="wrap home">
     <section class="home-section home-tesla">
-      <img src="./assets/home-01.webp" width="592" height="1077" alt="CAD rendering of the Tesla coil" fetchpriority="high">
+      <img class="limited-image" src="./assets/home-01.webp" width="592" height="1077" style="--image-ratio: calc(592 / 1077)" alt="CAD rendering of the Tesla coil" fetchpriority="high">
       <div class="home-copy">
         <h1>500,000 VOLT TESLA COIL</h1>
         <p>Purely for fun. Click to see the full design and manufacturing.</p>
@@ -62,7 +63,7 @@
       <p><a class="button" href="./projects/per/">See Collector Plates ➡️</a></p>
     </section>
     <section class="home-section home-extruder">
-      <img src="./assets/home-06.webp" width="925" height="1170" alt="CAD rendering of the filament extruder" loading="lazy">
+      <img class="limited-image" src="./assets/home-06.webp" width="925" height="1170" style="--image-ratio: calc(925 / 1170)" alt="CAD rendering of the filament extruder" loading="lazy">
       <div class="home-copy">
         <h2>FILAMENT ♨️ EXTRUDER</h2>
         <p>My first attempt at combatting the single-use plastic problem.</p>
@@ -79,7 +80,7 @@
         <p>. . . This is honestly just an excuse to make more PCBs.</p>
         <p><a class="button" href="./projects/reflow-oven/">See Reflow Oven ➡️</a></p>
       </div>
-      <img src="./assets/home-09.webp" width="915" height="891" alt="CAD rendering of the oven controller PCB" loading="lazy">
+      <img class="limited-image" src="./assets/home-09.webp" width="915" height="891" style="--image-ratio: calc(915 / 891)" alt="CAD rendering of the oven controller PCB" loading="lazy">
     </section>
     <section class="home-section home-story">
       <div class="home-copy">
@@ -93,7 +94,7 @@
       </div>
     </section>
     <section class="home-section home-photography">
-      <img src="./assets/photo-yosemite-pt1.webp" width="1150" height="863" alt="Sunlight over a river in Yosemite" loading="lazy">
+      <img class="limited-image" src="./assets/photo-yosemite-pt1.webp" width="1150" height="863" style="--image-ratio: calc(1150 / 863)" alt="Sunlight over a river in Yosemite" loading="lazy">
       <div class="home-copy">
         <h2>Photography</h2>
         <p>I really enjoy wildlife photography :)</p>
