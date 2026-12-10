@@ -1,7 +1,7 @@
-main {
-  --accent: #243c80;
-  --heading-font: var(--mono);
-  --paper: #edf1fa;
-}
-.page-heading { border-left: .3rem solid var(--accent); }
+main { --accent: #334e69; --paper: #edf1f4; }
+.project-intro { background: #edf1f4; padding: 2rem; }
+.project .page-heading h1 { font-size: clamp(3rem, 6vw, 5rem); }
+.project .eyebrow { font-family: var(--mono); font-size: .62rem; }
 .project-cover { background: #fff; padding: 1rem; }
+.content-block { padding-left: 1.5rem; border-left: 1px solid #ccd5df; }
+@media (max-width: 650px) { .project-intro { padding: 1rem; } .content-block { padding-left: 1rem; } }

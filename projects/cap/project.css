@@ -1,7 +1,6 @@
-main {
-  --accent: #265832;
-  --heading-font: Georgia, serif;
-  --paper: #f0f5e9;
-}
-.page-heading { border-bottom: .3rem solid #6e8a5a; }
-.content-block { padding-left: 1rem; border-left: 2px solid #d5e1cd; }
+main { --accent: #4e6346; --paper: #eef1e8; }
+.project .page-heading { background: var(--paper); padding: clamp(1.5rem, 4vw, 3rem); border-bottom: 4px double #99a68a; }
+.project .page-heading h1 { max-width: 13ch; font-size: clamp(3rem, 6vw, 5rem); }
+.project .content-block:first-child { font: 400 1.2rem/1.8 Georgia, serif; }
+.project .content-block h2 { font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.2 Georgia, serif; }
+.project .content-block { padding-left: 1.5rem; border-left: 1px solid #cbd3c0; }

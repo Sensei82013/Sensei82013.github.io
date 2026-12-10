@@ -1,6 +1,6 @@
-main {
-  --accent: #614912;
-  --paper: #f7f1e3;
-}
-.page-heading { border-inline-start: .5rem solid #9b7825; }
+main { --accent: #645024; --paper: #f3f0e5; }
+.project .page-heading { border-top: .5rem solid #b39a60; padding-top: 2rem; }
+.project .page-heading h1 { font-family: var(--heading-font); font-size: clamp(2.4rem, 5vw, 4rem); text-transform: uppercase; font-weight: 600; max-width: 16ch; }
+.project-facts { background: var(--paper); padding: 1rem 1.25rem; border: 0; }
 .project-cover { border-bottom: .3rem solid #9b7825; }
+.content-block h2 { font-family: var(--heading-font); font-size: 1.4rem; }

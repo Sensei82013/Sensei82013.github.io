@@ -14,24 +14,29 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="connect-bar"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">Let's connect! <span aria-hidden="true">➡</span></a></div>
     <div class="wrap header-inner">
       <a class="brand" href="../../">Tobi Spitz</a>
       <nav class="nav" aria-label="Main">
         <a href="../../projects/" aria-current="true">Projects</a>
         <a href="../../photography/">Photography</a>
         <a href="../../about/">About</a>
+        <a class="contact-link" href="mailto:tobi.spitz25@gmail.com">Say hello ↗</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap project">
-<div class="page-heading">
+<div class="project-intro">
+    <div class="page-heading">
       <a class="breadcrumb" href="../../projects/">← All projects</a>
+      <p class="eyebrow">01 / High voltage</p>
       <h1>Tesla Coil</h1>
       <p class="lede">Designed, and built in two months, with the simple goal of generating awesome lightning.</p>
+      <dl class="project-facts"><div><dt>Build</dt><dd>Two months</dd></div><div><dt>Type</dt><dd>Rotary spark gap</dd></div></dl>
     </div>
-    <article class="content">
       <img class="project-cover limited-image" src="../../assets/home-01.webp" width="592" height="1077" style="--image-ratio: calc(592 / 1077)" alt="CAD rendering of the Tesla coil" fetchpriority="high" decoding="async">
+    </div>
+    <nav class="project-toc" aria-label="On this page"><span class="eyebrow">Field notes</span><a href="#theory">Theory &amp; FAQs</a><a href="#resonance">Resonance</a><a href="#transformers">Transformers</a></nav>
+    <article class="content">
       <div class="content-block">
         <p>A synchronous Rotary Spark Gap Tesla Coil</p>
       </div>
@@ -42,7 +47,7 @@
 </div>
       </div>
       <div class="content-block">
-        <p>Theory &amp; FAQs</p>
+        <h2 id="theory">Theory &amp; FAQs</h2>
         <p>Tesla coils can get really complex, real fast. I&#x27;ll stick to explaining at a relatively-high level. Reach out with questions!</p>
       </div>
       <div class="content-block">
@@ -63,7 +68,7 @@
         <p>Recall the following physics concepts, they are instrumental to understanding a tesla coil.</p>
       </div>
       <div class="content-block">
-        <h2>Resonance</h2>
+        <h2 id="resonance">Resonance</h2>
         <p>Resonance is the event that two systems are moving at the same frequency (Resonant frequency)</p>
         <p>If the man pushes the swing at the right instance relative to the swing&#x27;s motion, the swing will move farther. These two systems, the man pushing and the swing moving, are resonating.</p>
         <div class="media-grid">
@@ -82,7 +87,7 @@
 <img src="../../assets/tesla-coil-09.webp" width="643" height="430" alt="" loading="lazy" decoding="async">
 </div>
         <p>This is essentially the complement of Faraday&#x27;s law, where both concepts are instrumental for transmiting power and stepping up voltage wirelessly, using transformers.</p>
-        <h2>Transformers</h2>
+        <h2 id="transformers">Transformers</h2>
         <p>Combining Faraday&#x27;s and Ampere&#x27;s law, we can use changing currents on the primary coil (left), to create a changing magntic field. Now with the secondary coil (right) coming in contact with that changing magnetic field of the primary coil, we can wirelessly form a changing current on the secondary coil.</p>
         <div class="media-grid">
 <img src="../../assets/tesla-coil-10.webp" width="595" height="369" alt="" loading="lazy" decoding="async">
