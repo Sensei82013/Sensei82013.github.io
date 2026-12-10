@@ -1,0 +1,7 @@
+main {
+  --accent: #265832;
+  --heading-font: Georgia, serif;
+  --paper: #f0f5e9;
+}
+.page-heading { border-bottom: .3rem solid #6e8a5a; }
+.content-block { padding-left: 1rem; border-left: 2px solid #d5e1cd; }

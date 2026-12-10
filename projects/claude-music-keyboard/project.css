@@ -1,0 +1,7 @@
+main {
+  --accent: #863f35;
+  --heading-font: var(--mono);
+  --paper: #fbf0ed;
+}
+.page-heading { border-bottom: .35rem double #29211f; }
+.content-block h2 { font-family: var(--heading-font); }

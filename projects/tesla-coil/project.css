@@ -1,0 +1,7 @@
+main {
+  --accent: #243c80;
+  --heading-font: var(--mono);
+  --paper: #edf1fa;
+}
+.page-heading { border-left: .3rem solid var(--accent); }
+.project-cover { background: #fff; padding: 1rem; }
