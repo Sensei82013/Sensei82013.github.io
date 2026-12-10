@@ -81,7 +81,7 @@ h3 { font-size: 1.3rem; letter-spacing: -.025em; }
 .media-grid > :only-child { grid-column: 1 / -1; width: min(100%, 51rem); }
 .project-cover { width: min(100%, 56rem); max-height: 41rem; object-fit: contain; object-position: left center; }
 .video { width: min(100%, 51rem); }
-.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--panel); }
+.video iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--panel); }
 .video figcaption { margin-top: .35rem; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; }
 .gallery a { display: block; }
