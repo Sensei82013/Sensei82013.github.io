@@ -34,7 +34,7 @@
 body { margin: 0; }
 a { color: var(--accent); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .12em; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 img { display: block; max-width: 100%; height: auto; }
 figure, h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--heading-font); line-height: 1.22; overflow-wrap: anywhere; }
@@ -47,6 +47,7 @@ h3 { font-size: 1.15rem; }
 .connect-bar { display: flex; justify-content: center; padding: .8rem 1rem; background: #000; }
 .connect-bar a { padding: .3rem 1.2rem; border: 1px solid #fff; border-radius: 3px; color: #fff; text-decoration: none; }
 .connect-bar a:hover { background: #252525; }
+.connect-bar a:focus-visible { outline-color: #fff; }
 .header-inner, .footer-inner {
   display: flex;
   flex-wrap: wrap;
