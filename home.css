@@ -61,8 +61,9 @@
 .home-reflow > img { grid-column: 1; grid-row: 1; }
 .home-reflow > .home-copy { grid-column: 2; grid-row: 1; }
 @media (max-width: 650px) {
-  .home-tesla { grid-template-columns: 1fr; }
-  .home-tesla .home-copy { grid-row: auto; padding-top: 0; }
-  .home-tesla img { --image-max-height: 480px; justify-self: center; margin-right: 0; }
+  .home-tesla { grid-template-columns: 1fr; padding-top: 24px; }
+  .home-tesla .home-copy { grid-row: auto; padding-top: 40px; }
+  .home-tesla h1 { font-size: 36px; }
+  .home-tesla img { --image-max-height: 464px; justify-self: center; margin-right: 0; }
   .home-extruder > img, .home-extruder > .home-copy, .home-reflow > img, .home-reflow > .home-copy { grid-column: auto; grid-row: auto; }
 }
