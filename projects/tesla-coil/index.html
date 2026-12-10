@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Designed, and built in two months, with the simple goal of generating awesome lightning.">
+  <meta name="theme-color" content="#111816">
+  <title>Tesla Coil | Tobi Spitz</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">TS</span>Tobi Spitz</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../projects/" aria-current="true">Projects</a>
+        <a href="../../photography/">Photography</a>
+        <a href="../../about/">About</a>
+        <a href="https://drive.google.com/file/d/1M8OCYQ06CMKIfAb4RRuq-kwPVtcfs83l/view?usp=drive_link">Résumé</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+<div class="page-heading">
+      <a class="breadcrumb" href="../../projects/">← All projects</a>
+      <p class="eyebrow">High voltage</p>
+      <h1>Tesla Coil</h1>
+      <p class="lede">Designed, and built in two months, with the simple goal of generating awesome lightning.</p>
+    </div>
+    <article class="content">
+      <img class="project-cover" src="../../assets/home-01.webp" width="592" height="1077" alt="Lightning from the Tesla coil" fetchpriority="high" decoding="async">
+      <div class="content-block">
+        <p>A synchronous Rotary Spark Gap Tesla Coil</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-01.webp" width="580" height="1079" alt="" loading="lazy" decoding="async">
+<img src="../../assets/tesla-coil-02.webp" width="1012" height="1350" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Theory &amp; FAQs</p>
+        <p>Tesla coils can get really complex, real fast. I&#x27;ll stick to explaining at a relatively-high level. Reach out with questions!</p>
+      </div>
+      <div class="content-block">
+        <p>How can I make lightning?</p>
+        <p>At high enough voltages, electrons have a tendency to drift off path from a conductor, and go off-roading through insulators.</p>
+        <p>(aka how lightning exists)</p>
+        <p>. . . But why??</p>
+        <p>To understand this phenomenon, its best to first understand how conductors and insulators work:</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-04.webp" width="1280" height="554" alt="" loading="lazy" decoding="async">
+<img src="../../assets/tesla-coil-05.webp" width="1280" height="498" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <h2>How can I generate half a million volts?</h2>
+      </div>
+      <div class="content-block">
+        <p>Recall the following physics concepts, they are instrumental to understanding a tesla coil.</p>
+      </div>
+      <div class="content-block">
+        <h2>Resonance</h2>
+        <p>Resonance is the event that two systems are moving at the same frequency (Resonant frequency)</p>
+        <p>If the man pushes the swing at the right instance relative to the swing&#x27;s motion, the swing will move farther. These two systems, the man pushing and the swing moving, are resonating.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-07.webp" width="350" height="292" alt="" loading="lazy" decoding="async">
+</div>
+        <p>In electronics, this translates to the frequency of charging and discharging of capacitors and inductors. (LC circuits)</p>
+        <h2>Faraday&#x27;s Law</h2>
+        <p>A change in magnetic field produces a change in current, following the left-hand rule:</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-08.webp" width="1200" height="814" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Note this can only be done with changing magnetic fields. A magnetic field with no change in intensity will not induce a current on a coil.</p>
+        <h2>Ampere&#x27;s Law</h2>
+        <p>A change in current produces a change in magnetic field, following the right-hand rule. In practical aplication, a coiled wire will add up the magnetic fields from each turn like so:</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-09.webp" width="643" height="430" alt="" loading="lazy" decoding="async">
+</div>
+        <p>This is essentially the complement of Faraday&#x27;s law, where both concepts are instrumental for transmiting power and stepping up voltage wirelessly, using transformers.</p>
+        <h2>Transformers</h2>
+        <p>Combining Faraday&#x27;s and Ampere&#x27;s law, we can use changing currents on the primary coil (left), to create a changing magntic field. Now with the secondary coil (right) coming in contact with that changing magnetic field of the primary coil, we can wirelessly form a changing current on the secondary coil.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-10.webp" width="595" height="369" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Depending on the ratio between the coils, transformers can step-up or step-down voltage, inversely to current.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-11.webp" width="928" height="522" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Let&#x27;s run-down of how the circuit works:</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-12.webp" width="1280" height="299" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <h2>Power Supply</h2>
+        <p>The power supply takes in power from the outlet and steps it up to charge the capacitor in the primary circuit . This power supply must step up the 120Vac 60Hz from the wall, to a higher AC voltage for the capacitor to quickly build charge.</p>
+        <p>It&#x27;s common for these power supplies to reach around 6-10kVac as that is the highest voltage our wallets can typically survive. This is why microwave ovens are highly valuable amongst high voltage hobbyists.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-13.webp" width="875" height="736" alt="" loading="lazy" decoding="async">
+</div>
+        <p>2kV Microwave Oven Transformer</p>
+        <h2>Primary Side</h2>
+        <p>The power supply(60Hz) charges the capacitor. Once the capacitor is charged, there&#x27;s enough voltage for the spark gap to conduct (Paschen&#x27;s Law).</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-14.webp" width="1280" height="359" alt="" loading="lazy" decoding="async">
+</div>
+        <p>When the spark gap conducts, the capacitor and the inductor resonate back and forth at super high frequencies(~100kHz!), charging and discharging each other, until the losses are great enough to stop conducting through spark gap(~300Hz).</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-15.webp" width="1280" height="373" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Note the primary circuit has 3 different frequencies at play.</p>
+        <ul><li>60Hz from the power supply</li><li>~300Hz as the spark gap fires</li><li>~100kHz as the LC circuit oscilates</li></ul>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-16.webp" width="1280" height="999" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Exaggerated modulation example</p>
+        <h2>Resonance</h2>
+        <p>Using the primary and secondary side coils as a transformer, the energy from the primary circuit is transfered to the secondary, increasing voltage at the cost of current. For optimal power transfer, it&#x27;s desired to have the energy of primary circuit, equal to te energy of secondary. By doing so, the peak current in the secondary coil(inductor) will occur right at the peak change in magnetic field of the primary coil, thus maximizing the energy transfer.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-17.webp" width="721" height="446" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Like the man pushing the swing at the right time to maximize the kid&#x27;s momentum, the oscilations between charging and discharging of the primary and secondary coils must act the same.</p>
+        <p>This means the primary and secondary circuits must match frequencies, to push the most change-in-magnetic field, into electric current (and thus voltage)</p>
+        <h2>Secondary Side</h2>
+        <p>This is where the lightning happens, and it&#x27;s essentially a scaled up version of the primary circuit in reverse. In the primary, a spark-gap allows a capacitor to discharge through an inductor in resonance. In the secondary, a huge inductor charges a huge capacitor, allowing a huge spark-gap to occur between the capacitor&#x27;s positive and negative terminals (top load and ground)</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-19.webp" width="1044" height="645" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Note how I keep using the word &quot;huge,&quot; thats because the size of the spark-gap (lightning) is largely subjected to how much charge and voltage the capacitor can hold.</p>
+      </div>
+      <div class="content-block">
+        <p>Disclaimer: Tesla coils are not efficient. Although super cool, there are many complex physics involved, meaning cheap designs like mine, can easily source a multitude of losses. Here are some I found and aim to fix in the next revision:</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-20.webp" width="1280" height="440" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Design &amp; Manufacturing</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-21.webp" width="1280" height="352" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>There are 7 main components in a teslacoil. I&#x27;ll work backwards, refferencing the schematic from right to left</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-22.webp" width="1280" height="308" alt="" loading="lazy" decoding="async">
+</div>
+        <p>7) BIG Spark Gap</p>
+        <p>Design Specs:</p>
+        <ul><li>5ft long arcs of lightning</li><li>500kV, 100~500mA of current</li><li>Blue colors preffered</li></ul>
+        <p>The spark gap should be over 5ft tall between electrodes. I can use the ground as the bottom electrode, and a pointy conductor for the for the positive electrode.</p>
+        <p>As for the negative electrode, I need a sharp metal to uneavenly concentrate charges at the tip. Something like a nail will do just fine considering the specs call for milliamps of current. A steel nail will be ideal since steel emits blue light when ionized.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-23.webp" width="480" height="266" alt="" loading="lazy" decoding="async">
+</div>
+        <p>When dealing with high frequencies, it is best to use an RF ground (or Earth ground) as the negative electrode, as opposed to any other form of ground. This means, pounding metal rod, 6ft into the ground.</p>
+        <p>This step took the most mistakes out of all...</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-24.webp" width="1280" height="864" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-25.webp" width="1280" height="281" alt="" loading="lazy" decoding="async">
+</div>
+        <p>6) Top Load</p>
+        <p>Design Specs:</p>
+        <ul><li>Recomended ~30-40pF (at 100kHz)</li><li>r = 8&quot; minor diameter</li><li>R = 32&quot; major diameter</li></ul>
+        <p>(Using inches for manufacturing simplicity)</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-26.webp" width="823" height="485" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-27.webp" width="1280" height="475" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-29.webp" width="1230" height="1350" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-30.webp" width="1280" height="301" alt="" loading="lazy" decoding="async">
+</div>
+        <p>5) Secondary Coil</p>
+        <p>Design Specs:</p>
+        <ul><li>Length equal to the toroid diameter</li><li>~1220 turns</li><li>26AWG enamel magnetic wire</li><li>~9&quot; diameter</li></ul>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-31.webp" width="632" height="770" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Took me ~2lbs of 26awg enamel wire wound on a 12&quot; PVC pipe.</p>
+        <p>Here&#x27;s how I did it ⬇️</p>
+        <div class="media-grid">
+<figure class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/ReaPPG8qCHA" title="secondary coil winding" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/watch?v=ReaPPG8qCHA">Watch secondary coil winding on YouTube</a></figcaption>
+</figure>
+<img src="../../assets/tesla-coil-32.webp" width="590" height="1274" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Found the resonant frequency of the secondary circuit ~117k Hz</p>
+        <p>Here&#x27;s how I did it ⬇️</p>
+        <div class="media-grid">
+<figure class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/IPRF4oCW2RI" title="secondary coil build" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/watch?v=IPRF4oCW2RI">Watch secondary coil build on YouTube</a></figcaption>
+</figure>
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-33.webp" width="1280" height="288" alt="" loading="lazy" decoding="async">
+</div>
+        <p>4) Primary Coil</p>
+        <p>Required Specs:</p>
+        <ul><li>&gt;7 turns</li><li>1/4&quot; copper tubing</li><li>Same height as secondary</li><li>Sturdy assembly</li><li>Strike rail @ 2x spacing from coil</li></ul>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-34.webp" width="1016" height="719" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-35.webp" width="1280" height="159" alt="" loading="lazy" decoding="async">
+<img src="../../assets/tesla-coil-36.webp" width="1280" height="552" alt="" loading="lazy" decoding="async">
+<img src="../../assets/tesla-coil-37.webp" width="1280" height="318" alt="" loading="lazy" decoding="async">
+<img src="../../assets/tesla-coil-38.webp" width="1280" height="562" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Separated strike rail from HV primary turn by 1.8&quot; to ensure no 12-24kVpeak arcs occur.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-39.webp" width="711" height="588" alt="" loading="lazy" decoding="async">
+</div>
+        <ul><li>Used ~27ft of 1/4&quot; copper tubing.</li><li>Separated turns by .35&quot; w/ 3D-printed(PLA) spacers.</li><li>Held parts together with nylon screws and zipties, to avoid attracting any un-welcomed HV arcs between the primary&#x27;s turns, and arcs from the secondary coil.</li></ul>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-40.webp" width="944" height="1350" alt="" loading="lazy" decoding="async">
+</div>
+        <ul><li>Measured the full coil to be ~25.59µH at 100kHz</li><li>Allowed for tunable inductance by using high current alligator clips.</li></ul>
+      </div>
+      <div class="content-block">
+        <p>3) Main Capacitor</p>
+        <p>Required Specs:</p>
+        <ul><li>100 - 130nF</li><li>24,000 - 30,000Vdc rated</li><li>Bleed resistors</li><li>Sturdy assembly</li></ul>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-42.webp" width="658" height="446" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Finding a single 110nF 24kV capacitor is not easy. . . Nor cheap.</p>
+        <p>I took the traditional path instead, building a capacitor bank by matching 2x parallel strings of 8x .44uF 3kV caps in series.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-43.webp" width="337" height="207" alt="" loading="lazy" decoding="async">
+<img src="../../assets/tesla-coil-44.webp" width="364" height="209" alt="" loading="lazy" decoding="async">
+</div>
+        <p>(polarity is arbitrary)</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-45.webp" width="1280" height="777" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-46.webp" width="760" height="587" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Current discharge per cap at full capacity:</p>
+        <p>I = V/R = 3000Vdc_rated / 12Mohm = .25mA</p>
+        <p>Current rating of 1 Watt Ohmite resistors: I = sqrt(P/R) = sqrt(1/12M) = .288mA</p>
+        <p>.288mA &gt; .25mA ✅</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-48.webp" width="1259" height="687" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Made sure to leave an inch (25.5mm) of separation between caps to prevent any arcing from the full 12kV of each terminal end.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-49.webp" width="1280" height="890" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-50.webp" width="1280" height="298" alt="" loading="lazy" decoding="async">
+</div>
+        <p>2) Rotary Spark Gap</p>
+        <p>Required Specs:</p>
+        <ul><li>Brass electrodes on bakelite (high temp. resistivity)</li><li>Safety gap to ground (to protect MOTs)</li><li>4 presentations per revolution</li><li>300 breaks(sparks) per second (4500 rpm / ~50Vac)</li></ul>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-51.webp" width="1098" height="621" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Using an angle grinder powered with a variac to control spark gap arcing frequncy.</p>
+        <p>Every rotation presents a shorter path for the spark to conduct through.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-52.webp" width="905" height="453" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-53.webp" width="942" height="1256" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Peak currents can reach over 800A !</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-54.webp" width="1012" height="364" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Meaning temperatures will get HOT.</p>
+        <p>These spikes would only occur for less than a millisecond however, as the energy peaks at the start of every LC ressonating frequency, so 1/117,000 ~.0000117s</p>
+        <p>On average, the wires will only experience around 40-50 amps, so 8awg wires will do the job nicely.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-55.webp" width="440" height="625" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Chose bakelite phenolic for its high temp. and electrical insuative properties.</p>
+        <p>The first attempt at manufacturing the bakelite wheel was a total FAIL...</p>
+        <p>Taught me to never understimate the power of vibrations emerging from rotating objects with an imperfect center of mass.</p>
+        <p>⬅ Got it machined properly the second try</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-56.webp" width="1183" height="1283" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Ran a speed test on the angle grinder ➡ Taped a permanent magnet to the bakelite and set up a stationary hall effect sensor to track every turn. Coded an arduino to count everyturn and output the frequency as revs per minute (RPM).</p>
+        <p>Hit ~2000RPM when supplied by 25Vac from the variac. Assuming this trend is linear, I should receive ~4000RPM at 50Vac.</p>
+        <p>The angle grinder is also rated for 10kRPM at full power (120Vac), therefore by simple ratios, I should get around 4500RPM at 54Vac.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-57.webp" width="1012" height="1350" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Safety gap spaced far enough to trigger with 12kV from tank cap, but not close enough to trigger with supply alone. ~1.5cm spacing.</p>
+        <div class="media-grid">
+<figure class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/MPeGhqybpTQ" title="rotary spark gap demo" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/watch?v=MPeGhqybpTQ">Watch rotary spark gap demo on YouTube</a></figcaption>
+</figure>
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-58.webp" width="1280" height="306" alt="" loading="lazy" decoding="async">
+</div>
+        <p>1) Power Supply</p>
+        <p>Required Specs:</p>
+        <ul><li>120Vac 60Hz input</li><li>8800Vac 60Hz output</li><li>~100-300mA</li><li>Properly insulated</li><li>Portable</li></ul>
+      </div>
+      <div class="content-block">
+        <p>⬆ Slide for the build montage ⬆</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-60.webp" width="1280" height="854" alt="" loading="lazy" decoding="async">
+</div>
+        <ul><li>Read 220Vac RMS at ~3Vac input from the variac220Vac / 3Vac = 73.333</li><li>Anticipating 8.2k-8.8kVac considering losses in core saturation, winding resistance, and leakage inductance.120Vac * 73.333 = 8,800Vac</li></ul>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-61.webp" width="1106" height="590" alt="" loading="lazy" decoding="async">
+</div>
+        <ul><li>3Made a 100 : 1 voltage divider, using 10x 100kΩ, 10W ceramic resistors in series for the 1MΩ, 100W</li><li>Read 88.4Vac RMS at 120Vac input from the wall, meaning:</li></ul>
+        <p>88.4 * 100 = 8840Vac ✅</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-62.webp" width="600" height="678" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>A single 2kV MOT arcing with 120V input.</p>
+        <p>Notice the arc length of the 8kV supply is similar to that of a 2kV supply with the same input.</p>
+        <p>This is due to the capacitor ballast, limiting the current in the 8kV arc. Without these capacitors, the arc would trigger at the same proximity, but last for longer distances...</p>
+        <p>The transformers&#x27; small gauge secondary windings however, would not last quite long.</p>
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-64.webp" width="343" height="389" alt="" loading="lazy" decoding="async">
+</div>
+        <p>4x 2kV MOTs (8kV total) arcing at 120V input.</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/tesla-coil-65.webp" width="678" height="1350" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Video coming soon!</p>
+      </div>
+      <div class="content-block">
+        <p><a class="button" href="https://docs.google.com/spreadsheets/d/107dr8QqInoJwgYEh8WfEGwXep4eouv02k-16wOMkFqA/view">Tesla Coil bill of materials <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand">Tobi Spitz</span>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:tobi.spitz25@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>
+        <a href="https://github.com/Sensei82013">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

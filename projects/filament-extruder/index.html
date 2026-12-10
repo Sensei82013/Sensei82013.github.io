@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My first attempt at combatting the single-use plastic problem.">
+  <meta name="theme-color" content="#111816">
+  <title>Filament Extruder | Tobi Spitz</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">TS</span>Tobi Spitz</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../projects/" aria-current="true">Projects</a>
+        <a href="../../photography/">Photography</a>
+        <a href="../../about/">About</a>
+        <a href="https://drive.google.com/file/d/1M8OCYQ06CMKIfAb4RRuq-kwPVtcfs83l/view?usp=drive_link">Résumé</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+<div class="page-heading">
+      <a class="breadcrumb" href="../../projects/">← All projects</a>
+      <p class="eyebrow">Recycling</p>
+      <h1>Filament Extruder</h1>
+      <p class="lede">My first attempt at combatting the single-use plastic problem.</p>
+      <div class="actions"><a class="button" href="https://github.com/Sensei82013/PET-Bottle-Recycler">Related repo: PET Bottle Recycler <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <article class="content">
+      <img class="project-cover" src="../../assets/home-06.webp" width="925" height="1170" alt="Filament extruder prototype" fetchpriority="high" decoding="async">
+      <div class="content-block">
+        <h2>Senior design capstone project, built 7 months after I 3D printed for the first time.</h2>
+        <p>In the video, I quickly demo and run down the technical features of my 1st prototype.</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/filament-extruder-01.webp" width="925" height="1170" alt="" loading="lazy" decoding="async">
+<figure class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/LzV2cWXsK0o" title="filament extruder demo" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/watch?v=LzV2cWXsK0o">Watch filament extruder demo on YouTube</a></figcaption>
+</figure>
+</div>
+      </div>
+      <div class="content-block">
+        <p>I typically don&#x27;t like to waste resources, especially permanent ones like plastic, so I sought out to leverage the maker spirit and build a way to personally recycle wasted 3D prints, spooling them back into filament.</p>
+        <p>With the mechanical design modeled like the ARTME3D, this extruder is part of a 2-step process of shredding old parts and extruding them into recycled 3D printer filament.</p>
+        <p>Figured I could leverage senior design to purchase the parts and set the time to design and manufacture while receive course credits... and so I did! However, because the relevant capstone class I proposed this project for is for Electrical Engineering, the shredding portion was deemed &quot;too ME focused&quot; aka out of scope.</p>
+        <p>To shred my prints, I looked into purchasing a cheap coffee bean blender, which surprisingly performed well, given some teadious operations.</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/filament-extruder-02.webp" width="628" height="1184" alt="" loading="lazy" decoding="async">
+<img src="../../assets/filament-extruder-03.webp" width="531" height="1113" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>It was required to include a custom PCB in the final design, therefore I designed this board with a STM32F44 microcontroller, after prototyping with a Nucleo dev board.</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/filament-extruder-04.webp" width="919" height="971" alt="" loading="lazy" decoding="async">
+<img src="../../assets/filament-extruder-05.webp" width="1280" height="1033" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/filament-extruder-06.webp" width="1169" height="620" alt="" loading="lazy" decoding="async">
+</div>
+        <h3>Here are the different functions of the STM32 Micro.</h3>
+        <h3>Main features are:</h3>
+        <ul><li>GPIO pins,</li><li>ADCs for thermistors</li><li>I2C for the LCD and</li><li>3 PWM signals for the heating elements and the steppermotors.</li></ul>
+      </div>
+      <div class="content-block">
+        <p>The code was written in the STM32 Cube IDE using C++, and organized as a finite state machine, following the logic in the diagram below.</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/filament-extruder-07.webp" width="956" height="1228" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <h3>1st prototype was successfully assembled and tested within 3 months of proposal.</h3>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/filament-extruder-08.webp" width="1081" height="1189" alt="" loading="lazy" decoding="async">
+<img src="../../assets/filament-extruder-09.webp" width="944" height="1012" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <h2>Bill Of Materials</h2>
+        <h3>Made this BOM to keep track of budget health and record the parts used. Check it out!</h3>
+        <p><a class="button" href="https://docs.google.com/spreadsheets/d/1Y3meIMZ_FIqvb-USp2bK7ndBz6YbIQZytB2zZ8BjFMU/view">Filament Extruder bill of materials <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="content-block">
+        <h2>Related project</h2><p>The <a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a> is a separate pultrusion project that pulls filament from PET bottles. This capstone extrudes shredded 3D prints.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand">Tobi Spitz</span>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:tobi.spitz25@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>
+        <a href="https://github.com/Sensei82013">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
