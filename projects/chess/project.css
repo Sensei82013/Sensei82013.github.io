@@ -1,0 +1,12 @@
+main {
+  --accent: #60422d;
+  --heading-font: Georgia, serif;
+  --paper: #f5efe5;
+}
+.project .page-heading {
+  padding-bottom: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23d6b991' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2360422d' d='M0 0h8v8H0zM8 8h8v8H8z'/%3E%3C/svg%3E");
+  background-position: bottom;
+  background-repeat: repeat-x;
+}
+.project-cover { margin-inline: auto; }

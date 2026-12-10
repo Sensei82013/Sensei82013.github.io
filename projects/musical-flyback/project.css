@@ -1,0 +1,7 @@
+main {
+  --accent: #5e367a;
+  --heading-font: var(--mono);
+  --paper: #f4effa;
+}
+.page-heading { border-bottom: 3px double #8a67a4; }
+.video { margin-inline: auto; }

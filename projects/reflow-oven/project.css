@@ -1,0 +1,7 @@
+main {
+  --accent: #245140;
+  --paper: #eff6f0;
+}
+.page-heading { border-bottom: 3px solid #af693d; }
+.content-block h2 { color: var(--accent); }
+.project-cover { border: 1px solid #b1c3b7; }

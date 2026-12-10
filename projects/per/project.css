@@ -1,0 +1,6 @@
+main {
+  --accent: #614912;
+  --paper: #f7f1e3;
+}
+.page-heading { border-inline-start: .5rem solid #9b7825; }
+.project-cover { border-bottom: .3rem solid #9b7825; }

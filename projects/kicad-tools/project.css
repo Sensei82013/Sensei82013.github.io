@@ -1,0 +1,7 @@
+main {
+  --accent: #30497b;
+  --heading-font: var(--mono);
+  --paper: #f0f3fa;
+}
+.page-heading { border: 1px dashed #657eaa; }
+.content-block h2 { font-size: 1.25rem; }

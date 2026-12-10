@@ -1,0 +1,7 @@
+main {
+  --accent: #7b3824;
+  --heading-font: var(--mono);
+  --paper: #fbf1e8;
+}
+.page-heading { border-top: 4px solid #ac5939; }
+.project-cover { margin-inline: auto; }

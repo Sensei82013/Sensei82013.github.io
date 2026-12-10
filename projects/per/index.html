@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Analog PCBs measuring voltage and temperatures for 6x 79V battery modules.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Purdue Electric Racing | Tobi Spitz</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="./project.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="connect-bar"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">Let's connect! <span aria-hidden="true">➡</span></a></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Tobi Spitz</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../projects/" aria-current="true">Projects</a>
+        <a href="../../photography/">Photography</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap project">
+<div class="page-heading">
+      <a class="breadcrumb" href="../../projects/">← All projects</a>
+      <h1>Purdue Electric Racing</h1>
+      <p class="lede">Analog PCBs measuring voltage and temperatures for 6x 79V battery modules.</p>
+    </div>
+    <article class="content">
+      <img class="project-cover" src="../../assets/home-03.webp" width="896" height="684" alt="Purdue Electric Racing car and team" fetchpriority="high" decoding="async">
+      <div class="content-block">
+        <p>Designed, built, and tested for FSAE competition, 2022-2023</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/per-01.webp" width="1280" height="133" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/per-02.webp" width="730" height="888" alt="" loading="lazy" decoding="async">
+<img src="../../assets/per-03.webp" width="1280" height="453" alt="" loading="lazy" decoding="async">
+</div>
+        <p>When I first joined the <a href="https://www.purdueelectricracing.tech/">Purdue Electric Racing</a> battery sub-team, we were at the design stage for the 2023 battery modules and seeking to improve on all the faults from last year&#x27;s design. One big concern was the &quot;Collector Plates&quot; —PCBAs that enabled the analog voltage and temperature measurement of the cells in each of the 6 battery modules. Last year&#x27;s design used an inconsistent method of measuring the cell&#x27;s voltages, which lead to disqualification in passing the preliminary safety checks at competition.</p>
+      </div>
+      <div class="content-block">
+        <p>This is a fully assembled battery module from PER &#x27;23</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/per-05.webp" width="750" height="655" alt="" loading="lazy" decoding="async">
+<img src="../../assets/per-06.webp" width="1188" height="1046" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Then 4 modules fit snug in the accumulator box</p>
+        <p>Collector plate Requirements:</p>
+        <ul><li>Connections must be secure and reliable</li><li>Connectors must be easy to remove for maintenance and inspection</li><li>Fuses rated at continuous 2.5A (with proper interrupt current rotection)</li><li>Components must fit tight module space</li><li>Desired 2 orientations given alternating module setup in the box (Think DC batteries)</li></ul>
+        <div class="media-grid">
+<img src="../../assets/per-07.webp" width="512" height="192" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Having the components fit within the space constraints was a non-negotiable, meaning the PCB design must always go through SolidWorks first as that&#x27;s where the modules were designed and updated.</p>
+        <p>Connectors were filtered based on their physical dimensions, meaning access to each component .step file was the limiting factor in the design process.</p>
+        <div class="media-grid">
+<img src="../../assets/per-09.webp" width="885" height="396" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Lastly, the optimal way to stack-up battery module voltages meant connecting them like AA batteries, in an alternating formation ⬆⬇⬆⬇</p>
+        <p>For ease of handling, and to avoid dealing with the alternate orientation at the connector setting, the PCBs were designed with 2 different orientations, making the fuses and BMS connectors easily accessible for each module orientation.</p>
+        <div class="media-grid">
+<img src="../../assets/per-10.webp" width="426" height="203" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Right Orientation</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/per-12.webp" width="1280" height="134" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Left Orientation</p>
+      </div>
+      <div class="content-block">
+        <p>Made a custom footprints to act as voltage taps, when placing the pcb over the module busbars</p>
+        <div class="media-grid">
+<img src="../../assets/per-14.webp" width="1280" height="548" alt="" loading="lazy" decoding="async">
+</div>
+        <p>Routing got crowded but managed to fit all components within 2 layers</p>
+      </div>
+      <div class="content-block">
+        <div class="media-grid">
+<img src="../../assets/per-15.webp" width="1225" height="627" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="content-block">
+        <p>Given the fuses were initially only accounted for continuous current, we were forced to de-solder and replace the SMD components with through-hole alternatives that met a safe interrupt current rating at 10kA.</p>
+        <div class="media-grid">
+<img src="../../assets/per-17.webp" width="825" height="474" alt="" loading="lazy" decoding="async">
+<img src="../../assets/per-18.webp" width="1026" height="589" alt="" loading="lazy" decoding="async">
+</div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="brand">Tobi Spitz</span>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:tobi.spitz25@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>
+        <a href="https://github.com/Sensei82013">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
