@@ -1,7 +1,6 @@
-main {
-  --accent: #5e367a;
-  --heading-font: var(--mono);
-  --paper: #f4effa;
-}
-.page-heading { border-bottom: 3px double #8a67a4; }
+main { --accent: #66516f; --paper: #f1edf3; }
+.project .page-heading { max-width: 48rem; border-top: 3px solid var(--accent); padding-top: 1.5rem; }
+.project .page-heading h1 { font-size: clamp(2.7rem, 6vw, 5rem); }
+.project .content-block { padding: clamp(1rem, 3vw, 2rem); background: var(--paper); }
 .video { margin-inline: auto; }
+.content-block > img { margin-top: 1rem; }
