@@ -37,13 +37,13 @@ main { --accent: #1c1c1c; --heading-font: var(--mono); }
   .coil-hero img { max-width: calc(50% - 25px); }
 }
 @media (max-width: 650px) {
-  .coil-intro { padding: 32px 0; }
-  .coil-intro h1 { font-size: 24px; margin-bottom: 24px; }
-  .coil-intro p { font-size: 14px; }
+  .coil-intro { padding: 40px 0 42px; }
+  .coil-intro h1 { font-size: 26px; margin-bottom: 32px; }
+  .coil-intro p { font-size: 16px; line-height: 2.1; }
   .coil-hero .media-grid { flex-direction: column; align-items: center; gap: 28px; }
   .coil-hero img { width: auto; height: auto; max-height: 480px; max-width: 100%; }
-  .coil-dropdown-grid { grid-template-columns: 1fr; gap: 24px; }
-  .coil-dropdown summary { font-size: 22px; }
+  .coil-dropdown-grid { grid-template-columns: 1fr; gap: 24px; width: min(100%, 256px); margin-inline: auto; }
+  .coil-dropdown summary, #lightning > summary { font-size: 24px; }
   .coil-theory { padding: 24px 16px; }
   .coil-theory h2 { font-size: 28px; }
   .coil-manufacturing h2 { font-size: 28px; }

@@ -186,10 +186,12 @@ h1, h2, h3 { overflow-wrap: normal; }
 .footer-inner small { display: block; margin-top: 8px; }
 .footer-inner p a { overflow-wrap: anywhere; }
 @media (max-width: 650px) {
-  html { scroll-padding-top: 136px; }
+  html { scroll-padding-top: 168px; }
+  .connect-bar { height: 96px; }
+  .site-header { top: 96px; }
   .header-inner { width: calc(100% - 24px); gap: 12px; min-height: 56px; }
   .menu-toggle { display: block; }
-  .nav { display: none; position: absolute; left: 0; top: 100%; width: min(86vw, 340px); height: calc(100dvh - 120px); overflow: auto; background: #fff; box-shadow: 6px 10px 18px #0002; padding: 12px 24px 40px; }
+  .nav { display: none; position: absolute; left: 0; top: 100%; width: min(86vw, 340px); height: calc(100dvh - 152px); overflow: auto; background: #fff; box-shadow: 6px 10px 18px #0002; padding: 12px 24px 40px; }
   .nav.is-open { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
   .nav.is-open > * { flex-shrink: 0; }
   .nav > a, .nav-projects > a { height: auto; padding-block: 14px; border: 0; }
