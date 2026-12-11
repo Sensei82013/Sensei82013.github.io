@@ -20,10 +20,12 @@ main {
 .chess-electronics figure > a { display: block; cursor: zoom-in; }
 .chess-electronics img { width: 100%; height: auto; }
 .chess-electronics figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; }
-.chess-dropdown { min-width: 0; border-bottom: 1px solid var(--line); }
-.chess-dropdown summary { padding: .85rem .25rem; cursor: pointer; }
-.chess-dropdown summary:hover { background: #f6f6f6; }
-.chess-dropdown .dropdown-content { padding: .5rem 0 1.5rem; }
+.chess-dropdown { min-width: 0; }
+.chess-dropdown > summary { position: relative; list-style: none; cursor: pointer; border-bottom: 1px solid #777; padding: 16px 42px 16px 8px; font: 400 24px/1.5 var(--mono); }
+.chess-dropdown > summary::-webkit-details-marker { display: none; }
+.chess-dropdown > summary::after { content: ""; position: absolute; right: 18px; top: 27px; width: 10px; height: 10px; border: solid #777; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.chess-dropdown[open] > summary::after { transform: rotate(225deg); top: 32px; }
+.chess-dropdown .dropdown-content { padding: 24px 8px; }
 
 @media (max-width: 650px) {
   .chess-renders-three { grid-template-columns: minmax(0, 1fr); }
