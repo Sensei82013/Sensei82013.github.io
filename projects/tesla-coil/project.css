@@ -65,6 +65,7 @@ img[src$="tesla-coil-43.webp"], img[src$="tesla-coil-44.webp"] { --reference-wid
   .coil-theory { padding: 24px 16px; }
   .coil-theory h2, .coil-manufacturing h2 { font-size: 30.6667px; }
   .coil-component-title { font-size: 30.6667px; }
+  .coil-component { grid-template-columns: minmax(0, 1fr); }
   .coil-component > div:nth-child(n) { grid-column: 1 / -1; }
   .content-block:not(.coil-hero) .media-grid > img { width: min(100%, var(--reference-phone, 100%)); }
 }
