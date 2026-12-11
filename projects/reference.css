@@ -11,7 +11,7 @@
 .reference-project .media-grid > :only-child { grid-column: 1 / -1; width: min(100%, 836.7px); }
 /* These duplicate homepage covers are absent from the reference detail pages. */
 .reference-project .project-cover { display: none; }
-.reference-per img[src$="per-01.webp"] { width: 100%; }
+.reference-project.reference-per .media-grid img[src$="per-01.webp"] { width: 100%; }
 .reference-per img[src$="per-02.webp"] { grid-column: span 4; }
 .reference-per img[src$="per-03.webp"] { grid-column: span 8; }
 .reference-filament .content { font: 400 16px/1.5 var(--mono); }
@@ -22,8 +22,8 @@
 .reference-reflow img[src$="reflow-oven-01.webp"], .reference-reflow img[src$="reflow-oven-04.webp"], .reference-reflow img[src$="reflow-oven-08.webp"] { grid-column: span 8; }
 .reference-reflow img[src$="reflow-oven-02.webp"], .reference-reflow img[src$="reflow-oven-03.webp"], .reference-reflow img[src$="reflow-oven-07.webp"] { grid-column: span 4; }
 .reference-cap .page-heading h1 { font-size: 32px; line-height: 1.5; }
-.reference-cap img[src$="cap-02.webp"] { grid-column: 2 / span 5; width: 100%; }
-.reference-cap img[src$="cap-03.webp"] { grid-column: 7 / span 4; width: 100%; }
+.reference-project.reference-cap .media-grid img[src$="cap-02.webp"] { grid-column: 2 / span 5; width: 100%; }
+.reference-project.reference-cap .media-grid img[src$="cap-03.webp"] { grid-column: 7 / span 4; width: 100%; }
 @media (max-width: 767px) {
   .project.reference-project { width: 90%; }
   .reference-project .page-heading h1 { font-size: 36px; }

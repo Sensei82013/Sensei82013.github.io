@@ -28,6 +28,13 @@ main { --accent: #1c1c1c; --heading-font: var(--mono); }
 .centered .media-grid { width: min(100%, 900px); }
 .coil-manufacturing { border-block: 2px solid #aaa; padding-block: 32px; text-align: center; }
 .coil-manufacturing h2 { font: 500 40px/1.5 var(--mono); }
+.coil-component { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.coil-component > div { display: grid; gap: 16px; min-width: 0; line-height: 1.5; }
+.coil-component > div:nth-child(1) { grid-column: span 5; }
+.coil-component > div:nth-child(2) { grid-column: span 3; }
+.coil-component > div:nth-child(3) { grid-column: span 4; }
+.coil-component p, .coil-component h3, .coil-component ul { margin-inline: 8px; }
+.coil-component-title { font: 500 40px/1.5 var(--mono); }
 .content-block .media-grid { justify-items: center; }
 .content-block:not(.coil-hero) .media-grid { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; justify-content: center; }
 .content-block:not(.coil-hero) .media-grid > img { width: min(100%, var(--reference-width, 836.7px)); height: auto; }
@@ -57,5 +64,7 @@ img[src$="tesla-coil-43.webp"], img[src$="tesla-coil-44.webp"] { --reference-wid
   .coil-dropdown summary { font-size: 22.6667px; }
   .coil-theory { padding: 24px 16px; }
   .coil-theory h2, .coil-manufacturing h2 { font-size: 30.6667px; }
+  .coil-component-title { font-size: 30.6667px; }
+  .coil-component > div:nth-child(n) { grid-column: 1 / -1; }
   .content-block:not(.coil-hero) .media-grid > img { width: min(100%, var(--reference-phone, 100%)); }
 }
