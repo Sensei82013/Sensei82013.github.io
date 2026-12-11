@@ -1,0 +1,35 @@
+/* The Google reference uses a twelve-column, 32px-gutter content grid. */
+.project.reference-project { width: min(89%, 1280px); --accent: #1c1c1c; --heading-font: var(--mono); --paper: #fff; }
+.reference-project .page-heading { background: #fff; border: 0; padding: 24px 0; }
+.reference-project .page-heading h1 { font: 500 48px/1.38 var(--mono); }
+.reference-project .lede { font: 400 24px/1.5 var(--mono); }
+.reference-project .content { gap: 32px; }
+.reference-project .content-block { padding: 0; border: 0; gap: 16px; }
+.reference-project .content-block p, .reference-project .content-block ul { max-width: none; line-height: 1.5; }
+.reference-project .media-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.reference-project .media-grid > * { grid-column: span 6; }
+.reference-project .media-grid > :only-child { grid-column: 1 / -1; width: min(100%, 836.7px); }
+/* These duplicate homepage covers are absent from the reference detail pages. */
+.reference-project .project-cover { display: none; }
+.reference-project.reference-per .media-grid img[src$="per-01.webp"] { width: 100%; }
+.reference-per img[src$="per-02.webp"] { grid-column: span 4; }
+.reference-per img[src$="per-03.webp"] { grid-column: span 8; }
+.reference-filament .content { font: 400 16px/1.5 var(--mono); }
+.reference-filament .content h2 { font: 400 18.6667px/1.5 var(--mono); }
+.reference-filament .media-grid:has(img[src$="filament-extruder-02.webp"]) > img:first-child { grid-column: 3 / span 4; }
+.reference-filament img[src$="filament-extruder-03.webp"] { grid-column: 8 / span 3; }
+.reference-reflow .content h2 { color: #1c1c1c; font: 400 24px/1.5 var(--mono); }
+.reference-reflow img[src$="reflow-oven-01.webp"], .reference-reflow img[src$="reflow-oven-04.webp"], .reference-reflow img[src$="reflow-oven-08.webp"] { grid-column: span 8; }
+.reference-reflow img[src$="reflow-oven-02.webp"], .reference-reflow img[src$="reflow-oven-03.webp"], .reference-reflow img[src$="reflow-oven-07.webp"] { grid-column: span 4; }
+.reference-cap .page-heading h1 { font-size: 32px; line-height: 1.5; }
+.reference-project.reference-cap .media-grid img[src$="cap-02.webp"] { grid-column: 2 / span 5; width: 100%; }
+.reference-project.reference-cap .media-grid img[src$="cap-03.webp"] { grid-column: 7 / span 4; width: 100%; }
+@media (max-width: 767px) {
+  .project.reference-project { width: 90%; }
+  .reference-project .page-heading h1 { font-size: 36px; }
+  .reference-project .lede, .reference-reflow .content h2 { font-size: 22.6667px; }
+  .reference-cap .page-heading h1 { font-size: 26.6667px; }
+  .reference-project .media-grid { display: flex; flex-direction: column; align-items: center; }
+  .reference-project .media-grid > * { width: 100%; }
+  .reference-filament img[src$="filament-extruder-03.webp"] { width: min(100%, 260.8px); }
+}

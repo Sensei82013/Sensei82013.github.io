@@ -38,8 +38,8 @@ a:hover { text-decoration-thickness: .12em; }
 :focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 img { display: block; max-width: 100%; height: auto; }
 figure, h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: var(--heading-font); line-height: 1.22; overflow-wrap: anywhere; }
-h1 { font-size: clamp(2rem, 4.5vw, 3.6rem); }
+h1, h2, h3 { font-family: var(--mono); font-weight: 500; line-height: 1.38; overflow-wrap: anywhere; }
+h1 { font-size: 48px; }
 h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
 h3 { font-size: 1.15rem; }
 .wrap { width: min(100% - 3rem, 67rem); margin-inline: auto; }
@@ -149,6 +149,7 @@ h3 { font-size: 1.15rem; }
 
 /* Google Sites' white canvas, sticky navigation, and black contact bands. */
 @font-face { font-family: "Roboto Mono"; src: url("./assets/robotomono-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Roboto Mono"; src: url("./assets/robotomono-medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
 :root { --muted: #666; }
 h1, h2, h3 { overflow-wrap: normal; }
 .skip { z-index: 100; }
@@ -186,6 +187,7 @@ h1, h2, h3 { overflow-wrap: normal; }
 .footer-inner small { display: block; margin-top: 8px; }
 .footer-inner p a { overflow-wrap: anywhere; }
 @media (max-width: 650px) {
+  h1 { font-size: 36px; }
   html { scroll-padding-top: 168px; }
   .connect-bar { height: 96px; }
   .site-header { top: 96px; }

@@ -56,8 +56,10 @@
         <p>Tesla coils can get really complex, real fast. I'll stick to explaining at a relatively-high level. Reach out with questions!</p>
       </section>
       <details class="coil-dropdown" id="lightning"><summary>How can I make lightning?</summary><div class="dropdown-content">
-        <p>At high enough voltages, electrons have a tendency to drift off path from a conductor, and go off-roading through insulators.</p>
-        <p>(aka how lightning exists)</p>
+        <div class="lightning-opening">
+          <p>At high enough voltages, electrons have a tendency to drift off path from a conductor, and go off-roading through insulators.&nbsp;</p>
+          <p>(aka how lightning exists)</p>
+        </div>
         <p>. . . But why??</p>
         <p>To understand this phenomenon, its best to first understand how conductors and insulators work:</p>
         <div class="media-grid"><img src="../../assets/tesla-coil-03.webp" width="1280" height="570" alt="" loading="lazy" decoding="async"></div><div class="media-grid">
@@ -152,29 +154,36 @@
 <div class="content-block">
         <p>There are 7 main components in a teslacoil. I&#x27;ll work backwards, refferencing the schematic from right to left</p>
       </div>
-<div class="content-block">
+<section class="content-block coil-component" aria-label="Spark gap design">
+      <div>
         <div class="media-grid">
 <img src="../../assets/tesla-coil-22.webp" width="1280" height="308" alt="" loading="lazy" decoding="async">
 </div>
-        <p>7) BIG Spark Gap</p>
+        <h3 class="coil-component-title">7) BIG Spark Gap</h3>
         <p>Design Specs:</p>
         <ul><li>5ft long arcs of lightning</li><li>500kV, 100~500mA of current</li><li>Blue colors preffered</li></ul>
         <p>The spark gap should be over 5ft tall between electrodes. I can use the ground as the bottom electrode, and a pointy conductor for the for the positive electrode.</p>
-        <p>As for the negative electrode, I need a sharp metal to uneavenly concentrate charges at the tip. Something like a nail will do just fine considering the specs call for milliamps of current. A steel nail will be ideal since steel emits blue light when ionized.</p>
+      </div>
+      <div>
+        <p>As for the negative electrode, I need a sharp metal to uneavenly concentrate charges at the tip. Something like a nail will do just fine considering the specs call for milliamps of current.</p>
+        <p>A steel nail will be ideal since steel emits blue light when ionized.</p>
         <div class="media-grid">
 <img src="../../assets/tesla-coil-23.webp" width="480" height="266" alt="" loading="lazy" decoding="async">
 </div>
+      </div>
+      <div>
         <p>When dealing with high frequencies, it is best to use an RF ground (or Earth ground) as the negative electrode, as opposed to any other form of ground. This means, pounding metal rod, 6ft into the ground.</p>
         <p>This step took the most mistakes out of all...</p>
         <div class="media-grid">
 <img src="../../assets/tesla-coil-24.webp" width="1280" height="864" alt="" loading="lazy" decoding="async">
 </div>
       </div>
+      </section>
 <div class="content-block">
         <div class="media-grid">
 <img src="../../assets/tesla-coil-25.webp" width="1280" height="281" alt="" loading="lazy" decoding="async">
 </div>
-        <p>6) Top Load</p>
+        <h3 class="coil-component-title">6) Top Load</h3>
         <p>Design Specs:</p>
         <ul><li>Recomended ~30-40pF (at 100kHz)</li><li>r = 8&quot; minor diameter</li><li>R = 32&quot; major diameter</li></ul>
         <p>(Using inches for manufacturing simplicity)</p>
@@ -196,7 +205,7 @@
         <div class="media-grid">
 <img src="../../assets/tesla-coil-30.webp" width="1280" height="301" alt="" loading="lazy" decoding="async">
 </div>
-        <p>5) Secondary Coil</p>
+        <h3 class="coil-component-title">5) Secondary Coil</h3>
         <p>Design Specs:</p>
         <ul><li>Length equal to the toroid diameter</li><li>~1220 turns</li><li>26AWG enamel magnetic wire</li><li>~9&quot; diameter</li></ul>
         <div class="media-grid">
@@ -226,7 +235,7 @@
         <div class="media-grid">
 <img src="../../assets/tesla-coil-33.webp" width="1280" height="288" alt="" loading="lazy" decoding="async">
 </div>
-        <p>4) Primary Coil</p>
+        <h3 class="coil-component-title">4) Primary Coil</h3>
         <p>Required Specs:</p>
         <ul><li>&gt;7 turns</li><li>1/4&quot; copper tubing</li><li>Same height as secondary</li><li>Sturdy assembly</li><li>Strike rail @ 2x spacing from coil</li></ul>
         <div class="media-grid">
@@ -251,7 +260,7 @@
         <ul><li>Measured the full coil to be ~25.59µH at 100kHz</li><li>Allowed for tunable inductance by using high current alligator clips.</li></ul>
       </div>
 <div class="content-block">
-        <div class="media-grid"><img src="../../assets/tesla-coil-41.webp" width="1280" height="294" alt="" loading="lazy" decoding="async"></div><p>3) Main Capacitor</p>
+        <div class="media-grid"><img src="../../assets/tesla-coil-41.webp" width="1280" height="294" alt="" loading="lazy" decoding="async"></div><h3 class="coil-component-title">3) Main Capacitor</h3>
         <p>Required Specs:</p>
         <ul><li>100 - 130nF</li><li>24,000 - 30,000Vdc rated</li><li>Bleed resistors</li><li>Sturdy assembly</li></ul>
         <div class="media-grid">
@@ -292,7 +301,7 @@
         <div class="media-grid">
 <img src="../../assets/tesla-coil-50.webp" width="1280" height="298" alt="" loading="lazy" decoding="async">
 </div>
-        <p>2) Rotary Spark Gap</p>
+        <h3 class="coil-component-title">2) Rotary Spark Gap</h3>
         <p>Required Specs:</p>
         <ul><li>Brass electrodes on bakelite (high temp. resistivity)</li><li>Safety gap to ground (to protect MOTs)</li><li>4 presentations per revolution</li><li>300 breaks(sparks) per second (4500 rpm / ~50Vac)</li></ul>
         <div class="media-grid">
@@ -343,7 +352,7 @@
         <div class="media-grid">
 <img src="../../assets/tesla-coil-58.webp" width="1280" height="306" alt="" loading="lazy" decoding="async">
 </div>
-        <p>1) Power Supply</p>
+        <h3 class="coil-component-title">1) Power Supply</h3>
         <p>Required Specs:</p>
         <ul><li>120Vac 60Hz input</li><li>8800Vac 60Hz output</li><li>~100-300mA</li><li>Properly insulated</li><li>Portable</li></ul>
       </div>
