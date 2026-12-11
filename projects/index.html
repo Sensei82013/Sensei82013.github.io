@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Projects | Tobi Spitz</title>
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../home.css">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <script src="../motion.js" defer></script>
   <script src="../site.js" defer></script>
@@ -40,9 +41,88 @@
     <ul class="search-results"><li><a href="../">Home</a></li><li><a href="../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../projects/per/">Purdue Electric Racing</a></li><li><a href="../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../projects/chess/">Chess</a></li><li><a href="../projects/kicad-tools/">KiCad Tools</a></li><li><a href="../projects/air-quality-dashboard/">Air Quality Dashboard</a></li><li><a href="../projects/claude-music-keyboard/">Claude Music Keyboard</a></li><li><a href="../projects/cap/">Climate Action Plan</a></li><li><a href="../photography/">Photography</a></li><li><a href="../about/">About Tobi</a></li><li><a href="../projects/">Projects</a></li><li><a href="../photography/yosemite-pt1/">Yosemite pt1 (2023)</a></li><li><a href="../photography/yosemitie-pt2/">Yosemitie pt2 (2023)</a></li><li><a href="../photography/yosemitie-pt3/">Yosemitie pt3 (2023)</a></li><li><a href="../photography/gila/">Gila (2023)</a></li><li><a href="../photography/birds/">Birds (2023)</a></li><li><a href="../photography/canyon/">Canyon (2023)</a></li><li><a href="../photography/rock-tree/">Rock Tree (2023)</a></li><li><a href="../photography/on-the-wall/">On The Wall (2022)</a></li><li><a href="../photography/marine-reserve/">Marine Reserve (2023)</a></li><li><a href="../photography/cabos/">Cabos (2024)</a></li><li><a href="../photography/roadtrippin/">Roadtrippin (2023)</a></li><li><a href="../photography/blue-eyes/">Blue Eyes (2023)</a></li><li><a href="../photography/estrellitas/">Estrellitas (2022)</a></li><li><a href="../photography/hawks-canyon/">Hawks Canyon (2024)</a></li></ul>
     <p class="search-empty" hidden>No matching pages.</p>
   </dialog>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap home">
+    <section class="home-section home-tesla">
+      <img class="limited-image" src="../assets/home-01.webp" width="592" height="1077" style="--image-ratio: calc(592 / 1077)" alt="CAD rendering of the Tesla coil" fetchpriority="high">
+      <div class="home-copy">
+        <h1>500,000 VOLT TESLA COIL</h1>
+        <p>Purely for fun. Click to see the full design and manufacturing.</p>
+        <p class="home-muted">It's pretty cool according to my friends and professors...</p>
+        <p><a class="button" href="../projects/tesla-coil/">See more 👀</a></p>
+        <p class="home-soon">More coming soon!</p>
+      </div>
+    </section>
+    <section class="home-section home-flyback">
+      <figure>
+        <img src="../assets/home-02.webp" width="600" height="414" alt="High voltage plasma arc" loading="lazy">
+        <figcaption>15kV at 1kHz and &lt;100mA</figcaption>
+      </figure>
+      <figure class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/dJZtLxLYU8c" title="Musical Flyback Transformer demo" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption><a href="https://www.youtube.com/watch?v=dJZtLxLYU8c">Watch on YouTube</a></figcaption>
+      </figure>
+      <div class="home-copy">
+        <h2>Musical Flyback Transformer</h2>
+        <p>What a REAL Electric Keyboard Should Sound Like</p>
+        <p><a class="button" href="../projects/musical-flyback/">See the demo ➡️</a></p>
+      </div>
+    </section>
+    <section class="home-section home-racing">
+      <div class="home-copy">
+        <h2>PURDUE ELECTRIC RACING 🏎</h2>
+        <p>Temperature and voltage measuring PCB for 79.4V battery modules at Formula Electric Racing</p>
+      </div>
+      <div class="racing-images">
+        <img src="../assets/home-03.webp" width="896" height="684" alt="Purdue Electric Racing car and team" loading="lazy">
+        <img src="../assets/home-04.webp" width="1280" height="426" alt="Collector plate installed in the battery module" loading="lazy">
+        <img src="../assets/home-05.webp" width="1261" height="363" alt="Close-up of collector plate circuit boards" loading="lazy">
+      </div>
+      <p><a class="button" href="../projects/per/">See Collector Plates ➡️</a></p>
+    </section>
+    <section class="home-section home-extruder">
+      <img class="limited-image" src="../assets/home-06.webp" width="925" height="1170" style="--image-ratio: calc(925 / 1170)" alt="CAD rendering of the filament extruder" loading="lazy">
+      <div class="home-copy">
+        <h2>FILAMENT ♨️ EXTRUDER</h2>
+        <p>My first attempt at combatting the single-use plastic problem.</p>
+      </div>
+      <div class="extruder-images">
+        <img src="../assets/home-07.webp" width="968" height="971" alt="CAD rendering of the filament extruder controller board" loading="lazy">
+        <img src="../assets/home-08.webp" width="1280" height="982" alt="Filament extruder controller board with its connections labeled" loading="lazy">
+      </div>
+      <p><a class="button" href="../projects/filament-extruder/">See Filament Extruder ➡️</a></p>
+    </section>
+    <section class="home-section home-reflow">
+      <div class="home-copy">
+        <h2>Reflow Oven 🧑‍🍳</h2>
+        <p>. . . This is honestly just an excuse to make more PCBs.</p>
+        <p><a class="button" href="../projects/reflow-oven/">See Reflow Oven ➡️</a></p>
+      </div>
+      <img class="limited-image" src="../assets/home-09.webp" width="915" height="891" style="--image-ratio: calc(915 / 891)" alt="CAD rendering of the oven controller PCB" loading="lazy">
+    </section>
+    <section class="home-section home-story">
+      <div class="home-copy">
+        <h2>CLIMATE ACTION PLAN 🌎</h2>
+        <p>Realized that simply asking for change from polititians is not enough to make a difference.</p>
+        <p>Purdue University stands out among its Big Ten peers for lacking a comprehensive carbon neutrality plan with a specific target date. Rather than just advocating for change, we set out to prove it could be done.</p>
+        <p><strong>Our goal:</strong> to develop a proof-of-concept business plan outlining initiatives that make carbon neutrality not only achievable for Purdue but also financially compelling.</p>
+        <p>As of 2024, Purdue has yet to commit to a carbon neutrality target, but we’ve successfully brought several projects from our plan to life.</p>
+        <p>⬇ Check them out!</p>
+        <p><a class="button" href="../projects/cap/">See Climate Action Plan ➡️</a></p>
+      </div>
+    </section>
+    <section class="home-section home-photography">
+      <img class="limited-image" src="../assets/photo-yosemite-pt1.webp" width="1150" height="863" style="--image-ratio: calc(1150 / 863)" alt="Sunlight over a river in Yosemite" loading="lazy">
+      <div class="home-copy">
+        <h2>Photography</h2>
+        <p>I really enjoy wildlife photography :)</p>
+        <p><a class="button" href="../photography/">See Photos ➡️</a></p>
+      </div>
+    </section>
+
+
+    <section class="home-projects" aria-labelledby="project-directory">
 <div class="page-heading">
-      <h1>Projects</h1>
+      <h2 id="project-directory">All projects</h2>
       <p class="lede">Electronics, machines, software, and the experiments behind them.</p>
     </div>
     <ul class="project-list">
@@ -91,6 +171,7 @@
         <p>A proof-of-concept business plan for reaching carbon neutrality at Purdue.</p>
       </li>
     </ul>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
