@@ -18,7 +18,9 @@ main { --accent: #1c1c1c; --heading-font: var(--mono); }
 .coil-dropdown[open] > summary::after { transform: rotate(225deg); top: 32px; }
 #losses > summary { font: 400 16px/1.8 Montserrat, sans-serif; }
 .dropdown-content { display: grid; gap: 16px; padding: 24px 0; line-height: 1.8; }
-.dropdown-content p { max-width: none; }
+.dropdown-content p { max-width: none; margin-inline: 8px; }
+#lightning > .dropdown-content { padding-top: 12px; }
+#lightning .dropdown-content > p + .media-grid { margin-top: -2px; }
 .dropdown-content .media-grid { grid-template-columns: 1fr; }
 .dropdown-content img { width: 100%; height: auto; }
 .dropdown-content .media-grid > :only-child { width: 100%; }
