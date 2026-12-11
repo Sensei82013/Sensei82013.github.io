@@ -72,3 +72,71 @@
   .home-tesla img { --image-max-height: 464px; justify-self: center; margin-right: 0; }
   .home-extruder > img, .home-extruder > .home-copy, .home-reflow > img, .home-reflow > .home-copy { grid-column: auto; grid-row: auto; }
 }
+
+/* Shared Google Sites CAP media layout for Home and Projects. */
+.home-cap { border: 0; padding: 0; }
+.cap-intro { padding: 38px 8px; }
+.cap-intro h2 { margin: 0 0 28px; }
+.cap-intro p { line-height: 24px; }
+.cap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 510.7fr) minmax(0, 412.9fr) minmax(0, 293.4fr);
+  gap: 2.136%;
+  align-items: start;
+  padding-block: 24px;
+}
+.cap-team { width: 100%; height: auto; }
+.cap-copy {
+  display: grid;
+  gap: 16px;
+  padding: 24px 8px;
+  text-align: left;
+  color: #b7b7b7;
+  font: 400 16px/1.38 Montserrat, sans-serif;
+}
+.cap-document {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 100 / 129;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  text-decoration: none;
+  color: #111;
+}
+.cap-document > img {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.cap-document-label {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #f3f3f3;
+  text-align: left;
+  font: 400 16px/24px Arial, sans-serif;
+}
+.cap-document-label img { width: 24px; height: 24px; }
+.cap-actions { height: 112px; display: flex; justify-content: center; padding-top: 16.5px; }
+.cap-actions .button {
+  display: flex;
+  align-items: center;
+  width: min(100% - 2px, 400px);
+  height: 51px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 16px/24px Montserrat, sans-serif;
+}
+.cap-actions .button span { width: 100%; padding: 6px; border-radius: 4px; background: #ffd966; }
+.cap-actions .button:hover span { background: #f1cb60; }
+@media (max-width: 650px) {
+  .cap-row { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .cap-document { width: min(100%, 256.5px); justify-self: center; }
+}
