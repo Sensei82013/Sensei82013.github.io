@@ -1,8 +1,8 @@
 .about { width: min(89%, 1280px); }
-.about-intro { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: start; width: 83%; margin: 16px auto 70px; }
+.about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 402px); gap: 32px; align-items: start; width: 83%; margin: 16px auto 48px; }
 .about-intro > img { width: 100%; }
-.about-copy { padding: 8px; }
-.about-copy h1 { font: 400 24px/1.5 var(--mono); margin-bottom: 32px; }
+.about-copy { padding: 14px 8px 8px; }
+.about-copy h1 { font: 400 24px/1.5 var(--mono); margin-bottom: 28px; }
 .about-copy p { font: 400 16px/1.38 Montserrat, sans-serif; margin-bottom: 16px; }
 .about-copy p:last-child { margin-left: 20px; }
 .about-section { display: block; margin-bottom: 64px; }
@@ -17,10 +17,9 @@
 .about-goals > figure { grid-column: 2; }
 @media (max-width: 767px) {
   .about { width: 90%; }
-  .about-intro { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 32px; margin: 24px auto 40px; }
+  .about-intro { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 48px; margin: 24px auto 48px; }
   .about-copy h1 { font-size: 22.6667px; }
-  .about-copy p { line-height: 1.8; }
-  .about-section h2 { font-size: 26.6667px; }
+  .about-section h2 { font-size: 26.6667px; padding-bottom: 81px; }
   .about-photos, .about-maker, .about-goals { grid-template-columns: minmax(0, 1fr); gap: 0; margin-left: 0; }
   .about-photos figure { margin-bottom: 24px; }
   .about-maker figure { margin-bottom: 48px; }
