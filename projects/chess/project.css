@@ -29,5 +29,7 @@ main {
 
 @media (max-width: 650px) {
   .chess-renders-three { grid-template-columns: minmax(0, 1fr); }
+  .chess-dropdown > summary { display: grid; grid-template-columns: minmax(0, 1fr) 12px; align-items: center; gap: 22px; padding-right: 18px; font-size: 22.67px; }
+  .chess-dropdown > summary::after { position: static; }
 }
 .project-cover { margin-inline: auto; }
