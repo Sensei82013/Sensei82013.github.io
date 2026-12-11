@@ -56,6 +56,172 @@
 <img src="../../assets/chess-underside.webp" width="1300" height="894" alt="CAD rendering of the underside of the chess board" loading="lazy" decoding="async">
 </div>
       </div>
+      <section class="content-block chess-electronics" aria-labelledby="pcb-heading">
+        <h2 id="pcb-heading">The electronics</h2>
+        <p>Four production PCB tiles form the 448 × 448 mm board. On the playing side, A5–D8 and E5–H8 sit above A1–D4 and E1–H4; underside views are flipped left to right.</p>
+        <p class="chess-media-note">Select any image to view it at full resolution. These <a href="https://github.com/Sensei82013/Chess/pull/1">KiCad renders and schematics</a> show the available component models, not a complete assembly. Gerber views illustrate selected layers, not fabrication previews.</p>
+        <div class="media-grid chess-renders">
+          <figure>
+            <a href="./renders/board-top.webp" aria-label="Open full-size image: Playing side · four assembled tiles"><img src="./renders/board-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Playing side of the assembled four-tile chess PCB, with ranks and NFC coils" loading="lazy" decoding="async"></a>
+            <figcaption>Playing side · four assembled tiles</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/board-bottom.webp" aria-label="Open full-size image: Underside · four assembled tiles"><img src="./renders/board-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Underside of the four-tile chess PCB, flipped left to right" loading="lazy" decoding="async"></a>
+            <figcaption>Underside · four assembled tiles</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="content-block chess-electronics" aria-labelledby="layers-heading">
+        <h2 id="layers-heading">Copper and silkscreen</h2>
+        <div class="media-grid chess-renders chess-renders-three">
+          <figure>
+            <a href="./renders/board-gerber-front-silkscreen.webp" aria-label="Open full-size image: Front silkscreen"><img src="./renders/board-gerber-front-silkscreen-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Front silkscreen and board outline without copper" loading="lazy" decoding="async"></a>
+            <figcaption>Front silkscreen</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/board-gerber-copper.webp" aria-label="Open full-size image: Front and back copper"><img src="./renders/board-gerber-copper-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Assembled board copper layers, front in cyan and back in amber" loading="lazy" decoding="async"></a>
+            <figcaption>Front and back copper</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/board-gerber-back-silkscreen.webp" aria-label="Open full-size image: Copper with back silkscreen"><img src="./renders/board-gerber-back-silkscreen-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Underside copper layers with cream back silkscreen" loading="lazy" decoding="async"></a>
+            <figcaption>Copper with back silkscreen</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="content-block chess-electronics" aria-labelledby="tiles-heading">
+        <h2 id="tiles-heading">Individual tiles</h2>
+        <p>Top and bottom views of each tile, plus an angled view of the controller tile.</p>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>A5–D8 · Upper left</summary>
+          <div class="dropdown-content">
+        <div class="media-grid chess-renders">
+          <figure>
+            <a href="./renders/tile-a5-d8-top.webp" aria-label="Open full-size image: A5–D8 · playing side"><img src="./renders/tile-a5-d8-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A5–D8 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
+            <figcaption>A5–D8 · playing side</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/tile-a5-d8-bottom.webp" aria-label="Open full-size image: A5–D8 · underside"><img src="./renders/tile-a5-d8-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A5–D8 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
+            <figcaption>A5–D8 · underside</figcaption>
+          </figure>
+        </div>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>E5–H8 · Upper right</summary>
+          <div class="dropdown-content">
+        <div class="media-grid chess-renders">
+          <figure>
+            <a href="./renders/tile-e5-h8-top.webp" aria-label="Open full-size image: E5–H8 · playing side"><img src="./renders/tile-e5-h8-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E5–H8 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
+            <figcaption>E5–H8 · playing side</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/tile-e5-h8-bottom.webp" aria-label="Open full-size image: E5–H8 · underside"><img src="./renders/tile-e5-h8-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E5–H8 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
+            <figcaption>E5–H8 · underside</figcaption>
+          </figure>
+        </div>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>A1–D4 · Lower left · controller</summary>
+          <div class="dropdown-content">
+        <div class="media-grid chess-renders">
+          <figure>
+            <a href="./renders/tile-a1-d4-top.webp" aria-label="Open full-size image: A1–D4 · playing side"><img src="./renders/tile-a1-d4-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A1–D4 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
+            <figcaption>A1–D4 · playing side</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/tile-a1-d4-bottom.webp" aria-label="Open full-size image: A1–D4 · underside"><img src="./renders/tile-a1-d4-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A1–D4 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
+            <figcaption>A1–D4 · underside</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/tile-a1-d4-angled.webp" aria-label="Open full-size image: A1–D4 · angled view"><img src="./renders/tile-a1-d4-angled-preview.webp" width="1200" height="982" style="aspect-ratio: 1200 / 982" alt="Angled KiCad 3D view of the A1–D4 controller tile" loading="lazy" decoding="async"></a>
+            <figcaption>A1–D4 · angled view</figcaption>
+          </figure>
+        </div>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>E1–H4 · Lower right</summary>
+          <div class="dropdown-content">
+        <div class="media-grid chess-renders">
+          <figure>
+            <a href="./renders/tile-e1-h4-top.webp" aria-label="Open full-size image: E1–H4 · playing side"><img src="./renders/tile-e1-h4-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E1–H4 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
+            <figcaption>E1–H4 · playing side</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/tile-e1-h4-bottom.webp" aria-label="Open full-size image: E1–H4 · underside"><img src="./renders/tile-e1-h4-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E1–H4 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
+            <figcaption>E1–H4 · underside</figcaption>
+          </figure>
+        </div>
+          </div>
+        </details>
+      </section>
+      <section class="content-block chess-electronics" aria-labelledby="details-heading">
+        <h2 id="details-heading">A closer look</h2>
+        <div class="media-grid chess-renders chess-renders-three">
+          <figure>
+            <a href="./renders/detail-usb-c-and-rank-04.webp" aria-label="Open full-size image: USB-C and the rank 04 border"><img src="./renders/detail-usb-c-and-rank-04-preview.webp" width="978" height="978" style="aspect-ratio: 978 / 978" alt="Underside Gerber close-up of the USB-C connector and rank 04 border" loading="lazy" decoding="async"></a>
+            <figcaption>USB-C and the rank 04 border</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/detail-esp32-and-a3-coil.webp" aria-label="Open full-size image: ESP32 footprint and A3 NFC coil"><img src="./renders/detail-esp32-and-a3-coil-preview.webp" width="1200" height="758" style="aspect-ratio: 1200 / 758" alt="Underside Gerber close-up showing the ESP32 footprint beside the A3 NFC coil" loading="lazy" decoding="async"></a>
+            <figcaption>ESP32 footprint and A3 NFC coil</figcaption>
+          </figure>
+          <figure>
+            <a href="./renders/detail-front-rims-and-slits.webp" aria-label="Open full-size image: Front rims and LED slits"><img src="./renders/detail-front-rims-and-slits-preview.webp" width="1200" height="1003" style="aspect-ratio: 1200 / 1003" alt="KiCad 3D close-up of the A1–D4 tile front rims and LED slits" loading="lazy" decoding="async"></a>
+            <figcaption>Front rims and LED slits</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="content-block chess-electronics" aria-labelledby="schematics-heading">
+        <h2 id="schematics-heading">Schematics</h2>
+        <p>The root sheet for each tile and the NFC reader sheet for square A4. Open a sheet, then select its image to read the circuit at full size.</p>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>A5–D8 · root schematic</summary>
+          <div class="dropdown-content">
+          <figure>
+            <a href="./renders/tile-a5-d8-schematic-root.webp" aria-label="Open full-size image: A5–D8 · root schematic"><img src="./renders/tile-a5-d8-schematic-root-preview.webp" width="1200" height="849" style="aspect-ratio: 1200 / 849" alt="KiCad root schematic for the A5–D8 chess PCB tile" loading="lazy" decoding="async"></a>
+            <figcaption>A5–D8 · root schematic</figcaption>
+          </figure>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>E5–H8 · root schematic</summary>
+          <div class="dropdown-content">
+          <figure>
+            <a href="./renders/tile-e5-h8-schematic-root.webp" aria-label="Open full-size image: E5–H8 · root schematic"><img src="./renders/tile-e5-h8-schematic-root-preview.webp" width="1200" height="849" style="aspect-ratio: 1200 / 849" alt="KiCad root schematic for the E5–H8 chess PCB tile" loading="lazy" decoding="async"></a>
+            <figcaption>E5–H8 · root schematic</figcaption>
+          </figure>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>A1–D4 · root schematic</summary>
+          <div class="dropdown-content">
+          <figure>
+            <a href="./renders/tile-a1-d4-schematic-root.webp" aria-label="Open full-size image: A1–D4 · root schematic"><img src="./renders/tile-a1-d4-schematic-root-preview.webp" width="1200" height="849" style="aspect-ratio: 1200 / 849" alt="KiCad root schematic for the A1–D4 chess PCB tile" loading="lazy" decoding="async"></a>
+            <figcaption>A1–D4 · root schematic</figcaption>
+          </figure>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>E1–H4 · root schematic</summary>
+          <div class="dropdown-content">
+          <figure>
+            <a href="./renders/tile-e1-h4-schematic-root.webp" aria-label="Open full-size image: E1–H4 · root schematic"><img src="./renders/tile-e1-h4-schematic-root-preview.webp" width="1200" height="849" style="aspect-ratio: 1200 / 849" alt="KiCad root schematic for the E1–H4 chess PCB tile" loading="lazy" decoding="async"></a>
+            <figcaption>E1–H4 · root schematic</figcaption>
+          </figure>
+          </div>
+        </details>
+        <details class="coil-dropdown chess-dropdown">
+          <summary>Square A4 · NFC reader schematic</summary>
+          <div class="dropdown-content">
+          <figure>
+            <a href="./renders/tile-a1-d4-schematic-reader-a4.webp" aria-label="Open full-size image: Square A4 · NFC reader schematic"><img src="./renders/tile-a1-d4-schematic-reader-a4-preview.webp" width="1200" height="849" style="aspect-ratio: 1200 / 849" alt="KiCad schematic for the square A4 NFC reader on tile A1–D4" loading="lazy" decoding="async"></a>
+            <figcaption>Square A4 · NFC reader schematic</figcaption>
+          </figure>
+          </div>
+        </details>
+      </section>
     </article>
   </main>
   <footer class="site-footer">
