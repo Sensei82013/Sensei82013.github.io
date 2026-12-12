@@ -58,7 +58,6 @@
   .cap-row > * { width: 100%; }
   .cap-senate .cap-copy { width: calc(75% - 7px); align-self: center; }
   .reference-cap .cap-copy h2 { font-size: 22.6667px; }
-  .cap-card-title { font-size: 17.3333px; line-height: 26px; }
   /* Google Sites uses linked thumbnail cards instead of iframes on phones. */
   .cap-document { aspect-ratio: 4 / 3; border: 1px solid #e5e5e5; }
   .cap-document iframe { display: none; }
