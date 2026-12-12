@@ -1,7 +1,76 @@
-main {
-  --accent: #265832;
-  --heading-font: Georgia, serif;
-  --paper: #f0f5e9;
+/* Detail-page parity with the Google Site; keep these overrides local to CAP. */
+.project.reference-cap .page-heading {
+  display: block;
+  margin: 0;
+  padding: 30px 8px 78px;
+  text-align: center;
 }
-.page-heading { border-bottom: .3rem solid #6e8a5a; }
-.content-block { padding-left: 1rem; border-left: 2px solid #d5e1cd; }
+.reference-cap .page-heading h1 { font: 500 32px/1.5 var(--mono); }
+.reference-cap .content { gap: 0; }
+.reference-cap .content-block.cap-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+  padding: 24px 0;
+}
+.reference-cap .cap-copy { padding: 14px 8px; }
+.reference-cap .cap-copy h2 { margin: 0 0 28px; font: 500 24px/1.5 var(--mono); }
+.reference-cap .cap-copy p { font: 400 16px/24px Montserrat, sans-serif; text-align: justify; }
+.cap-senate .cap-copy { grid-column: 3 / span 3; }
+.cap-senate .cap-letter { grid-column: 6 / span 5; }
+.reference-cap .cap-exponent, .reference-cap .cap-competitions { margin-top: 88px; }
+.cap-exponent .cap-card { grid-column: 2 / span 5; }
+.cap-exponent .cap-copy { grid-column: 7 / span 4; }
+.cap-competitions .cap-copy { grid-column: 3 / span 4; }
+.cap-competitions .cap-copy h2 { text-align: center; }
+.cap-competitions .cap-card { grid-column: 7 / span 4; }
+.reference-cap .cap-card { display: block; border: 1px solid #e5e5e5; text-decoration: none; color: #1c1c1c; }
+.cap-card > img { width: 100%; margin-bottom: 4px; }
+.cap-card-copy { display: block; padding: 8px; }
+.cap-card-title { display: block; font: 400 18.6667px/28px var(--mono); color: #e6e3df; }
+.cap-card-description { display: block; margin-top: 16px; font: 400 16px/24px Montserrat, sans-serif; }
+.cap-card:hover .cap-card-title, .cap-card:focus-visible .cap-card-title { color: #1c1c1c; text-decoration: underline; }
+.cap-document { position: relative; min-width: 0; }
+.cap-document iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cap-letter { width: min(100%, 511px); aspect-ratio: 511 / 547; }
+.cap-slides { aspect-ratio: 402 / 267; border: 1px solid #d9d9d9; }
+.cap-green-slides { aspect-ratio: 402 / 268; }
+/* Mobile uses linked previews; desktop keeps the embeds' native open controls. */
+.cap-document-link { display: none; color: #333; text-decoration: none; }
+.cap-document-link > img, .cap-document-name > :not(.cap-open) { display: none; }
+.cap-document-name { display: block; }
+.cap-open { display: block; padding: 4px 8px; font: 20px/24px sans-serif; }
+.cap-awards > * { grid-column: span 4; min-width: 0; }
+.reference-cap figcaption { padding: 14px 8px; text-align: center; }
+.reference-cap figcaption h3 { font: 700 18.6667px/28px var(--mono); }
+.reference-cap figcaption p { margin-top: 16px; color: #b7b7b7; font: 400 16px/24px Montserrat, sans-serif; }
+.cap-co2 { font-family: Arial, sans-serif; }
+.cap-co2 sub { font-size: 60%; }
+.cap-separator { height: 88px; border: 0; margin: 0; }
+.reference-cap .cap-return { display: block; padding: 24px 0; }
+.cap-return a { display: block; width: calc((100% - 64px) / 3); margin: auto; padding: 8px; background: #ffd966; border-radius: 3px; font: 400 16px/20px Montserrat, sans-serif; text-align: center; text-decoration: none; }
+.cap-return a:hover { background: #f3cd4e; }
+@media (min-width: 1280px) {
+  .cap-letter { width: 511px; }
+}
+@media (max-width: 767px) {
+  .project.reference-cap .page-heading { padding-top: 38px; }
+  .reference-cap .page-heading h1 { font-size: 26.6667px; }
+  .reference-cap .content-block.cap-row { display: flex; flex-direction: column; gap: 48px; }
+  .cap-row > * { width: 100%; }
+  .cap-senate .cap-copy { width: calc(75% - 7px); align-self: center; }
+  .reference-cap .cap-copy h2 { font-size: 22.6667px; }
+  /* Google Sites uses linked thumbnail cards instead of iframes on phones. */
+  .cap-document { aspect-ratio: 4 / 3; border: 1px solid #e5e5e5; }
+  .cap-document iframe { display: none; }
+  .cap-document-link { position: absolute; inset: 0; display: flex; height: 100%; flex-direction: column; background: #000; }
+  .cap-document-link > img { display: block; width: 100%; min-height: 0; flex: 1; object-fit: contain; }
+  .cap-document-name { display: flex; align-items: center; gap: 8px; height: 48px; flex: 0 0 48px; padding: 12px; background: #f2f2f2; font: 14px/24px Arial, sans-serif; }
+  .cap-document-name > :not(.cap-open) { display: block; }
+  .cap-document-name > :nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap-document-name .cap-open { display: none; }
+  .cap-drive-icon { color: #188038; font-size: 24px; }
+  .cap-slides-icon { color: #fbbc04; font-size: 24px; }
+  .cap-return a { width: 100%; }
+}
