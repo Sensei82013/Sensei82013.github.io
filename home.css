@@ -91,6 +91,7 @@
 
 /* Shared Google Sites CAP media layout for Home and Projects. */
 .home-cap { border: 0; padding: 0; }
+.home-cap:last-child { margin-bottom: 0; }
 .cap-intro { padding: 38px 8px; }
 .cap-intro h2 { margin: 0 0 28px; }
 .cap-intro p { line-height: 24px; }
