@@ -1,7 +1,80 @@
-main {
-  --accent: #7b3824;
+/* Local Google Sites parity; shared project and navigation styles stay untouched. */
+.project.reference-filament {
+  width: calc(90% - 16px);
+  --accent: #1c1c1c;
   --heading-font: var(--mono);
-  --paper: #fbf1e8;
+  --paper: #fff;
 }
-.page-heading { border-top: 4px solid #ac5939; }
-.project-cover { margin-inline: auto; }
+.reference-filament .page-heading { display: block; margin: 0; padding: 24px 8px 32px; text-align: center; }
+.reference-filament .page-heading h1 { color: #000; font: 500 48px/1.38 var(--mono); }
+.reference-filament .content { display: block; }
+.reference-filament .content-block { display: block; padding: 24px 0; }
+.reference-filament .content-block p { max-width: none; }
+.reference-filament .content h2 { color: #000; }
+.reference-filament .technical-copy, .reference-filament .stm32-copy { color: #b7b7b7; font: 400 16px/28px var(--mono); text-align: justify; }
+.reference-filament .content-block .technical-copy { line-height: 28px; }
+.reference-filament .capstone-intro { padding: 38px 8px; text-align: center; }
+.reference-filament .capstone-intro h2 { font: 400 24px/36px var(--mono); }
+.reference-filament .capstone-intro h2 span { font-size: 18.6667px; line-height: 28px; }
+.reference-filament .capstone-intro p { margin-top: 28px; color: #b7b7b7; line-height: 25px; }
+.reference-filament .media-grid { gap: 32px; }
+.reference-filament .opening-render { grid-column: span 6; }
+.reference-filament .opening-render img { width: 100.9796%; max-width: none; margin-left: -.4898%; }
+.reference-filament .opening-media .video { position: relative; grid-column: 8 / span 4; }
+.reference-filament .video iframe { aspect-ratio: 10 / 19; min-height: 0; border: 0; background: #fff; }
+/* A direct link remains available if the third-party player cannot load. */
+.reference-filament .media-fallback { position: absolute; top: 100%; width: 100%; margin-top: 4px; font: 400 12px/20px var(--mono); }
+.reference-filament .motivation { padding: 78px 8px 38px; }
+.reference-filament .motivation p + p { margin-top: 18.6667px; }
+.reference-filament .motivation .capstone-scope { margin-top: 16px; color: #b7b7b7; font: 400 16px/25px var(--mono); text-align: justify; }
+.reference-filament .cad-pair { margin-top: 88px; }
+.reference-filament .cad-pair img[src$="filament-extruder-03.webp"] { margin-top: 131px; }
+.reference-filament .pcb-intro { margin-top: 88px; padding: 38px 8px 78px; }
+.reference-filament .pcb-intro p { margin-left: calc((100% + 48px) / 12); }
+.reference-filament .pcb-pair img:first-child { grid-column: span 5; }
+.reference-filament .pcb-pair img:last-child { grid-column: span 7; }
+.reference-filament .stm32-section { margin-top: 88px; }
+.reference-filament .stm32-section .media-grid > img { grid-column: span 9; }
+.reference-filament .stm32-copy { grid-column: span 3; padding: 54px 8px 14px; }
+.reference-filament .stm32-copy h3 { font: 400 18.6667px/28px var(--mono); }
+.reference-filament .stm32-copy span { font: 400 16px/24px var(--mono); }
+.reference-filament .stm32-copy h3 + h3 { margin-top: 37.1667px; }
+.reference-filament .stm32-copy ul { padding-left: 20px; font-size: 18.6667px; line-height: 28px; }
+.reference-filament .stm32-copy li { margin-top: 6px; }
+.reference-filament .code-intro { padding: 80px 8px 38px; }
+.reference-filament .wiring-section { margin-top: 76px; }
+.reference-filament .wiring-section .media-grid > img { grid-column: 4 / span 7; width: 100%; }
+.reference-filament .prototype-intro { margin-top: 76px; padding: 32px 8px; }
+.reference-filament .prototype-intro p { text-align: center; }
+.reference-filament .prototype-pair { margin-top: 76px; padding-bottom: 38px; background: #efefef; box-shadow: 0 0 0 100vmax #efefef; clip-path: inset(0 -100vmax); }
+.reference-filament .prototype-pair figure { padding-bottom: 38px; }
+.reference-filament .bom-section { margin-top: 88px; padding: 38px 0 24px; text-align: center; }
+.reference-filament .bom-section h2 { margin-inline: 8px; font: 400 32px/48px var(--mono); }
+.reference-filament .bom-section > p { margin: 28px 8px 54px; text-align: center; }
+.reference-filament .bom-preview { position: relative; }
+.reference-filament .bom-preview iframe { display: block; width: 100%; aspect-ratio: 1469 / 624.19; border: 1px solid #eee; }
+.reference-filament .sheet-mobile { display: none; }
+.reference-filament .project-resources { position: absolute; top: 100%; width: 100%; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 24px; padding-top: 4px; font: 400 12px/20px var(--mono); }
+.reference-filament .back-row { padding: 24px 0; text-align: center; }
+.reference-filament .back-row .button { width: calc((100% - 64px) / 3); padding: 8px 12px; border: 0; border-radius: 3px; background: #ffd966; font: 400 16px/20px Montserrat, sans-serif; }
+.reference-filament .back-row .button:hover { background: #f9cb4e; }
+.reference-filament + .site-footer { margin-top: 0; }
+
+@media (max-width: 767px) {
+  .project.reference-filament { width: 90%; }
+  .reference-filament .page-heading { padding: 32px 8px; }
+  .reference-filament .page-heading h1 { font-size: 36px; }
+  .reference-filament .capstone-intro h2 { font-size: 22.6667px; line-height: 34px; }
+  .reference-filament .media-grid { gap: 48px; }
+  .reference-filament .opening-render { overflow: hidden; }
+  .reference-filament .cad-pair img[src$="filament-extruder-03.webp"] { width: 74.21%; }
+  .reference-filament .pcb-intro p { margin-left: 0; }
+  .reference-filament .stm32-copy { width: 73%; padding-bottom: 14px; }
+  .reference-filament .bom-section h2 { font-size: 26.6667px; line-height: 40px; }
+  .reference-filament .bom-preview iframe { display: none; }
+  .reference-filament .sheet-mobile { position: relative; display: block; aspect-ratio: 4 / 3; border: 1px solid #ddd; color: #333; text-align: left; text-decoration: none; }
+  .reference-filament .sheet-thumbnail { position: absolute; inset: 0 0 56px; width: 100%; height: calc(100% - 56px); object-fit: contain; background: #000; }
+  .reference-filament .sheet-label { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 12px; padding: 16px 12px; background: #f2f2f2; font: 300 16px/24px Arial, sans-serif; }
+  .reference-filament .project-resources { row-gap: 0; }
+  .reference-filament .back-row .button { width: 100%; }
+}
