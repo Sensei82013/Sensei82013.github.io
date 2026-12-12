@@ -28,6 +28,8 @@
 .reference-per .per-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .reference-per .per-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .reference-per .per-early { grid-template-columns: minmax(0, 1fr) minmax(0, 2.081081fr); }
+/* Override the legacy twelve-track placement from reference.css. */
+.reference-per .per-early > img { grid-column: auto; }
 .reference-per .per-design { padding-top: 40px; }
 .reference-per .per-prose { padding: 14px 8px; font: 400 16px/1.38 var(--heading-font); }
 .reference-per .per-prose p { line-height: 1.38; margin-bottom: 10.6667px; }
