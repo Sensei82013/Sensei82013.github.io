@@ -18,7 +18,7 @@
 .home-tesla img { --image-max-height: 533.8px; justify-self: end; }
 .home-tesla .button { margin-top: 0; }
 .home-tesla .home-copy p:has(.button) { margin-top: 5.5px; }
-.home-tesla .home-copy .home-soon { margin-top: 48px; }
+.home-tesla .home-copy .home-soon { margin-top: 41.5px; }
 .home-flyback {
   display: grid;
   grid-template-columns: minmax(0, 402fr) minmax(0, 511fr) minmax(0, 293fr);
@@ -44,13 +44,14 @@
 .home-story .home-copy { max-width: 68ch; margin-inline: auto; }
 .home-extruder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
 .home-extruder > .home-copy, .home-reflow > .home-copy { justify-items: start; text-align: left; }
-.home-extruder > .home-copy { grid-column: 4 / span 6; }
-.home-extruder > img { grid-column: 10 / span 2; --image-max-height: 235.8px; justify-self: center; }
-.extruder-images { display: grid; grid-column: 1 / -1; grid-template-columns: 4fr 6.16fr; gap: 32px; align-items: start; width: min(100%, 1054px); margin: 48px auto 24px; }
+.home-extruder > .home-copy { grid-column: 4 / span 6; align-self: start; }
+.home-extruder > img { grid-column: 10 / span 2; width: 186.5px; max-width: calc(100% + 2px); --image-max-height: 235.8px; justify-self: center; }
+.home-extruder > p { height: 114px; }
+.extruder-images { display: grid; grid-column: 1 / -1; grid-template-columns: 4fr 6.16fr; gap: 32.65px; align-items: start; width: min(100%, 1054px); margin: 48px auto 24px; }
 .home-reflow { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
 .home-reflow > img { grid-column: 2 / span 4; }
 .home-reflow > .home-copy { grid-column: 6 / -1; }
-.home-reflow .home-copy > p { margin-top: 126px; }
+.home-reflow .home-copy > p { margin-top: 127px; }
 .home-reflow .showcase-action { margin-top: 24px; }
 .home-reflow img, .home-photography img { --image-max-height: 391.5px; justify-self: center; }
 .home-projects { text-align: center; padding-top: 1.25rem; }
@@ -81,18 +82,19 @@
   .home-tesla, .home-extruder, .home-reflow, .home-photography, .home-flyback, .home-racing { grid-template-columns: minmax(0, 1fr); }
   .home-flyback { gap: 48px; }
   .home-flyback h2 { font-size: 29.3333px; line-height: 1.5; }
-  .home-flyback .home-copy { padding: 29.5px 8px 14px; }
+  .home-flyback .home-copy { padding: 42.5px 8px 26.5px; }
   .racing-overview h2 { line-height: 1.5; }
   .racing-detail { margin-top: 48px; }
   .home .home-soon { font-size: 36px; }
   .home-tesla .button > span { padding-inline: 3.25px; }
+  .home-tesla .home-copy .home-soon { margin-top: 40.4px; }
   .extruder-images { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .home-tesla { gap: 48px; padding-top: 24px; }
   .home-tesla img { --image-max-height: 466.7px; justify-self: center; }
   .home-extruder > img, .home-extruder > .home-copy, .home-reflow > img, .home-reflow > .home-copy { grid-column: auto; }
   .home-extruder > img { width: min(100%, 163px); margin-top: 66.5px; }
   .home-reflow > .home-copy { margin-top: 48px; }
-  .home-reflow .home-copy > p { margin-top: 126px; }
+  .home-reflow .home-copy > p { margin-top: 127px; }
 }
 
 /* Shared Google Sites CAP media layout for Home and Projects. */

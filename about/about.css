@@ -19,7 +19,7 @@
 .about-maker figcaption { font: 400 16px/28px var(--mono); }
 .about-maker figcaption > span { font-size: 16px; color: #b7b7b7; }
 .about-section:has(.about-maker) { padding-bottom: 88px; }
-.about-goals { position: relative; grid-template-columns: 3fr 5.22fr 3fr; margin: 18.5px 0 0 8.56%; column-gap: 32.65px; padding-top: 21.5px; }
+.about-goals { position: relative; grid-template-columns: 3fr 5.22fr 3fr; margin: 18.5px 0 0 8.56%; column-gap: 32.65px; padding-top: 24px; }
 .about-goals > figure:first-child figcaption { padding-top: 12px; }
 .about-goals > figure:first-child { position: relative; top: -2.5px; }
 .about-goals::before { left: -9.362%; }
@@ -38,6 +38,7 @@
   .about-photos, .about-goals { margin-top: 59px; }
   .about-photos::before, .about-goals::before { top: -30px; }
   .about-goals::before { left: 0; }
+  .about-goals { padding-top: 21.5px; }
   .about-goals > figure:nth-child(odd) { width: min(100%, 256.5px); justify-self: center; }
   .about-goals > figure:first-child { top: 0; }
 }

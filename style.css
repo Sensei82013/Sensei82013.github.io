@@ -193,6 +193,7 @@ h1, h2, h3 { overflow-wrap: normal; }
 .footer-inner small { display: block; margin-top: 10.6667px; font: 400 10.6667px/16px Montserrat, sans-serif; }
 .footer-inner p a { overflow-wrap: anywhere; }
 .footer-inner p > a { font-size: 24px; }
+.footer-inner p > a > span { font-size: 18.6667px; }
 .footer-links { justify-content: center; flex-wrap: nowrap; gap: 12px; margin-top: 28px; }
 .footer-links a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 3px; background: #5f6368; }
 .footer-links img { width: 28px; height: 28px; }
