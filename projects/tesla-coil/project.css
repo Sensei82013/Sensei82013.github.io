@@ -1,73 +1,391 @@
-main { --accent: #1c1c1c; --heading-font: var(--mono); }
-.project { width: min(89%, 1280px); }
-.coil-intro { text-align: center; padding: 30px 0 54px; }
-.coil-intro h1 { font: 500 32px/1.5 var(--mono); margin-bottom: 32px; }
-.coil-intro p { font: 400 16px/1.5 var(--mono); }
-.coil-hero { margin-bottom: 48px; }
-.coil-hero .media-grid { display: flex; align-items: start; justify-content: center; gap: 140px; }
-.coil-hero img { height: 540px; width: auto; max-width: calc(50% - 70px); object-fit: contain; }
-.content { gap: 32px; }
-.content-block { padding: 16px 0; }
-.coil-theory { background: #f4f4f4; padding: 32px 24px; }
-.coil-theory h2 { color: #243c80; font: 500 40px/1.5 var(--mono); text-align: center; }
-.coil-theory p { max-width: none; }
-.coil-dropdown { min-width: 0; }
-.coil-dropdown summary { position: relative; list-style: none; cursor: pointer; border-bottom: 1px solid #777; padding: 16px 42px 16px 8px; font: 400 24px/1.5 var(--mono); }
-.coil-dropdown summary::-webkit-details-marker { display: none; }
-.coil-dropdown summary::after { content: ""; position: absolute; right: 18px; top: 27px; width: 10px; height: 10px; border: solid #777; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.coil-dropdown[open] > summary::after { transform: rotate(225deg); top: 32px; }
-#losses > summary { font: 400 16px/1.8 Montserrat, sans-serif; }
-.dropdown-content { display: grid; gap: 16px; padding: 24px 0; line-height: 1.8; }
-.dropdown-content p { max-width: none; margin-inline: 8px; }
-#lightning > .dropdown-content { padding-top: 12px; }
-#lightning .dropdown-content > p + .media-grid { margin-top: -2px; }
-.dropdown-content .media-grid { grid-template-columns: 1fr; }
-.dropdown-content img { width: 100%; height: auto; }
-.dropdown-content .media-grid > :only-child { width: 100%; }
-.coil-dropdown-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 30px; align-items: start; padding-block: 16px; }
-.centered { text-align: center; justify-items: center; }
-.centered p { max-width: none; }
-.centered .media-grid { width: min(100%, 900px); }
-.coil-manufacturing { border-block: 2px solid #aaa; padding-block: 32px; text-align: center; }
-.coil-manufacturing h2 { font: 500 40px/1.5 var(--mono); }
-.coil-component { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
-.coil-component > div { display: grid; gap: 16px; min-width: 0; line-height: 1.5; }
-.coil-component > div:nth-child(1) { grid-column: span 5; }
-.coil-component > div:nth-child(2) { grid-column: span 3; }
-.coil-component > div:nth-child(3) { grid-column: span 4; }
-.coil-component p, .coil-component h3, .coil-component ul { margin-inline: 8px; }
-.coil-component-title { font: 500 40px/1.5 var(--mono); }
-.content-block .media-grid { justify-items: center; }
-.content-block:not(.coil-hero) .media-grid { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; justify-content: center; }
-.content-block:not(.coil-hero) .media-grid > img { width: min(100%, var(--reference-width, 836.7px)); height: auto; }
-.content-block:not(.coil-hero) .media-grid > .media-grid { display: contents; }
-.coil-back { text-align: center; padding-block: 24px; }
-[id] { scroll-margin-top: 16px; }
-/* Display widths measured on the live reference; intrinsic ratios stay in HTML. */
-img[src$="tesla-coil-21.webp"], img[src$="tesla-coil-60.webp"], img[src$="tesla-coil-61.webp"] { --reference-width: 619.4px; }
-img[src$="tesla-coil-22.webp"], img[src$="tesla-coil-25.webp"], img[src$="tesla-coil-28.webp"], img[src$="tesla-coil-30.webp"], img[src$="tesla-coil-33.webp"], img[src$="tesla-coil-39.webp"], img[src$="tesla-coil-41.webp"], img[src$="tesla-coil-48.webp"], img[src$="tesla-coil-49.webp"], img[src$="tesla-coil-50.webp"], img[src$="tesla-coil-58.webp"], img[src$="tesla-coil-62.webp"] { --reference-width: 510.7px; }
-img[src$="tesla-coil-23.webp"], img[src$="tesla-coil-31.webp"], img[src$="tesla-coil-32.webp"], img[src$="tesla-coil-34.webp"], img[src$="tesla-coil-40.webp"], img[src$="tesla-coil-42.webp"], img[src$="tesla-coil-46.webp"], img[src$="tesla-coil-47.webp"], img[src$="tesla-coil-52.webp"], img[src$="tesla-coil-59.webp"] { --reference-width: 293.4px; --reference-phone: 256.5px; }
-img[src$="tesla-coil-24.webp"], img[src$="tesla-coil-26.webp"], img[src$="tesla-coil-29.webp"], img[src$="tesla-coil-35.webp"], img[src$="tesla-coil-36.webp"], img[src$="tesla-coil-37.webp"], img[src$="tesla-coil-38.webp"], img[src$="tesla-coil-45.webp"], img[src$="tesla-coil-51.webp"], img[src$="tesla-coil-53.webp"], img[src$="tesla-coil-54.webp"], img[src$="tesla-coil-55.webp"], img[src$="tesla-coil-56.webp"], img[src$="tesla-coil-57.webp"], img[src$="tesla-coil-63.webp"], img[src$="tesla-coil-64.webp"], img[src$="tesla-coil-65.webp"] { --reference-width: 402.1px; }
-img[src$="tesla-coil-27.webp"] { --reference-width: 728.1px; }
-img[src$="tesla-coil-43.webp"], img[src$="tesla-coil-44.webp"] { --reference-width: 184.7px; --reference-phone: 161.5px; }
-@media (max-width: 900px) {
-  .coil-dropdown-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-  .coil-hero .media-grid { gap: 50px; }
-  .coil-hero img { max-width: calc(50% - 25px); }
+/* Tesla Coil only. Twelve tracks retain the Google reference's component groups. */
+@font-face {
+  font-family: "Coil Roboto Mono";
+  src: url("./media/robotomono.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
 }
-@media (max-width: 650px) {
-  .project { width: 90%; }
-  .coil-intro { padding: 40px 0 42px; }
-  .coil-intro h1 { font-size: 26.6667px; margin-bottom: 32px; }
-  .coil-intro p { font-size: 16px; line-height: 2.1; }
-  .coil-hero .media-grid { flex-direction: column; align-items: center; gap: 48px; }
-  .coil-hero img { width: min(100%, calc(480px * var(--image-ratio))); height: auto; max-width: 100%; }
-  .coil-dropdown-grid { grid-template-columns: 1fr; gap: 24px; width: min(100%, 256px); margin-inline: auto; }
-  .coil-dropdown summary { font-size: 22.6667px; }
-  .coil-theory { padding: 24px 16px; }
-  .coil-theory h2, .coil-manufacturing h2 { font-size: 30.6667px; }
-  .coil-component-title { font-size: 30.6667px; }
-  .coil-component { grid-template-columns: minmax(0, 1fr); }
-  .coil-component > div:nth-child(n) { grid-column: 1 / -1; }
-  .content-block:not(.coil-hero) .media-grid > img { width: min(100%, var(--reference-phone, 100%)); }
+@font-face {
+  font-family: "Coil Roboto Mono";
+  src: url("./media/robotomono-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Coil Montserrat";
+  src: url("../../assets/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Coil Montserrat";
+  src: url("./media/montserrat-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.tesla-page {
+  --mono: "Coil Roboto Mono", "Noto Color Emoji", ui-monospace, monospace;
+  --heading-font: "Coil Montserrat", "Noto Color Emoji", system-ui, sans-serif;
+}
+html:has(.tesla-page)::-webkit-scrollbar { width: 9px; }
+html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius: 9px; }
+.project {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.project .coil-row.content-block {
+  display: block;
+  padding: 24px 0;
+}
+.project .coil-frame {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+.project .coil-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  container-type: inline-size;
+}
+.project .coil-cell {
+  min-width: 0;
+  grid-column: span var(--span, 12);
+  padding-inline: 1.25cqw;
+}
+@media (min-width: 768px) {
+  .project .coil-cell--wide-copy { padding-inline: .8333333cqw; }
+}
+.project .coil-intro.content-block { padding-top: 16px; }
+.project .coil-theory { background: #f4f4f4; }
+.project .coil-unit { min-width: 0; }
+.project .coil-unit > img { width: 100%; height: auto; }
+.project .coil-copy {
+  padding: 14px 8px;
+  font: 400 16px/normal Arial, sans-serif;
+  color: #1c1c1c;
+}
+.project .coil-copy--compact { padding-block: 8px; }
+.project .coil-copy p,
+.project .coil-copy h1,
+.project .coil-copy h2,
+.project .coil-copy h3,
+.project .coil-copy ul,
+.project .coil-copy ol { max-width: none; }
+:where(.project .coil-copy p) { font-family: var(--heading-font); line-height: 24px; }
+:where(.project .coil-copy p + p) { margin-top: 16px; }
+.project :where(.coil-copy ul, .coil-copy ol) {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style-type: square;
+}
+.project :where(.coil-copy li) { margin-left: 40px; }
+.project :where(.coil-copy li + li) { margin-top: 6px; }
+.project .coil-copy a { color: #6d9eeb; overflow-wrap: anywhere; }
+.project .coil-rule {
+  height: 2px;
+  margin: 8px -8px;
+  border: 0;
+  background: #ccc;
+}
+.project .coil-section-break { height: 88px; }
+.project .coil-divider-band { height: 18px; }
+.project .coil-dropdown { min-width: 0; }
+.project .coil-dropdown > summary {
+  list-style: none;
+  position: relative;
+  cursor: pointer;
+  border-bottom: 1px solid #9e9e9e;
+}
+.project .coil-dropdown > summary::-webkit-details-marker { display: none; }
+.project .coil-summary .coil-copy { display: block; padding-right: 48px; }
+.project .coil-summary::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.project .coil-dropdown[open] > summary::after { transform: rotate(225deg); }
+.project .dropdown-content { display: block; }
+.project .coil-embed { position: relative; width: 100%; margin: 0; }
+.project .coil-embed iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: var(--embed-ratio);
+  border: 0;
+  background: #f4f4f4;
+}
+.project .coil-embed figcaption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 3px 6px;
+  background: #fffe;
+  font: 400 12px/18px var(--heading-font);
+  text-align: center;
+}
+.project .coil-embed a { color: #315c9b; }
+.project .coil-bom-card { display: none; }
+.project .coil-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--carousel-ratio);
+  overflow: hidden;
+  background: #fff;
+  touch-action: pan-y pinch-zoom;
+}
+.project .coil-slides,
+.project .coil-slide { width: 100%; height: 100%; margin: 0; }
+.project .coil-slide[hidden] { display: none; }
+.project .coil-slide img {
+  width: 100%;
+  height: calc(100% - 42.8px);
+  object-fit: cover;
+}
+.project .coil-slide figcaption {
+  position: absolute;
+  bottom: 16px;
+  width: 100%;
+  padding: 3px 8px;
+  color: #1c1c1c;
+  background: #fffffff0;
+  font: 400 10.6667px/12.8px var(--heading-font);
+  text-align: center;
+  display: flex;
+  justify-content: safe center;
+  white-space: nowrap;
+}
+.project .coil-carousel button {
+  appearance: none;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.project .coil-previous,
+.project .coil-next {
+  position: absolute;
+  top: calc(50% - 42px);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  text-shadow: 0 1px 4px #000;
+  font: 400 42px/42px Arial, sans-serif;
+}
+.project .coil-previous { left: 0; }
+.project .coil-next { right: 0; }
+.project .coil-dots {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  height: 26px;
+}
+.project .coil-dots button {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 8px;
+}
+.project .coil-dots button::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+}
+.project .coil-dots button[aria-pressed="true"]::after { background: #555; }
+.project .coil-carousel button:focus-visible { outline-offset: -3px; }
+.project .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.project .coil-back { text-align: center; }
+.project .coil-back .button {
+  width: 402.06px;
+  max-width: 100%;
+  height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  background: #ffd966;
+  font: 400 16px/24px var(--heading-font);
+}
+.coil-footer .coil-footer-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.coil-footer-icons a { padding: 2px; }
+.coil-footer-icons img { width: 28px; height: 28px; }
+.coil-footer small {
+  display: block;
+  padding-top: 10.6667px;
+  font: 400 10.6667px/16px var(--heading-font);
+}
+@media (max-width: 767px) {
+  .project .coil-row.content-block { padding-block: 0; }
+  .project .coil-frame { padding-inline: 5px; }
+  .project .coil-cell {
+    grid-column: span var(--phone-span, 12);
+    width: var(--phone-width, 100%);
+    padding-inline: 3.75cqw;
+    justify-self: center;
+  }
+  .project .coil-cell--spacer { display: none; }
+  .project .coil-divider-band { height: 59px; padding-block: 20px; }
+  .project .coil-embed iframe { aspect-ratio: var(--embed-phone-ratio, var(--embed-ratio)); }
+  .project .coil-back.content-block { padding: 24px 19.25px; }
+  .project .coil-back .coil-frame { padding: 0; }
+  .project .coil-bom > iframe,
+  .project .coil-bom > figcaption { display: none; }
+  .project .coil-bom-card {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 48px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid #e3e3e3;
+    background: #f1f1f1;
+    color: #000;
+    font: 400 16px/normal Arial, sans-serif;
+    text-decoration: none;
+  }
+  .project .coil-bom-card .coil-bom-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+  .project .coil-bom-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .project .coil-bom-card-title img { width: 20px; height: 20px; }
+}
+
+/* Measured rich-text variants: rendered spans, not Google parent defaults. */
+.project .coil-type-1 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(0, 0, 0); text-align: center; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-2 { font-family: var(--mono); font-size: 32px; font-weight: 500; line-height: 48px; color: rgb(0, 0, 0); text-align: center; font-style: normal; vertical-align: baseline; }
+.project .coil-type-3 { font-family: var(--mono); font-size: 32px; font-weight: 500; line-height: 48px; color: rgb(0, 0, 0); text-align: center; font-style: normal; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-4 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(0, 0, 0); text-align: center; font-style: normal; vertical-align: baseline; }
+.project .coil-type-5 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(0, 0, 0); text-align: center; font-style: normal; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-6 { font-size: 12.0pt; vertical-align: baseline; line-height: 1.5; }
+.project .coil-type-7 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: center; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-8 { font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 60px; color: rgb(28, 28, 28); text-align: center; font-style: normal; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-9 { font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 60px; color: rgb(28, 28, 28); text-align: center; font-style: normal; vertical-align: baseline; }
+.project .coil-type-10 { font-family: var(--mono); font-size: 18.6667px; font-weight: 400; line-height: 28px; color: rgb(230, 227, 223); text-align: center; font-style: normal; list-style-type: disc; margin-top: 18.6667px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-11 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(0, 0, 0); text-align: center; font-style: italic; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-12 { color: #000000; font-family: var(--heading-font); font-size: 12.0pt; font-style: italic; font-weight: 400; vertical-align: baseline; line-height: 1.5; }
+.project .coil-type-13 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(0, 0, 0); text-align: center; font-style: italic; vertical-align: baseline; }
+.project .coil-type-14 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-15 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-16 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 28.8px; color: rgb(28, 28, 28); text-align: left; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-17 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 28.8px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-type-18 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 28.8px; color: rgb(28, 28, 28); text-align: left; font-style: normal; list-style-type: disc; margin-top: 16px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-inset-4 { padding-top: 2.5%; }
+.project .coil-inset-5 { padding-top: 2.5%; }
+.project .coil-type-19 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(0, 0, 0); text-align: left; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-20 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(0, 0, 0); text-align: left; font-style: normal; }
+.project .coil-type-21 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: center; font-style: normal; }
+.project .coil-type-22 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: center; font-style: normal; font-variant: normal; }
+.project .coil-type-23 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(0, 0, 0); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-type-24 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-type-25 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; text-decoration: underline; }
+.project .coil-type-26 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; }
+.project .coil-type-27 { font-variant: normal; }
+.project .coil-type-28 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; list-style-type: disc; margin-top: 16px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-29 { font-family: sans-serif; font-size: 16px; font-weight: 400; line-height: normal; color: rgb(0, 0, 0); text-align: start; font-style: normal; list-style-type: square; margin-top: 6px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0; }
+.project .coil-type-30 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: normal; color: rgb(28, 28, 28); text-align: start; font-style: normal; list-style-type: square; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 20px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-31 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; list-style-type: square; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-32 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: normal; color: rgb(28, 28, 28); text-align: start; font-style: normal; list-style-type: square; margin-top: 6px; margin-right: 0px; margin-bottom: 0px; margin-left: 20px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-33 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: normal; list-style-type: disc; margin-top: 16px; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-34 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: italic; font-variant: normal; text-decoration: underline; }
+.project .coil-type-35 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: italic; font-variant: normal; }
+.project .coil-type-36 { font-family: var(--mono); font-size: 16px; font-weight: 700; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: italic; font-variant: normal; }
+.project .coil-type-37 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: italic; }
+.project .coil-type-38 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-type-39 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 22.08px; color: rgb(28, 28, 28); text-align: left; font-style: normal; }
+.project .coil-type-40 { font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 60px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-41 { font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 60px; color: rgb(28, 28, 28); text-align: left; font-style: normal; vertical-align: baseline; }
+.project .coil-type-42 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: normal; color: rgb(28, 28, 28); text-align: start; font-style: normal; list-style-type: square; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 40px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-43 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: italic; font-variant: normal; }
+.project .coil-type-44 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: normal; color: rgb(28, 28, 28); text-align: start; font-style: normal; list-style-type: square; margin-top: 6px; margin-right: 0px; margin-bottom: 0px; margin-left: 40px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-45 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: italic; }
+.project .coil-type-46 { font-family: var(--heading-font); font-size: 16px; font-weight: 700; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-inset-6 { padding-top: 30.1406px; }
+.project .coil-type-47 { font-family: sans-serif; font-size: 16px; font-weight: 400; line-height: normal; color: rgb(0, 0, 0); text-align: start; font-style: normal; list-style-type: square; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0; }
+.project .coil-type-48 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(51, 51, 51); text-align: left; font-style: normal; }
+.project .coil-type-49 { font-family: var(--heading-font); font-size: 14.6667px; font-weight: 400; line-height: 22px; color: rgb(28, 28, 28); text-align: center; font-style: italic; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-50 { font-family: var(--heading-font); font-size: 14.6667px; font-weight: 400; line-height: 22px; color: rgb(28, 28, 28); text-align: center; font-style: italic; vertical-align: baseline; }
+.project .coil-type-51 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; text-decoration: none; }
+.project .coil-type-52 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(109, 158, 235); text-align: left; font-style: normal; font-variant: normal; text-decoration: underline; }
+.project .coil-type-53 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 23.04px; color: rgb(28, 28, 28); text-align: center; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-54 { font-family: var(--mono); font-size: 16px; font-weight: 700; line-height: 23.04px; color: rgb(0, 0, 0); text-align: center; font-style: normal; font-variant: normal; }
+.project .coil-type-55 { font-family: var(--mono); font-size: 16px; font-weight: 700; line-height: 23.04px; color: rgb(0, 0, 0); text-align: center; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; }
+.project .coil-type-56 { font-family: var(--mono); font-size: 16px; font-weight: 400; line-height: 23.04px; color: rgb(0, 0, 0); text-align: center; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; }
+.project .coil-type-57 { color: #000000; font-family: var(--mono); font-weight: 400; }
+.project .coil-type-58 { font-family: var(--mono); font-size: 16px; font-weight: 700; line-height: 23.04px; color: rgb(0, 0, 0); text-align: center; font-style: normal; }
+.project .coil-type-59 { color: #000000; font-family: var(--mono); font-size: 12.0pt; font-style: normal; font-variant: normal; font-weight: 700; text-decoration: none; vertical-align: baseline; line-height: 1.44; }
+.project .coil-type-60 { font-style: italic; }
+.project .coil-type-61 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: justify; font-style: normal; list-style-type: disc; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-62 { font-family: var(--heading-font); font-size: 18.6667px; font-weight: 700; line-height: 28px; color: rgb(28, 28, 28); text-align: justify; font-style: normal; vertical-align: baseline; }
+.project .coil-type-63 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: center; font-style: normal; list-style-type: disc; margin-top: 16px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-64 { font-family: var(--heading-font); font-size: 16px; font-weight: 700; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; }
+.project .coil-type-65 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: normal; color: rgb(28, 28, 28); text-align: start; font-style: normal; list-style-type: square; margin-top: 6px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0; }
+.project .coil-type-66 { font-family: var(--heading-font); font-size: 16px; font-weight: 600; line-height: 24px; color: rgb(28, 28, 28); text-align: left; font-style: normal; }
+.project .coil-type-67 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(0, 0, 0); text-align: left; font-style: normal; }
+.project .coil-type-68 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(51, 51, 51); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-type-69 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: right; font-style: normal; list-style-type: disc; margin-top: 16px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+.project .coil-type-70 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(28, 28, 28); text-align: right; font-style: normal; }
+.project .coil-type-71 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(183, 183, 183); text-align: left; font-style: normal; }
+.project .coil-type-72 { font-family: var(--heading-font); font-size: 16px; font-weight: 400; line-height: 24px; color: rgb(183, 183, 183); text-align: left; font-style: normal; font-variant: normal; }
+.project .coil-type-73 { font-family: var(--heading-font); font-size: 32px; font-weight: 400; line-height: 48px; color: rgb(28, 28, 28); text-align: left; font-style: normal; vertical-align: baseline; }
+.project .coil-type-74 { font-family: var(--mono); font-size: 18.6667px; font-weight: 400; line-height: 28px; color: rgb(67, 67, 67); text-align: left; font-style: normal; font-variant: normal; vertical-align: baseline; }
+.project .coil-type-75 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(0, 0, 0); text-align: left; font-style: normal; text-decoration: none; }
+.project .coil-type-76 { font-family: var(--mono); font-size: 18.6667px; font-weight: 400; line-height: 28px; color: rgb(109, 158, 235); text-align: left; font-style: normal; font-variant: normal; text-decoration: underline; vertical-align: baseline; }
+.project .coil-type-77 { display: block; }
+.project .coil-type-78 { font-family: var(--heading-font); font-size: 10.6667px; font-weight: 400; line-height: 16px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; }
+@media (max-width: 767px) {
+.project .coil-inset-1 { padding-top: 24px; padding-bottom: 0; }
+.project .coil-type-1 { font-size: 22.6667px; line-height: 34px; }
+.project .coil-type-2 { font-size: 26.6667px; line-height: 40px; }
+.project .coil-type-3 { font-size: 26.6667px; line-height: 40px; }
+.project .coil-inset-2 { padding-bottom: 24px; padding-top: 0; }
+.project .coil-inset-3 { padding-top: 24px; padding-bottom: 24px; }
+.project .coil-type-8 { font-size: 30.6667px; line-height: 46px; }
+.project .coil-type-9 { font-size: 30.6667px; line-height: 46px; }
+.project .coil-type-15 { font-size: 22.6667px; line-height: 34px; }
+.project .coil-inset-4 { padding-bottom: 0; }
+.project .coil-inset-5 { padding-bottom: 24px; }
+.project .coil-type-19 { font-size: 22.6667px; line-height: 34px; }
+.project .coil-type-20 { font-size: 22.6667px; line-height: 34px; }
+.project .coil-type-23 { font-size: 22.6667px; line-height: 34px; }
+.project .coil-type-40 { font-size: 30.6667px; line-height: 46px; }
+.project .coil-type-41 { font-size: 30.6667px; line-height: 46px; }
+.project .coil-inset-6 { padding-top: 26.3594px; padding-bottom: 0; }
+.project .coil-type-73 { font-size: 26.6667px; line-height: 40px; }
+.project .coil-type-75 { font-size: 22.6667px; line-height: 34px; }
 }

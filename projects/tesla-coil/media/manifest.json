@@ -1,0 +1,212 @@
+{
+  "reference": "https://sites.google.com/view/tobi-spitz/projects/tesla-coil",
+  "assets": [
+    {
+      "kind": "animation",
+      "file": "tesla-coil-23-animated.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQf53XIdDvhZ7G_0IjNP2tbaHk2SmnVVlwQYmVFMPZFWN1qpsFiTqskF6uvhYqg7-IkGEX1C2hf_kIu2KC6g-a8N-TVvjjOFPC-_HqeIQI43mr0ViZc3bmaW-wfeAdvEYQruvB5u3eUMI2UoPb7M6SZBltzR3IJdTBGtwYYN0F3XtRcgTq9kkCovNlHeFV7cORQxRCEUg68gkSP9CIs8s9-NNK2zibIWYudd_prIaDE=w1280",
+      "originalSha256": "a669bd18c1d73f030a57d620138b271f2cbd72b6f35b92fd9cb491fe44a5180c",
+      "width": 480,
+      "height": 266,
+      "frames": 26
+    },
+    {
+      "kind": "animation",
+      "file": "tesla-coil-64-animated.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQc2AoP6s6hIDDqemF1xkzFuGi1C0FkXb8pJN7ztV8cmeKW0JXWlj6plKzBrcuahdcgeV50Q9LVdo4zgBpGUy_CSex2R9z98dY7txXSjRBOppt-9uhPkWwTIxRcMKyQLfsyeScZ7MSh_2a7jWMHUmTkiGIhGyrVi1HA1sMzX_Fc0RT-9wQYrTPwDwF6sT7CGpyqxPM6G7Jxn6duANyRj8GEfvDdObj7XH07mgNRpGw4=w1280",
+      "originalSha256": "2bc209d34fac522929f892d1cdac8dfdab0e0618658e05ea78acd4351276fc08",
+      "width": 343,
+      "height": 389,
+      "frames": 26
+    },
+    {
+      "kind": "animation",
+      "file": "tesla-coil-07-animated.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQdsWnzhqStnQHCoeHw4SU9MO7pTUoGH3HI9wFwGT36QGhPVwXlOYpUZkXSmssxFz9Oyi3VYmrqhgdkuubWNG2njvw3awm84dosqSMlEr4c9o2BsigVzThm8-M3-YvKMQXFnjgNDQ2GmDSUoMdITYho_gRctUGCizqUf78w9p4FSHULU8BBeRJvhSvUZXrqiWentKPAcM3XmyWriepHqDsXG--yBYdLxCTX7-m_EYgE=w1280",
+      "originalSha256": "13d607b40aac99968e2db6d932a0eca73e874d674956912b179ad6157e432bdd",
+      "width": 350,
+      "height": 292,
+      "frames": 15
+    },
+    {
+      "kind": "animation",
+      "file": "tesla-coil-08-animated.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQeOpwDxGJghXZ6jCjTe5FTVe1Tv0HCJDcMCk3uWyviB-871PPKa0-uJ93oIcyufxQnY9s4w41etkUEwlnKwZXoX9iWN3Tt2SBFy2KvHW52MbCWPvBFg59b7UbGIiogtpkQ-b9mEhy6pSPZlHj-IpzuDjO--o5Uqh8oKQLM-6iNYpv_ZnZCt4P14JaCTPeartraZRenjxj0vY3m-NhMdiVjR9MHOJ5g_UEA8hR-8=w1280",
+      "originalSha256": "b7a8653cba900f48e03de843d78480f610b62d5faa3621abb3431824f8fdc583",
+      "width": 1200,
+      "height": 814,
+      "frames": 600
+    },
+    {
+      "kind": "animation",
+      "file": "tesla-coil-10-animated.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQeUbjzOyZG8ylvQNITImWXdPKgM6TJEecpWpTJTAwgzvi8lIn2YEz_otf6h7zVCLL1P8oaRJA6MYU0wLFM2LDpukF_tkPZAsrF5n67tHvBBrH5xHkoeNNqXkDWtubxYg4X3F637gysDSowhpDxBrlNt909mMDl3e4mkLojLX-RHJsXiGyhTACPkJq7oLPPGbyn4ZuxFRc9DvHQ1Opqbo_UQxtu6ud_Ed2rIIT4GA1o=w1280",
+      "originalSha256": "31402025ae8fc4350aeb5b449416567a05d32dc5a0496d8578e82a0f0caefdbc",
+      "width": 595,
+      "height": 369,
+      "frames": 2
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-form",
+      "slide": 1,
+      "caption": "Hollow 8in x 9.5ft HVAC tubing as toroid body",
+      "file": "top-load-form-1.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQdc-1hKKcGl3sjNUFYO5tvnP6tzifWnWaCLAaULvZI9d69Jpt9xg0bZB23ER6FX17rvANkI2KyJ3N1jbL7b_nT3U0pGjepYoH4j6LqgZEPZZf4KrBRyZ8YCiVA38xogX3vdpq3yqwiwpYlwSj8YVz_XA0ieRE2foKYZbQ0F69PY2TlgjjQ34brVjEYE=w16383",
+      "originalSha256": "d16e75b054c7a2cc35793d0902f9075597723d2d3a9fd05f0c39483fd70e351c",
+      "width": 898,
+      "height": 878,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-form",
+      "slide": 2,
+      "caption": "Taped tubing around a 24in bike wheel",
+      "file": "top-load-form-2.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQfX-ZqbEF071EZR0L5Igww2zDl6g49WHrSyE3gFTvK-quYHpL_QvUNIqHTCrU9bFJw9VCioXM9sqgjL1u-e7Q1cc0REvMuC-ww8j7GHHPjJBOHKTOfoY3uQILFhDXIY67McAl0eDv5VMBnWjDxMD1Hjpv3VDkp9JyerX7sYGTSqjUfUotCXY5XiPviQ=w16383",
+      "originalSha256": "3b1bfee580a9ca7a7dd872829424f6ea7a95674fb3920f8f2fe8ad4e036bc5d0",
+      "width": 1063,
+      "height": 1360,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-form",
+      "slide": 3,
+      "caption": "Taped 5 rolls of red duct tape to make toroid as smooth as possible",
+      "file": "top-load-form-3.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQefYfoUBlJ2iJtn8dtft-Tv1dEPfuWPEz2wB5pwXpwatU8LY9VKJYM-cSWOuyulHUn367LVv_EngBHBuw-LDO8nUVQr2WROY3W0lMWDBybdNJ3XCPWwdeXvf5HRqsP84CYuJRnFKRvTXKvcZpETJ7GodwExDGhxYEXtSR0l0Sx8a33Ad8c6VpUmuaz9_oI=w16383",
+      "originalSha256": "2dce051dc562f91a25bcf67a0f7cc2e8e33ca0d604741161d0e2d360f430745e",
+      "width": 1220,
+      "height": 1131,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-finish",
+      "slide": 1,
+      "caption": "3 rolls of aluminum tape later . . .",
+      "file": "top-load-finish-1.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQevrWFnpDV29QJyrGTsQaKgz3oRG0J5VyyOoKCUvTrLED8hLyVHrstUeN67g6kRRR9-kIdq9nzf-K3CTgyW0uSU4RNwiB0lfjzHgM_LpGNqR-uIXviaFKiZ5C_vM4je0sembeVibmcwwopWc4s4v5T68DvPwb5h2r2CoAUp-l4E8LAUC5S4zAPnljjEIuc=w16383",
+      "originalSha256": "afa21514f2161bfbca4e4bfb0f5e72a4b2816dbf85a31eec7538e61ef3480911",
+      "width": 2048,
+      "height": 1536,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-finish",
+      "slide": 2,
+      "caption": "",
+      "file": "top-load-finish-2.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQfLRBMf2Ta9XG7cRkjhpaOjNaPFUl4sZC3dnz5MKP7Qe_QLiP3BsP4cR-Ktz2BeqyKCtc_VG12DyoE9wpfVrda1wfRtOKJwoz-DAWNo-c2H8Yh0KZF-E8xOtftZMSGO1yn66RmdWDkpR3-B-18SGA91mHlSGvYytNJsrBRJKT5s_hM5uT2psnW_AYWGkzQ=w16383",
+      "originalSha256": "9f7cb1f270a2300511fb28f5d2f566d1ab3a37e8eeb67e82cf392f101e339b6a",
+      "width": 1536,
+      "height": 2048,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-finish",
+      "slide": 3,
+      "caption": "",
+      "file": "top-load-finish-3.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQfpjxyj78cIZN-pHGB8qRV_OVSj3gC5hLlcy9ysyfPiyjCZTTJohje6m187dRkr_Af3NS6w-sJegI0Ygq38Q5uemlBtbbu9UemYOujUrnRVqUk4Z8LszSRxGsokJERD8DC1IVs9o-1QAfUg7ocizbIH7aSZFjN6ZQR_-NDae5pooU-nhIp3IeHkluQ9yqM=w16383",
+      "originalSha256": "40f648e4488011d9cca82b4d2385fa7193046696ba1dd235a6d93360f34459c7",
+      "width": 1536,
+      "height": 2048,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "top-load-finish",
+      "slide": 4,
+      "caption": "",
+      "file": "top-load-finish-4.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQfUfznsoLRgTRqjxiJxuZ4EHNdE8tsL85L9bFtj2e0Eg0HLx2qxtTWcYhne2l0L6mDtflkMbyZCi8JB3WmihwLnBCjgSDTYIAJbagPTd2Bpmy1hFfUeMkzHFsZOR0iVMnmWF4-mXVGh14vV1UO0zVDrTX-gK7edpcMjNStBuMhhEWC76mjCu4TTJHcJ=w16383",
+      "originalSha256": "ce25bcc940b97e56be6baa119542e894e131aa19d3994014001ffb31c890dac3",
+      "width": 765,
+      "height": 763,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "power-supply-build",
+      "slide": 1,
+      "caption": "Paired transformers by matching winding inductances as close as possible",
+      "file": "power-supply-build-1.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQdsr_lah0aOcAUWSy6d6MHrDWFsiE0_5GeFl7i6NStdmwn_iJ399qQD_zkUA3RMkCD-vQgViuUoAalNcvnNZkWqq3OZvCAO0LZLDwqBXjUP5yefPoSv8BCXGGxh7I03Qr5PCkT-uBq8wddvVt6QF2ZFGLgxY-Liw7w-hFvTNC3XHlQW6sqDsX1WLvqG=w16383",
+      "originalSha256": "81c4b7cfb46da02e7947e4ff177acb7b8ceab10fd168b8f6c57e928b8da10025",
+      "width": 1262,
+      "height": 823,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "power-supply-build",
+      "slide": 2,
+      "caption": "Drilled into some toolboxes to establish input/output connection points for each transformer",
+      "file": "power-supply-build-2.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQf3FL06gz8_rBlqPP1bVe8wHUlj8Uu4S7lb6Mp04nlL0OVHc9Q1Bw0G5M91KUwLET1t1qe_db-GJujTxRqy0jw6VwzRLVeudqIhYbdF0J-gvlrE3ceLTdfdwvSMak1QK-HN_0Zu6ZAN-LW_Bo5tzj8ELqwrXmpe_zTdemxKFfSCxQM8iUDyODSsbL46Bkg=w16383",
+      "originalSha256": "d6de4fa316bfe77eda8cc7971069904a70f1c2b25830dc7851eb480b7be6f9e0",
+      "width": 1752,
+      "height": 1173,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "power-supply-build",
+      "slide": 3,
+      "caption": "Transformers in box connected",
+      "file": "power-supply-build-3.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQcQSh3_kNuJHASsmdwoVAeq6LOnki6rBikWAHk1aLAp3kM-rJcbFAhpnrYLXkfJQ-ybx-VU3cpl8WrWCAN1F_5sqQzWIraAceH9YQYYeOCGlngWEXLTuq1Y0656CxFdKnMpE2QIFzjlvfaKLqkEk3emiUXBRi-oFaQxoDGZiVpUjtQdoz1L3aAzZO4-AxY=w16383",
+      "originalSha256": "b997abb5678be1e64b5e524df16b22809bd55ce1c62234e9eba72277bc6e4031",
+      "width": 1715,
+      "height": 1227,
+      "frames": 1
+    },
+    {
+      "kind": "carousel",
+      "group": "power-supply-build",
+      "slide": 4,
+      "caption": "Filled toolboxes with mineral oil to electrically and thermally insulate the transformers",
+      "file": "power-supply-build-4.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQeAg0kDBCBFnShKVRUeBEjYCwbWpGNnK7okZpscz4ciTII82TWDfWx-qnhaXIfE8K3A-PzE6k-LQlEptZpXUlY4XfjRx9KjSxs17vG1PAdju1LxQESzeK1FVy3mZp9ZX8zvStMBjszF8eI5tBEVgRyrntvwyNVfpQObvuCnlNd9AyBMAK7q0QzCgw9zq7s=w16383",
+      "originalSha256": "60f4594425bacc18dcb3cce88d5d1e9355c9d33f32c7e12684315a6f03a77313",
+      "width": 720,
+      "height": 1280,
+      "frames": 70
+    },
+    {
+      "kind": "font",
+      "file": "robotomono.woff2",
+      "source": "https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhLq38.woff2",
+      "sha256": "b81cd55177300649be8f95b3b747d721ce607e8ed2856e25bd0c630cfd631faf"
+    },
+    {
+      "kind": "font",
+      "file": "robotomono-italic.woff2",
+      "source": "https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm32WWg.woff2",
+      "sha256": "ae82dafb6340b538592b30dc18a367f56de3840b20669767adc011966405f6cf"
+    },
+    {
+      "kind": "font",
+      "file": "montserrat-italic.woff2",
+      "source": "https://fonts.gstatic.com/s/montserrat/v31/JTUQjIg1_i6t8kCHKm459WxRyS7m.woff2",
+      "sha256": "0eb22e3d769a66a92dbd82e3aefa5740e5bc21afa4485f62f92b22656d49182a"
+    },
+    {
+      "kind": "document-preview",
+      "file": "bom-preview.webp",
+      "source": "https://drive.google.com/thumbnail?id=107dr8QqInoJwgYEh8WfEGwXep4eouv02k-16wOMkFqA&sz=w1469-h565-p-k-nu",
+      "sha256": "8bc968f116f10b5c5c2af63d0f1f4ecbfa981945bda94786aa2f5c6dbfecf940"
+    },
+    {
+      "kind": "document-icon",
+      "file": "sheets.png",
+      "source": "https://www.gstatic.com/images/icons/material/product/1x/sheets_2026_32dp.png",
+      "sha256": "5d742b52cd42740d8a95f87849cdd21565b62a400bad4c85fba691958d58e24e"
+    }
+  ]
+}
