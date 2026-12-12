@@ -32,20 +32,25 @@
   document.body.append(backdrop);
   const menuPath = toggle.querySelector('path');
   const menuIcon = menuPath.getAttribute('d');
+  const toggleParent = toggle.parentNode;
+  const toggleNextSibling = toggle.nextSibling;
   // Parts 2 and 3 retain the original album's "Yosemitie" spelling.
   const searchText = (value) => {
     const label = value.toLowerCase();
     return `${label} ${label.replaceAll('yosemitie', 'yosemite')}`;
   };
   const closeNavigation = () => {
+    const wasOpen = nav.classList.contains('is-open');
     nav.classList.remove('is-open');
     document.body.classList.remove('nav-open');
     backdrop.hidden = true;
     nav.removeAttribute('role');
     nav.removeAttribute('aria-modal');
     menuPath.setAttribute('d', menuIcon);
+    toggleParent.insertBefore(toggle, toggleNextSibling);
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open navigation');
+    if (wasOpen && mobileNavigation.matches) toggle.focus();
   };
   toggle.addEventListener('click', () => {
     if (nav.classList.contains('is-open')) { closeNavigation(); return; }
@@ -54,9 +59,11 @@
     backdrop.hidden = false;
     nav.setAttribute('role', 'dialog');
     nav.setAttribute('aria-modal', 'true');
+    nav.prepend(toggle);
     menuPath.setAttribute('d', 'M6 6l12 12M6 18 18 6');
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close navigation');
+    toggle.focus();
   });
   backdrop.addEventListener('click', () => { closeNavigation(); toggle.focus(); });
   const projectGroup = projects.closest('.nav-projects');
