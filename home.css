@@ -1,8 +1,8 @@
-.home { width: min(89%, 1280px); }
+.home { width: min(88.3%, 1280px); }
 .home-section { position: relative; padding-block: 24px; margin-bottom: 18.5px; text-align: center; }
 .home-section:not(.home-cap)::after { content: ""; position: absolute; height: 1px; background: #aaa; bottom: -9.75px; left: 0; right: 0; }
 .home-copy { display: grid; justify-items: center; gap: 0; padding: 14px 8px; }
-.home h1, .home h2 { font: 500 48px/1.38 var(--mono); }
+.home h1, .home h2 { font: 500 48px/1.38 "Roboto Mono", Arial, sans-serif; font-variant-emoji: text; }
 .home-copy h1, .home-copy h2 { margin-bottom: 28px; }
 .home-copy p { line-height: 24px; }
 .home-copy p + p { margin-top: 16px; }
@@ -12,27 +12,28 @@
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr);
   align-items: start;
-  gap: 32px;
+  gap: 32.65px;
 }
 .home-tesla { padding-top: 16px; }
 .home-tesla img { --image-max-height: 533.8px; justify-self: end; }
 .home-tesla .button { margin-top: 0; }
-.home-tesla .home-copy p:has(.button) { margin-top: 10px; }
+.home-tesla .home-copy p:has(.button) { margin-top: 5.5px; }
 .home-tesla .home-copy .home-soon { margin-top: 48px; }
 .home-flyback {
   display: grid;
   grid-template-columns: minmax(0, 402fr) minmax(0, 511fr) minmax(0, 293fr);
   align-items: start;
-  gap: 32px;
+  gap: 32.65px;
 }
 .home-flyback h2 { font-size: 37.3333px; line-height: 1.5; margin: 0; }
 .home-flyback .home-copy { padding: 42.5px 0 0; }
 .home-flyback img { width: 100%; }
 .home figcaption { padding: 14px 8px; font-size: 16px; line-height: 24px; }
 .home-flyback .video iframe { min-height: 0; aspect-ratio: 510.7 / 275.2; }
+.home-flyback .video figcaption { margin-top: 0; }
 .video-fallback { color: inherit; text-decoration: none; }
 .video-fallback:hover, .video-fallback:focus-visible { text-decoration: underline; }
-.home-racing { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr); gap: 0 32px; }
+.home-racing { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr); gap: 0 32.65px; text-align: left; }
 .racing-overview h2 { padding: 14px 8px; font-size: 48px; line-height: 1.5; }
 .racing-detail p { padding: 14px 8px; font-size: 16px; line-height: 24px; }
 .home-racing > p, .home-extruder > p, .showcase-action { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-start; height: 112px; padding-top: 16px; }
@@ -41,11 +42,12 @@
 .home-racing, .home-extruder, .home-reflow { padding-bottom: 0; }
 .home-story { display: grid; gap: 1.4rem; }
 .home-story .home-copy { max-width: 68ch; margin-inline: auto; }
-.home-extruder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; }
+.home-extruder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
+.home-extruder > .home-copy, .home-reflow > .home-copy { justify-items: start; text-align: left; }
 .home-extruder > .home-copy { grid-column: 4 / span 6; }
 .home-extruder > img { grid-column: 10 / span 2; --image-max-height: 235.8px; justify-self: center; }
 .extruder-images { display: grid; grid-column: 1 / -1; grid-template-columns: 4fr 6.16fr; gap: 32px; align-items: start; width: min(100%, 1054px); margin: 48px auto 24px; }
-.home-reflow { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; }
+.home-reflow { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
 .home-reflow > img { grid-column: 2 / span 4; }
 .home-reflow > .home-copy { grid-column: 6 / -1; }
 .home-reflow .home-copy > p { margin-top: 126px; }
@@ -72,14 +74,14 @@
   .home-flyback .home-copy { grid-column: 1 / -1; }
 }
 @media (max-width: 650px) {
-  .home { width: 90%; }
+  .home { width: calc(90% + .5px); }
   .home-section { margin-bottom: 59px; }
   .home-section:not(.home-cap)::after { bottom: -30px; }
   .home h1, .home h2 { font-size: 36px; }
   .home-tesla, .home-extruder, .home-reflow, .home-photography, .home-flyback, .home-racing { grid-template-columns: minmax(0, 1fr); }
   .home-flyback { gap: 48px; }
   .home-flyback h2 { font-size: 29.3333px; line-height: 1.5; }
-  .home-flyback .home-copy { padding: 42.5px 8px 14px; }
+  .home-flyback .home-copy { padding: 29.5px 8px 14px; }
   .racing-overview h2 { line-height: 1.5; }
   .racing-detail { margin-top: 48px; }
   .home .home-soon { font-size: 36px; }

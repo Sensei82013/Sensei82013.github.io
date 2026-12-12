@@ -23,6 +23,15 @@
   const nav = document.querySelector('#main-nav');
   const projects = document.querySelector('.project-menu');
   const search = document.querySelector('.site-search');
+  const mobileNavigation = window.matchMedia('(max-width: 650px)');
+  const backdrop = document.createElement('button');
+  backdrop.className = 'nav-backdrop';
+  backdrop.hidden = true;
+  backdrop.tabIndex = -1;
+  backdrop.setAttribute('aria-label', 'Close navigation');
+  document.body.append(backdrop);
+  const menuPath = toggle.querySelector('path');
+  const menuIcon = menuPath.getAttribute('d');
   // Parts 2 and 3 retain the original album's "Yosemitie" spelling.
   const searchText = (value) => {
     const label = value.toLowerCase();
@@ -30,24 +39,53 @@
   };
   const closeNavigation = () => {
     nav.classList.remove('is-open');
+    document.body.classList.remove('nav-open');
+    backdrop.hidden = true;
+    nav.removeAttribute('role');
+    nav.removeAttribute('aria-modal');
+    menuPath.setAttribute('d', menuIcon);
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open navigation');
   };
   toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (nav.classList.contains('is-open')) { closeNavigation(); return; }
+    nav.classList.add('is-open');
+    document.body.classList.add('nav-open');
+    backdrop.hidden = false;
+    nav.setAttribute('role', 'dialog');
+    nav.setAttribute('aria-modal', 'true');
+    menuPath.setAttribute('d', 'M6 6l12 12M6 18 18 6');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close navigation');
+  });
+  backdrop.addEventListener('click', () => { closeNavigation(); toggle.focus(); });
+  const projectGroup = projects.closest('.nav-projects');
+  projectGroup.addEventListener('mouseenter', () => {
+    if (!mobileNavigation.matches) projects.open = true;
+  });
+  projectGroup.addEventListener('mouseleave', () => {
+    if (!mobileNavigation.matches && !projectGroup.contains(document.activeElement)) projects.open = false;
+  });
+  projectGroup.addEventListener('focusout', (event) => {
+    if (!mobileNavigation.matches && !projectGroup.contains(event.relatedTarget) && !projectGroup.matches(':hover')) projects.open = false;
   });
   document.addEventListener('click', (event) => {
     if (!projects.contains(event.target)) projects.open = false;
     if (!event.target.closest('.site-header')) closeNavigation();
   });
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab' && nav.classList.contains('is-open')) {
+      const controls = [toggle, ...nav.querySelectorAll('a, summary')].filter((element) => element.getClientRects().length);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
     if (event.key !== 'Escape') return;
     projects.open = false;
     if (nav.classList.contains('is-open')) { closeNavigation(); toggle.focus(); }
   });
-  window.matchMedia('(max-width: 650px)').addEventListener('change', closeNavigation);
+  mobileNavigation.addEventListener('change', closeNavigation);
   document.querySelector('.search-toggle').addEventListener('click', () => {
     closeNavigation();
     search.showModal();

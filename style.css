@@ -157,10 +157,10 @@ h1, h2, h3 { overflow-wrap: normal; }
 .connect-bar a { font-size: 16px; line-height: 24px; padding: 4px 24px; }
 .connect-bar a span { font-family: Arial, sans-serif; font-variant-emoji: text; }
 .site-header { position: sticky; top: 64px; background: #fff; z-index: 50; }
-.header-inner { width: calc(100% - 56px); min-height: 64px; padding: 0; flex-wrap: nowrap; gap: 22px; margin: auto; }
+.header-inner { width: calc(100% - 56px); min-height: 56px; padding: 0; flex-wrap: nowrap; gap: 22px; margin: auto; }
 .brand { font-size: 20px; font-weight: 400; margin-right: auto; }
 .nav { gap: 28px; align-items: center; }
-.nav > a, .nav-projects > a { display: flex; align-items: center; height: 64px; font-size: 16px; padding: 7px 0 0; border-bottom: 7px solid transparent; }
+.nav > a, .nav-projects > a { display: flex; align-items: center; height: 56px; font-size: 16px; padding: 7px 0 0; border-bottom: 7px solid transparent; }
 .nav a:hover { text-decoration: none; }
 .nav > a[aria-current], .nav-projects:has(a[aria-current]) > a { border-bottom-color: #1c1c1c; }
 .nav-projects { display: flex; align-items: center; gap: 2px; }
@@ -173,6 +173,11 @@ h1, h2, h3 { overflow-wrap: normal; }
 .project-menu li a:hover, .project-menu li a[aria-current] { background: #eee; }
 .menu-toggle, .search-toggle { border: 0; background: transparent; color: inherit; padding: 8px; cursor: pointer; line-height: 0; }
 .menu-toggle { display: none; }
+.nav-backdrop { display: none; }
+/* Google overlays its shorter header; preserve the established content inset. */
+@media (min-width: 651px) {
+  main.home, main.about { padding-top: 8px; }
+}
 .site-search { width: min(90%, 620px); max-height: 80vh; border: 1px solid #aaa; padding: 24px; }
 .site-search::backdrop { background: #0008; }
 .site-search h2 { margin-bottom: 20px; font: 400 24px var(--mono); }
@@ -187,6 +192,7 @@ h1, h2, h3 { overflow-wrap: normal; }
 .footer-inner p { font: 400 18.6667px/36px var(--mono); }
 .footer-inner small { display: block; margin-top: 10.6667px; font: 400 10.6667px/16px Montserrat, sans-serif; }
 .footer-inner p a { overflow-wrap: anywhere; }
+.footer-inner p > a { font-size: 24px; }
 .footer-links { justify-content: center; flex-wrap: nowrap; gap: 12px; margin-top: 28px; }
 .footer-links a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 3px; background: #5f6368; }
 .footer-links img { width: 28px; height: 28px; }
@@ -198,8 +204,14 @@ h1, h2, h3 { overflow-wrap: normal; }
   .site-header { top: 96px; }
   .header-inner { width: calc(100% - 16px); gap: 6px; min-height: 56px; }
   .menu-toggle { display: block; }
-  .nav { display: none; position: absolute; left: 0; top: 100%; width: min(86vw, 340px); height: calc(100dvh - 152px); overflow: auto; background: #fff; box-shadow: 6px 10px 18px #0002; padding: 12px 24px 40px; }
+  .nav { display: none; position: fixed; left: 0; top: 96px; width: min(250px, 100vw); height: calc(100dvh - 96px); overflow: auto; background: #fff; padding: 56px 24px 40px; }
   .nav.is-open { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
+  body.nav-open { overflow: hidden; }
+  .nav-backdrop:not([hidden]) { display: block; position: fixed; inset: 96px 0 0; z-index: 49; border: 0; padding: 0; background: #0009; cursor: pointer; }
+  .nav-open .site-header { background: transparent; pointer-events: none; }
+  .nav-open .nav, .nav-open .menu-toggle { pointer-events: auto; }
+  .nav-open .brand, .nav-open .search-toggle { visibility: hidden; }
+  .nav-open .menu-toggle { position: fixed; left: 8px; top: 104px; z-index: 1; }
   .nav.is-open > * { flex-shrink: 0; }
   .nav > a, .nav-projects > a { height: auto; padding-block: 14px; border: 0; }
   .nav a[aria-current] { font-weight: 600; }
@@ -214,6 +226,6 @@ h1, h2, h3 { overflow-wrap: normal; }
   .collection-list span { padding: 24px 8px 8px; font-size: 12px; }
   .site-footer .footer-inner { display: flex; flex-direction: column; gap: 0; width: 90%; min-height: 313px; padding: 32px 8px 30px; }
   .footer-inner p { line-height: 34px; }
-  .footer-inner p a { display: block; }
+  .footer-inner p > a { display: block; font-size: 22.6667px; }
   .footer-links { align-self: center; margin-top: auto; }
 }
