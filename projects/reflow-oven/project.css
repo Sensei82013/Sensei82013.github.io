@@ -1,7 +1,37 @@
-main {
-  --accent: #245140;
-  --paper: #eff6f0;
+/* Keep the reference's section rhythm local to the Reflow Oven page. */
+.reference-reflow .content { gap: 0; }
+.reference-reflow .reflow-intro { display: block; padding: 24px 8px 32px; }
+.reference-reflow .reflow-intro h1 { font: 400 24px/1.5 var(--mono); }
+.reference-reflow .reflow-intro ul { margin-top: 6px; padding-left: 20px; }
+.reference-reflow .reflow-intro li + li { margin-top: 6px; }
+.reference-reflow .reflow-intro p { margin-top: 16px; }
+.reference-reflow .reflow-intro a { color: #6d9eeb; }
+
+.reference-reflow .reflow-photos { padding-block: 24px; }
+.reference-reflow .media-grid > .thermal-chamber { grid-column: span 8; }
+.reference-reflow .reflow-results > .solder-before { grid-column: 2 / span 4; }
+.reference-reflow .reflow-results > .solder-after { grid-column: 7 / span 6; }
+.reference-reflow figure { min-width: 0; }
+.reference-reflow figcaption { padding: 14px 8px; font: 400 16px/24px Montserrat, sans-serif; }
+.reference-reflow .reflow-thermal-intro { padding: 32px 8px; }
+
+.reference-reflow .reflow-return { padding-block: 24px; }
+.reference-reflow .reflow-return .button {
+  width: calc((100% - 64px) / 3);
+  justify-self: center;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: #ffdd63;
+  color: #1c1c1c;
+  font: 400 16px/24px Montserrat, sans-serif;
+  text-align: center;
 }
-.page-heading { border-bottom: 3px solid #af693d; }
-.content-block h2 { color: var(--accent); }
-.project-cover { border: 1px solid #b1c3b7; }
+.reference-reflow .reflow-return .button:hover { background: #f5d25b; }
+
+@media (max-width: 767px) {
+  .reference-reflow .reflow-intro { padding-top: 32px; }
+  .reference-reflow .reflow-intro h1 { font-size: 22.6667px; }
+  .reference-reflow .media-grid { gap: 48px; }
+  .reference-reflow .reflow-return .button { width: 100%; }
+}
