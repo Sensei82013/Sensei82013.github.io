@@ -207,6 +207,72 @@
       "file": "sheets.png",
       "source": "https://www.gstatic.com/images/icons/material/product/1x/sheets_2026_32dp.png",
       "sha256": "5d742b52cd42740d8a95f87849cdd21565b62a400bad4c85fba691958d58e24e"
+    },
+    {
+      "kind": "reduced-motion-still",
+      "file": "tesla-coil-07-still.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQdsWnzhqStnQHCoeHw4SU9MO7pTUoGH3HI9wFwGT36QGhPVwXlOYpUZkXSmssxFz9Oyi3VYmrqhgdkuubWNG2njvw3awm84dosqSMlEr4c9o2BsigVzThm8-M3-YvKMQXFnjgNDQ2GmDSUoMdITYho_gRctUGCizqUf78w9p4FSHULU8BBeRJvhSvUZXrqiWentKPAcM3XmyWriepHqDsXG--yBYdLxCTX7-m_EYgE=w1280",
+      "derivedFrom": "tesla-coil-07-animated.webp",
+      "frame": 0,
+      "width": 350,
+      "height": 292,
+      "frames": 1,
+      "sha256": "6bdede266cea5ccf21ec7a11ae46eb5c9e001fbf8a835277ebd8a5425b57d625"
+    },
+    {
+      "kind": "reduced-motion-still",
+      "file": "tesla-coil-08-still.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQeOpwDxGJghXZ6jCjTe5FTVe1Tv0HCJDcMCk3uWyviB-871PPKa0-uJ93oIcyufxQnY9s4w41etkUEwlnKwZXoX9iWN3Tt2SBFy2KvHW52MbCWPvBFg59b7UbGIiogtpkQ-b9mEhy6pSPZlHj-IpzuDjO--o5Uqh8oKQLM-6iNYpv_ZnZCt4P14JaCTPeartraZRenjxj0vY3m-NhMdiVjR9MHOJ5g_UEA8hR-8=w1280",
+      "derivedFrom": "tesla-coil-08-animated.webp",
+      "frame": 0,
+      "width": 1200,
+      "height": 814,
+      "frames": 1,
+      "sha256": "505109f49c8ae5a1d54b532598fbd90009f7ff4e46a7e019f35c51d11acb651b"
+    },
+    {
+      "kind": "reduced-motion-still",
+      "file": "tesla-coil-10-still.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQeUbjzOyZG8ylvQNITImWXdPKgM6TJEecpWpTJTAwgzvi8lIn2YEz_otf6h7zVCLL1P8oaRJA6MYU0wLFM2LDpukF_tkPZAsrF5n67tHvBBrH5xHkoeNNqXkDWtubxYg4X3F637gysDSowhpDxBrlNt909mMDl3e4mkLojLX-RHJsXiGyhTACPkJq7oLPPGbyn4ZuxFRc9DvHQ1Opqbo_UQxtu6ud_Ed2rIIT4GA1o=w1280",
+      "derivedFrom": "tesla-coil-10-animated.webp",
+      "frame": 0,
+      "width": 595,
+      "height": 369,
+      "frames": 1,
+      "sha256": "7afdbd06a452b157528c062d5d02cecbec459f9ad7f34572305ce6ce357dd976"
+    },
+    {
+      "kind": "reduced-motion-still",
+      "file": "tesla-coil-23-still.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQf53XIdDvhZ7G_0IjNP2tbaHk2SmnVVlwQYmVFMPZFWN1qpsFiTqskF6uvhYqg7-IkGEX1C2hf_kIu2KC6g-a8N-TVvjjOFPC-_HqeIQI43mr0ViZc3bmaW-wfeAdvEYQruvB5u3eUMI2UoPb7M6SZBltzR3IJdTBGtwYYN0F3XtRcgTq9kkCovNlHeFV7cORQxRCEUg68gkSP9CIs8s9-NNK2zibIWYudd_prIaDE=w1280",
+      "derivedFrom": "tesla-coil-23-animated.webp",
+      "frame": 0,
+      "width": 480,
+      "height": 266,
+      "frames": 1,
+      "sha256": "6a0cd4d55cbe02ae5e287ce7bb30df0437ce69372c4b7ef8ca6d0a47092e0ddc"
+    },
+    {
+      "kind": "reduced-motion-still",
+      "file": "tesla-coil-64-still.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQc2AoP6s6hIDDqemF1xkzFuGi1C0FkXb8pJN7ztV8cmeKW0JXWlj6plKzBrcuahdcgeV50Q9LVdo4zgBpGUy_CSex2R9z98dY7txXSjRBOppt-9uhPkWwTIxRcMKyQLfsyeScZ7MSh_2a7jWMHUmTkiGIhGyrVi1HA1sMzX_Fc0RT-9wQYrTPwDwF6sT7CGpyqxPM6G7Jxn6duANyRj8GEfvDdObj7XH07mgNRpGw4=w1280",
+      "derivedFrom": "tesla-coil-64-animated.webp",
+      "frame": 0,
+      "width": 343,
+      "height": 389,
+      "frames": 1,
+      "sha256": "80b32181ff487a6ff3c24c451723629a464377111985eca386bedb5cd7cf5b06"
+    },
+    {
+      "kind": "reduced-motion-still",
+      "file": "power-supply-build-4-still.webp",
+      "source": "https://sites.google.com/sitesv-images-rt/APXyLQeAg0kDBCBFnShKVRUeBEjYCwbWpGNnK7okZpscz4ciTII82TWDfWx-qnhaXIfE8K3A-PzE6k-LQlEptZpXUlY4XfjRx9KjSxs17vG1PAdju1LxQESzeK1FVy3mZp9ZX8zvStMBjszF8eI5tBEVgRyrntvwyNVfpQObvuCnlNd9AyBMAK7q0QzCgw9zq7s=w16383",
+      "derivedFrom": "power-supply-build-4.webp",
+      "frame": 0,
+      "width": 720,
+      "height": 1280,
+      "frames": 1,
+      "sha256": "3546f2e57d6dbd0599d304c349a0ec80a99504dc08e971c59b2973b44ecdb02e"
     }
   ]
 }

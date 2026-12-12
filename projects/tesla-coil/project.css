@@ -128,11 +128,17 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
   border: 0;
   background: #f4f4f4;
 }
-.project .coil-embed figcaption {
+.project .coil-embed figcaption:focus-within {
   position: absolute;
   top: 100%;
   inset-inline: 0;
+  width: auto;
+  height: auto;
   padding: 3px 6px;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
   background: #fffe;
   font: 400 12px/18px var(--heading-font);
   text-align: center;
@@ -150,6 +156,7 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 .project .coil-slides,
 .project .coil-slide { width: 100%; height: 100%; margin: 0; }
 .project .coil-slide[hidden] { display: none; }
+.project .coil-slide picture { display: block; height: 100%; }
 .project .coil-slide img {
   width: 100%;
   height: calc(100% - 42.8px);
@@ -215,6 +222,7 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 .project .coil-carousel:not(.is-enhanced) { aspect-ratio: auto; overflow: visible; }
 .project .coil-carousel:not(.is-enhanced) .coil-slides,
 .project .coil-carousel:not(.is-enhanced) .coil-slide,
+.project .coil-carousel:not(.is-enhanced) .coil-slide picture,
 .project .coil-carousel:not(.is-enhanced) .coil-slide img { height: auto; }
 .project .coil-carousel:not(.is-enhanced) figcaption {
   position: static;
@@ -224,6 +232,7 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 .project .coil-carousel:not(.is-enhanced) button,
 .project .coil-carousel:not(.is-enhanced) .coil-dots,
 .project .coil-carousel:not(.is-enhanced) .coil-slide-status { display: none; }
+.project .coil-embed figcaption,
 .project .visually-hidden {
   position: absolute;
   width: 1px;
@@ -251,7 +260,14 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
   gap: 12px;
   padding: 6px 0;
 }
-.coil-footer-icons a { padding: 2px; }
+.coil-footer-icons a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: #5f6368;
+}
 .coil-footer-icons img { width: 28px; height: 28px; }
 .coil-footer small {
   display: block;
@@ -268,13 +284,21 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
     justify-self: center;
   }
   .project .coil-cell--spacer { display: none; }
+  .project .coil-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10px;
+    align-items: center;
+    padding-right: 18px;
+  }
+  .project .coil-summary .coil-copy { padding-right: 20px; }
+  .project .coil-summary::after { position: static; }
   .project .coil-divider-band { height: 59px; padding-block: 20px; }
   .project .coil-embed iframe { aspect-ratio: var(--embed-phone-ratio, var(--embed-ratio)); }
   .project .coil-back.content-block { padding: 24px 19.25px; }
   .project .coil-back .coil-frame { padding: 0; }
   .project .coil-bom > iframe,
   .project .coil-bom > figcaption { display: none; }
-  .project .coil-bom-card {
+  .project .coil-embed .coil-bom-card {
     display: grid;
     grid-template-rows: minmax(0, 1fr) 48px;
     width: 100%;
@@ -298,7 +322,7 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
     gap: 10px;
     padding-inline: 12px;
   }
-  .project .coil-bom-card-title img { width: 20px; height: 20px; }
+  .project .coil-bom-card-title img { width: 24px; height: 24px; }
 }
 
 /* Measured rich-text variants: rendered spans, not Google parent defaults. */
