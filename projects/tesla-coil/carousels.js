@@ -42,4 +42,7 @@ for (const carousel of document.querySelectorAll('.coil-carousel')) {
     }
     start = null;
   }, { passive: true });
+
+  show(0);
+  carousel.classList.add('is-enhanced');
 }

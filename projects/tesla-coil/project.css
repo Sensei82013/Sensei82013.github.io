@@ -211,6 +211,19 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 }
 .project .coil-dots button[aria-pressed="true"]::after { background: #555; }
 .project .coil-carousel button:focus-visible { outline-offset: -3px; }
+/* Without JavaScript every slide remains readable, without inactive controls. */
+.project .coil-carousel:not(.is-enhanced) { aspect-ratio: auto; overflow: visible; }
+.project .coil-carousel:not(.is-enhanced) .coil-slides,
+.project .coil-carousel:not(.is-enhanced) .coil-slide,
+.project .coil-carousel:not(.is-enhanced) .coil-slide img { height: auto; }
+.project .coil-carousel:not(.is-enhanced) figcaption {
+  position: static;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.project .coil-carousel:not(.is-enhanced) button,
+.project .coil-carousel:not(.is-enhanced) .coil-dots,
+.project .coil-carousel:not(.is-enhanced) .coil-slide-status { display: none; }
 .project .visually-hidden {
   position: absolute;
   width: 1px;
