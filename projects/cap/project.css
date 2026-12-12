@@ -33,11 +33,11 @@
 .cap-card:hover .cap-card-title, .cap-card:focus-visible .cap-card-title { color: #1c1c1c; text-decoration: underline; }
 .cap-document { position: relative; min-width: 0; }
 .cap-document iframe { display: block; width: 100%; height: 100%; border: 0; }
-.cap-letter { aspect-ratio: 511 / 547; }
-.cap-slides { aspect-ratio: 402 / 267; }
+.cap-letter { width: min(100%, 511px); aspect-ratio: 511 / 547; }
+.cap-slides { aspect-ratio: 402 / 267; border: 1px solid #d9d9d9; }
 .cap-green-slides { aspect-ratio: 402 / 268; }
-/* The direct link remains available even when a third-party frame cannot load. */
-.cap-document-link { position: absolute; top: 8px; right: 8px; background: #fff; color: #333; text-decoration: none; }
+/* Mobile uses linked previews; desktop keeps the embeds' native open controls. */
+.cap-document-link { display: none; color: #333; text-decoration: none; }
 .cap-document-link > img, .cap-document-name > :not(.cap-open) { display: none; }
 .cap-document-name { display: block; }
 .cap-open { display: block; padding: 4px 8px; font: 20px/24px sans-serif; }
@@ -49,8 +49,11 @@
 .cap-co2 sub { font-size: 60%; }
 .cap-separator { height: 88px; border: 0; margin: 0; }
 .reference-cap .cap-return { display: block; padding: 24px 0; }
-.cap-return a { display: block; width: calc((100% - 64px) / 3); margin: auto; padding: 8px; background: #ffdd64; border-radius: 3px; font: 400 16px/20px Montserrat, sans-serif; text-align: center; text-decoration: none; }
+.cap-return a { display: block; width: calc((100% - 64px) / 3); margin: auto; padding: 8px; background: #ffd966; border-radius: 3px; font: 400 16px/20px Montserrat, sans-serif; text-align: center; text-decoration: none; }
 .cap-return a:hover { background: #f3cd4e; }
+@media (min-width: 1280px) {
+  .cap-letter { width: 511px; }
+}
 @media (max-width: 767px) {
   .project.reference-cap .page-heading { padding-top: 38px; }
   .reference-cap .page-heading h1 { font-size: 26.6667px; }
