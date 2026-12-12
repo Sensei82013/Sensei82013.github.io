@@ -291,7 +291,19 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
     padding-right: 18px;
   }
   .project .coil-summary .coil-copy { padding-right: 20px; }
-  .project .coil-summary::after { position: static; }
+  .project .coil-summary::after {
+    position: static;
+    justify-self: center;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill%3D'%23757575'%20d%3D'M5.41%207.59L4%209l8%208%208-8-1.41-1.41L12%2014.17'%2F%3E%3C%2Fsvg%3E");
+    /* Match the reference icon's painted path and baseline, not a rotated border. */
+    transform: translate(-1px, -4px);
+  }
+  .project .coil-dropdown[open] > .coil-summary::after {
+    transform: translate(-1px, -4px) rotate(180deg);
+  }
   .project .coil-divider-band { height: 59px; padding-block: 20px; }
   .project .coil-embed iframe { aspect-ratio: var(--embed-phone-ratio, var(--embed-ratio)); }
   .project .coil-back.content-block { padding: 24px 19.25px; }
