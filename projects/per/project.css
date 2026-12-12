@@ -1,5 +1,10 @@
 /* Page-local Google Sites layout; shared navigation and motion stay unchanged. */
 :root:has(.reference-per)::-webkit-scrollbar { width: 9px; }
+:root:has(.reference-per)::-webkit-scrollbar-thumb {
+  background: rgb(0 0 0 / 20%);
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 100px;
+}
 .project.reference-per {
   width: calc((min(100%, 1400px) - 96px) * .975);
   --per-gutter: calc((min(100vw, 1400px) - 96px) * .025);
@@ -49,9 +54,11 @@
   display: block;
   width: calc((100% - 2 * var(--per-gutter)) / 3);
   margin-inline: auto;
-  padding: 7px 12px;
-  border: 1px solid #1c1c1c;
-  border-radius: 4px;
+  padding: 16px 12px;
+  color: #1c1c1c;
+  background: #ffd966;
+  border: 0;
+  border-radius: 0;
   text-align: center;
   font: 400 16px/20px var(--per-body-font);
 }
