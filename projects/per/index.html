@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Purdue Electric Racing | Tobi Spitz</title>
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="./project.css">
   <link rel="stylesheet" href="../reference.css">
+  <link rel="stylesheet" href="./project.css">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
   <script src="../../site.js" defer></script>
@@ -44,83 +44,69 @@
   </dialog>
   <main id="main" class="wrap project reference-project reference-per">
 <div class="page-heading">
-      <a class="breadcrumb" href="../../projects/">← All projects</a>
-      <h1>Purdue Electric Racing</h1>
-      <p class="lede">Analog PCBs measuring voltage and temperatures for 6x 79V battery modules.</p>
+      <h1>🏎 BMS COLLECTOR PLATES 🏎</h1>
+      <p class="lede">Analog PCBs measuring voltage and temperatures for 6x 79V battery modules. Designed, built, and tested for FSAE competition, 2022-2023</p>
     </div>
     <article class="content">
       <img class="project-cover limited-image" src="../../assets/home-03.webp" width="896" height="684" style="--image-ratio: calc(896 / 684)" alt="Purdue Electric Racing car and team" loading="lazy" decoding="async">
-      <div class="content-block">
-        <p>Designed, built, and tested for FSAE competition, 2022-2023</p>
+      <div class="content-block per-banner">
+        <img src="../../assets/per-01.webp" width="1280" height="133" alt="Collector plate assembly" loading="lazy" decoding="async">
       </div>
-      <div class="content-block">
-        <div class="media-grid">
-<img src="../../assets/per-01.webp" width="1280" height="133" alt="" loading="lazy" decoding="async">
-</div>
+      <div class="content-block per-grid per-early">
+        <img src="../../assets/per-02.webp" width="730" height="888" alt="Purdue Electric Racing battery assembly work" loading="lazy" decoding="async">
+        <div class="per-design"><img src="../../assets/per-03.webp" width="1280" height="453" alt="Early battery module CAD design" loading="lazy" decoding="async"><div class="per-prose"><p>When I first joined the <a href="https://www.purdueelectricracing.tech/">Purdue Electric Racing</a> battery sub-team, we were at the design stage for the 2023 battery modules and seeking to improve on all the faults from last year&#x27;s design. One big concern was the &quot;Collector Plates&quot; —PCBAs that enabled the analog voltage and temperature measurement of the cells in each of the 6 battery modules. Last year&#x27;s design used an inconsistent method of measuring the cell&#x27;s voltages, which lead to disqualification in passing the preliminary safety checks at competition.</p></div></div>
       </div>
-      <div class="content-block">
-        <div class="media-grid">
-<img src="../../assets/per-02.webp" width="730" height="888" alt="" loading="lazy" decoding="async">
-<img src="../../assets/per-03.webp" width="1280" height="453" alt="" loading="lazy" decoding="async">
-</div>
-        <p>When I first joined the <a href="https://www.purdueelectricracing.tech/">Purdue Electric Racing</a> battery sub-team, we were at the design stage for the 2023 battery modules and seeking to improve on all the faults from last year&#x27;s design. One big concern was the &quot;Collector Plates&quot; —PCBAs that enabled the analog voltage and temperature measurement of the cells in each of the 6 battery modules. Last year&#x27;s design used an inconsistent method of measuring the cell&#x27;s voltages, which lead to disqualification in passing the preliminary safety checks at competition.</p>
+      <div class="content-block ">
+        <figure>
+          <img src="./images/per-04.webp" width="1265" height="429" alt="Fully assembled PER 2023 battery module" loading="lazy" decoding="async">
+          <figcaption>This is a fully assembled battery module from PER &#x27;23</figcaption>
+        </figure>
       </div>
-      <div class="content-block">
-        <p>This is a fully assembled battery module from PER &#x27;23</p>
+      <div class="content-block per-grid per-thirds">
+        <img src="../../assets/per-05.webp" width="750" height="655" alt="Battery module enclosure design" loading="lazy" decoding="async">
+        <figure>
+          <img src="../../assets/per-06.webp" width="1188" height="1046" alt="Four modules in the accumulator box" loading="lazy" decoding="async">
+          <figcaption>Then 4 modules fit snug in the accumulator box</figcaption>
+        </figure>
+        <div class="per-requirements"><div class="per-copy"><p>Collector plate Requirements:</p><ul><li>Connections must be secure and reliable</li><li>Connectors must be easy to remove for maintenance and inspection</li><li>Fuses rated at continuous 2.5A<br>(with proper interrupt current rotection)</li><li>Components must fit tight module space</li><li>Desired 2 orientations given alternating module setup in the box (Think DC batteries)</li></ul></div><img src="../../assets/per-07.webp" width="512" height="192" alt="Collector plate connector requirements" loading="lazy" decoding="async"></div>
       </div>
-      <div class="content-block">
-        <div class="media-grid">
-<img src="../../assets/per-05.webp" width="750" height="655" alt="" loading="lazy" decoding="async">
-<img src="../../assets/per-06.webp" width="1188" height="1046" alt="" loading="lazy" decoding="async">
-</div>
-        <p>Then 4 modules fit snug in the accumulator box</p>
-        <p>Collector plate Requirements:</p>
-        <ul><li>Connections must be secure and reliable</li><li>Connectors must be easy to remove for maintenance and inspection</li><li>Fuses rated at continuous 2.5A (with proper interrupt current rotection)</li><li>Components must fit tight module space</li><li>Desired 2 orientations given alternating module setup in the box (Think DC batteries)</li></ul>
-        <div class="media-grid">
-<img src="../../assets/per-07.webp" width="512" height="192" alt="" loading="lazy" decoding="async">
-</div>
+      <div class="content-block per-grid per-halves per-connectors per-spaced">
+        <div><div class="per-prose"><p>Having the components fit within the space constraints was a non-negotiable, meaning the PCB design must always go through SolidWorks first as that&#x27;s where the modules were designed and updated.</p><p>Connectors were filtered based on their physical dimensions, meaning access to each component .step file was the limiting factor in the design process.</p><br></div><img src="./images/per-08.webp" width="426" height="179" alt="Fitting collector plate connections within the battery module" loading="lazy" decoding="async"></div>
+        <img src="../../assets/per-09.webp" width="885" height="396" alt="Connector dimensions and clearances" loading="lazy" decoding="async">
       </div>
-      <div class="content-block">
-        <p>Having the components fit within the space constraints was a non-negotiable, meaning the PCB design must always go through SolidWorks first as that&#x27;s where the modules were designed and updated.</p>
-        <p>Connectors were filtered based on their physical dimensions, meaning access to each component .step file was the limiting factor in the design process.</p>
-        <div class="media-grid">
-<img src="../../assets/per-09.webp" width="885" height="396" alt="" loading="lazy" decoding="async">
-</div>
+      <div class="content-block per-grid per-halves per-orientation-intro per-spaced">
+        <div class="per-prose"><p>Lastly, the optimal way to stack-up battery module voltages meant connecting them like AA batteries, in an alternating formation ⬆⬇⬆⬇</p><p><br>For ease of handling, and to avoid dealing with the alternate orientation at the connector setting, the PCBs were designed with 2 different orientations, making the fuses and BMS connectors easily accessible for each module orientation.</p></div>
+        <img src="../../assets/per-10.webp" width="426" height="203" alt="Alternating battery module orientations" loading="lazy" decoding="async">
       </div>
-      <div class="content-block">
-        <p>Lastly, the optimal way to stack-up battery module voltages meant connecting them like AA batteries, in an alternating formation ⬆⬇⬆⬇</p>
-        <p>For ease of handling, and to avoid dealing with the alternate orientation at the connector setting, the PCBs were designed with 2 different orientations, making the fuses and BMS connectors easily accessible for each module orientation.</p>
-        <div class="media-grid">
-<img src="../../assets/per-10.webp" width="426" height="203" alt="" loading="lazy" decoding="async">
-</div>
+      <div class="content-block per-grid per-orientation">
+        <img src="./images/per-11.webp" width="1280" height="140" alt="Right-hand collector plate PCB" loading="lazy" decoding="async"><p>Right Orientation</p>
       </div>
-      <div class="content-block">
-        <p>Right Orientation</p>
+      <div class="content-block per-grid per-orientation">
+        <img src="../../assets/per-12.webp" width="1280" height="134" alt="Left-hand collector plate PCB" loading="lazy" decoding="async"><p>Left Orientation</p>
       </div>
-      <div class="content-block">
-        <div class="media-grid">
-<img src="../../assets/per-12.webp" width="1280" height="134" alt="" loading="lazy" decoding="async">
-</div>
-        <p>Left Orientation</p>
+      <div class="content-block per-grid per-halves per-spaced">
+        <figure>
+          <img src="./images/per-13.webp" width="1280" height="609" alt="Custom voltage tap footprint over a busbar" loading="lazy" decoding="async">
+          <figcaption>Made a custom footprints to act as voltage taps, when placing the pcb over the module busbars</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/per-14.webp" width="1280" height="548" alt="Two-layer collector plate routing" loading="lazy" decoding="async">
+          <figcaption>Routing got crowded but managed to fit all components within 2 layers</figcaption>
+        </figure>
       </div>
-      <div class="content-block">
-        <p>Made a custom footprints to act as voltage taps, when placing the pcb over the module busbars</p>
-        <div class="media-grid">
-<img src="../../assets/per-14.webp" width="1280" height="548" alt="" loading="lazy" decoding="async">
-</div>
-        <p>Routing got crowded but managed to fit all components within 2 layers</p>
+      <div class="content-block per-board">
+        <img src="../../assets/per-15.webp" width="1225" height="627" alt="Completed collector plate PCB layout" loading="lazy" decoding="async">
       </div>
-      <div class="content-block">
-        <div class="media-grid">
-<img src="../../assets/per-15.webp" width="1225" height="627" alt="" loading="lazy" decoding="async">
-</div>
+      <div class="content-block per-grid per-thirds per-fuses">
+        <figure>
+          <img src="./images/per-16.webp" width="877" height="588" alt="Original and replacement fuse interrupt ratings" loading="lazy" decoding="async">
+          <figcaption>Given the fuses were initially only accounted for continuous current, we were forced to de-solder and replace the SMD components with through-hole alternatives that met a safe interrupt current rating at 10kA.</figcaption>
+        </figure>
+        <img src="../../assets/per-17.webp" width="825" height="474" alt="Original SMD fuses" loading="lazy" decoding="async">
+        <img src="../../assets/per-18.webp" width="1026" height="589" alt="Reworked through-hole fuses" loading="lazy" decoding="async">
       </div>
-      <div class="content-block">
-        <p>Given the fuses were initially only accounted for continuous current, we were forced to de-solder and replace the SMD components with through-hole alternatives that met a safe interrupt current rating at 10kA.</p>
-        <div class="media-grid">
-<img src="../../assets/per-17.webp" width="825" height="474" alt="" loading="lazy" decoding="async">
-<img src="../../assets/per-18.webp" width="1026" height="589" alt="" loading="lazy" decoding="async">
-</div>
+      <div class="content-block per-back">
+        <a class="button" href="../../projects/">Back to Projects ↩️</a>
       </div>
     </article>
   </main>

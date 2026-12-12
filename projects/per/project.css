@@ -1,6 +1,61 @@
-main {
-  --accent: #614912;
-  --paper: #f7f1e3;
+/* Page-local Google Sites layout; shared navigation and motion stay unchanged. */
+.project.reference-per {
+  width: calc((min(100%, 1400px) - 96px) * .975);
+  --per-gutter: calc((min(100vw, 1400px) - 96px) * .025);
+  color: #000;
 }
-.page-heading { border-inline-start: .5rem solid #9b7825; }
-.project-cover { border-bottom: .3rem solid #9b7825; }
+.reference-per .page-heading {
+  margin: 0;
+  padding: 30px 8px 38px;
+  gap: 28px;
+  text-align: center;
+}
+.reference-per .page-heading h1 { color: #000; font: 500 45.3333px/1.38 var(--mono); }
+.reference-per .page-heading .lede {
+  max-width: none;
+  color: #000;
+  font: italic 400 16px/24px var(--heading-font);
+}
+.reference-per .content { gap: 0; }
+.reference-per .content-block { display: block; padding: 24px 0; }
+.reference-per .content-block img { width: 100%; }
+.reference-per .per-grid {
+  display: grid;
+  column-gap: var(--per-gutter);
+  align-items: start;
+}
+.reference-per .per-grid > * { min-width: 0; }
+.reference-per .per-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reference-per .per-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reference-per .per-early { grid-template-columns: minmax(0, 1fr) minmax(0, 2.081081fr); }
+.reference-per .per-design { padding-top: 40px; }
+.reference-per .per-prose { padding: 14px 8px; font: 400 16px/1.38 var(--heading-font); }
+.reference-per .per-prose p { line-height: 1.38; margin-bottom: 10.6667px; }
+.reference-per .per-design .per-prose { text-align: justify; }
+.reference-per figcaption, .reference-per .per-copy { padding: 14px 8px; font: 400 16px/24px var(--heading-font); }
+.reference-per .per-copy ul { padding-left: 20px; margin-top: 6px; }
+.reference-per .per-copy li { line-height: 24px; margin-bottom: 6px; }
+.reference-per .per-copy li:last-child { margin-bottom: 0; padding-bottom: 24px; }
+.reference-per .per-spaced { margin-top: 88px; }
+.reference-per .per-orientation-intro .per-prose { padding-top: 8px; padding-bottom: 8px; }
+.reference-per .per-orientation { grid-template-columns: minmax(0, 2.081081fr) minmax(0, 1fr); }
+.reference-per .per-orientation p { padding: 8px; font-style: italic; }
+.reference-per .per-board img { width: calc((100% - var(--per-gutter)) * 2 / 3); margin-inline: auto; }
+.reference-per .per-back .button {
+  display: block;
+  width: calc((100% - 2 * var(--per-gutter)) / 3);
+  margin-inline: auto;
+  padding: 7px 12px;
+  border: 1px solid #1c1c1c;
+  border-radius: 4px;
+  text-align: center;
+  font: 400 16px/20px var(--heading-font);
+}
+@media (max-width: 767px) {
+  .project.reference-per { width: calc((min(100%, 544px) - 10px) * .925); }
+  .reference-per .page-heading { padding-top: 38px; }
+  .reference-per .page-heading h1 { font-size: 33.3333px; }
+  .reference-per .per-grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+  .reference-per .per-orientation p { padding: 8px; }
+  .reference-per .per-board img, .reference-per .per-back .button { width: 100%; }
+}
