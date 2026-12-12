@@ -1,27 +1,44 @@
-.about { width: min(89%, 1280px); }
-.about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 402px); gap: 32px; align-items: start; width: 83%; margin: 16px auto 48px; }
+.about { width: min(88.3%, 1280px); }
+.about-intro { display: grid; grid-template-columns: minmax(0, 619fr) minmax(0, 402fr); gap: 32px; align-items: start; width: min(83%, 1054px); margin: 16px auto 24px; }
 .about-intro > img { width: 100%; }
-.about-copy { padding: 14px 8px 8px; }
+.about-copy { padding: 14px 8px 24px; }
 .about-copy h1 { font: 400 24px/1.5 var(--mono); margin-bottom: 28px; }
-.about-copy p { font: 400 16px/1.38 Montserrat, sans-serif; margin-bottom: 16px; }
+.about-copy p { font: 400 16px/1.38 Montserrat, sans-serif; margin-top: 16px; }
+.about-copy h1 + p { margin-top: 0; }
 .about-copy p:last-child { margin-left: 20px; }
-.about-section { display: block; margin-bottom: 64px; }
-.about-section h2 { font: 500 32px/1.5 var(--mono); padding: 8px 8px 38px; margin-bottom: 32px; border-bottom: 2px solid #aaa; }
-.about-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.about-photos figure { margin-bottom: 12px; }
+.about-section { display: block; }
+.about-section h2 { font: 500 32px/1.5 var(--mono); padding: 32px 8px; margin: 0; }
+.about-section:has(.about-maker, .about-goals) h2 { font-weight: 400; }
+.about-photos, .about-maker, .about-goals { display: grid; gap: 32px; padding-block: 24px 38px; }
+.about-photos { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.568%; margin-top: 18.5px; }
+.about-photos::before, .about-goals::before { content: ""; position: absolute; top: -9.75px; height: 1px; background: #aaa; left: 0; right: 0; }
+.about-photos figure + figure { margin-top: 14px; }
 .about figure img { width: 100%; }
-.about figcaption { padding: 12px 8px 0; font-size: 16px; line-height: 1.5; }
-.about-maker { display: grid; grid-template-columns: 6fr 5fr; gap: 32px; margin-left: 8.5%; }
-.about-maker figcaption { font: 400 18.6667px/1.5 var(--mono); }
-.about-goals { display: grid; grid-template-columns: 3fr 5fr 3fr; gap: 32px; margin-left: 8.5%; }
-.about-goals > figure { grid-column: 2; }
+.about figcaption { padding: 14px 8px 0; font-size: 16px; line-height: 24px; }
+.about-maker { grid-template-columns: 6fr 4.95fr; margin-left: 8.56%; column-gap: 32.65px; }
+.about-maker figcaption { font: 400 16px/28px var(--mono); }
+.about-maker figcaption > span { font-size: 16px; color: #b7b7b7; }
+.about-section:has(.about-maker) { padding-bottom: 88px; }
+.about-goals { position: relative; grid-template-columns: 3fr 5.22fr 3fr; margin: 18.5px 0 0 8.56%; column-gap: 32.65px; padding-top: 24px; }
+.about-goals > figure:first-child figcaption { padding-top: 12px; }
+.about-goals > figure:first-child { position: relative; top: -2.5px; }
+.about-goals::before { left: -9.362%; }
+.about-section:has(.about-goals) { padding-bottom: 88px; }
+.about-back { display: flex; justify-content: center; padding: 16px 0; }
+.about-back .button { display: flex; align-items: center; width: min(100% - 2px, 400px); height: 52px; border: 0; padding: 0; background: none; font: 400 16px/24px Montserrat, sans-serif; text-align: center; }
+.about-back .button span { width: 100%; border-radius: 4px; padding: 6px; background: #ffd966; }
+.about-back .button:hover span { background: #f1cb60; }
+.about + .site-footer { margin-top: 0; }
 @media (max-width: 767px) {
-  .about { width: 90%; }
-  .about-intro { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 48px; margin: 24px auto 48px; }
+  .about { width: calc(90% + .5px); }
+  .about-intro { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 48px; margin: 24px auto; }
   .about-copy h1 { font-size: 22.6667px; }
-  .about-section h2 { font-size: 26.6667px; padding-bottom: 81px; }
-  .about-photos, .about-maker, .about-goals { grid-template-columns: minmax(0, 1fr); gap: 0; margin-left: 0; }
-  .about-photos figure { margin-bottom: 24px; }
-  .about-maker figure { margin-bottom: 48px; }
-  .about-goals > figure { grid-column: auto; }
+  .about-section h2 { font-size: 26.6667px; }
+  .about-photos, .about-maker, .about-goals { grid-template-columns: minmax(0, 1fr); gap: 62px; margin-left: 0; }
+  .about-photos, .about-goals { margin-top: 59px; }
+  .about-photos::before, .about-goals::before { top: -30px; }
+  .about-goals::before { left: 0; }
+  .about-goals { padding-top: 21.5px; }
+  .about-goals > figure:nth-child(odd) { width: min(100%, 256.5px); justify-self: center; }
+  .about-goals > figure:first-child { top: 0; }
 }
