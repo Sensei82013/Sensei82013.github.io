@@ -60,6 +60,10 @@
 .home .button { border: 0; border-radius: 4px; background: #ffd966; padding: 6px 16px; font: 400 16px/24px Montserrat, sans-serif; }
 .home .button:hover { background: #f1cb60; }
 .home-racing > p .button, .home-extruder > p .button, .showcase-action .button { width: min(100% - 2px, 400px); }
+@media (min-width: 651px) and (max-width: 1000px) {
+  .home-flyback { grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr); }
+  .home-flyback .home-copy { grid-column: 1 / -1; }
+}
 @media (max-width: 650px) {
   .home { width: 90%; }
   .home-section { margin-bottom: 59px; }
