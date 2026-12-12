@@ -46,7 +46,7 @@
 .reference-filament .wiring-section .media-grid > img { grid-column: 4 / span 7; width: 100%; }
 .reference-filament .prototype-intro { margin-top: 76px; padding: 32px 8px; }
 .reference-filament .prototype-intro p { text-align: center; }
-.reference-filament .prototype-pair { margin-top: 76px; padding-bottom: 38px; }
+.reference-filament .prototype-pair { margin-top: 76px; padding-bottom: 38px; background: #efefef; box-shadow: 0 0 0 100vmax #efefef; clip-path: inset(0 -100vmax); }
 .reference-filament .prototype-pair figure { padding-bottom: 38px; }
 .reference-filament .bom-section { margin-top: 88px; padding: 38px 0 24px; text-align: center; }
 .reference-filament .bom-section h2 { margin-inline: 8px; font: 400 32px/48px var(--mono); }
