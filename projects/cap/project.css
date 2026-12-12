@@ -62,7 +62,7 @@
   /* Google Sites uses linked thumbnail cards instead of iframes on phones. */
   .cap-document { aspect-ratio: 4 / 3; border: 1px solid #e5e5e5; }
   .cap-document iframe { display: none; }
-  .cap-document-link { position: static; display: flex; height: 100%; flex-direction: column; background: #000; }
+  .cap-document-link { position: absolute; inset: 0; display: flex; height: 100%; flex-direction: column; background: #000; }
   .cap-document-link > img { display: block; width: 100%; min-height: 0; flex: 1; object-fit: contain; }
   .cap-document-name { display: flex; align-items: center; gap: 8px; height: 48px; flex: 0 0 48px; padding: 12px; background: #f2f2f2; font: 14px/24px Arial, sans-serif; }
   .cap-document-name > :not(.cap-open) { display: block; }
