@@ -71,6 +71,7 @@
 .home-flyback figcaption { color: #b7b7b7; }
 .racing-detail p { color: #999; }
 .home-racing > p .button, .home-extruder > p .button, .showcase-action .button { width: min(100% - 2px, 400px); }
+.home-racing > p .button { text-align: center; }
 @media (min-width: 651px) and (max-width: 1000px) {
   .home-flyback { grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr); }
   .home-flyback .home-copy { grid-column: 1 / -1; }
