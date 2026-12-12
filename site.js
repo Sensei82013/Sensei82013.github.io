@@ -60,6 +60,14 @@
   });
   backdrop.addEventListener('click', () => { closeNavigation(); toggle.focus(); });
   const projectGroup = projects.closest('.nav-projects');
+  projects.querySelector('summary').addEventListener('click', (event) => {
+    // A mouse click confirms the hover-open menu instead of closing it.
+    // Keyboard activation and touch-only desktops retain native toggling.
+    if (event.detail > 0 && !mobileNavigation.matches && projectGroup.matches(':hover')) {
+      event.preventDefault();
+      projects.open = true;
+    }
+  });
   projectGroup.addEventListener('mouseenter', () => {
     if (!mobileNavigation.matches) projects.open = true;
   });
