@@ -63,7 +63,9 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 .project .coil-intro.content-block { padding-top: 16px; }
 .project .coil-theory { background: #f4f4f4; }
 .project .coil-unit { min-width: 0; }
-.project .coil-unit > img { width: 100%; height: auto; }
+.project .coil-unit > picture { display: block; }
+.project .coil-unit > img,
+.project .coil-unit > picture > img { width: 100%; height: auto; }
 .project .coil-copy {
   padding: 14px 8px;
   font: 400 16px/normal Arial, sans-serif;
