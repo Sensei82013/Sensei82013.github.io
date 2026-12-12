@@ -17,7 +17,12 @@
   gap: 28px;
   text-align: center;
 }
-.reference-per .page-heading h1 { color: #000; font: 500 45.3333px/1.38 var(--mono); }
+/* Retain the reference title box without its unpainted race-car glyphs. */
+.reference-per .page-heading h1 {
+  min-height: 66.2344px;
+  color: #000;
+  font: 500 45.3333px/1.38 var(--mono);
+}
 .reference-per .page-heading .lede {
   max-width: none;
   color: #000;
@@ -65,7 +70,7 @@
 @media (max-width: 767px) {
   .project.reference-per { width: calc((min(100%, 544px) - 10px) * .925); }
   .reference-per .page-heading { padding-top: 38px; }
-  .reference-per .page-heading h1 { font-size: 33.3333px; }
+  .reference-per .page-heading h1 { min-height: 99.3594px; font-size: 33.3333px; }
   .reference-per .per-grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
   .reference-per .per-orientation p { padding: 8px; }
   .reference-per .per-board img, .reference-per .per-back .button { width: 100%; }
