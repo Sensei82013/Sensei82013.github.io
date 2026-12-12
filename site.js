@@ -1,4 +1,24 @@
 (() => {
+  // Text presentation avoids the platform-dependent blue emoji arrow.
+  const bannerArrow = document.querySelector('.connect-bar a span');
+  if (bannerArrow) bannerArrow.textContent = '\u27a1\ufe0e';
+  // Older project and gallery pages share the same footer without duplicating
+  // their markup changes in every folder.
+  const assetRoot = new URL('assets/', document.currentScript.src);
+  for (const link of document.querySelectorAll('.footer-links a')) {
+    if (link.querySelector('img')) continue;
+    const label = link.textContent.trim();
+    const icon = label === 'LinkedIn' ? 'linkedin' : label === 'GitHub' ? 'github' : 'link';
+    const image = document.createElement('img');
+    image.src = new URL(`projects-${icon}.png`, assetRoot).href;
+    image.width = 56;
+    image.height = 56;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    link.setAttribute('aria-label', label);
+    link.replaceChildren(image);
+  }
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
   const projects = document.querySelector('.project-menu');
