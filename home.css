@@ -30,8 +30,8 @@
 .home-flyback img { width: 100%; }
 .home figcaption { padding: 14px 8px; font-size: 16px; line-height: 24px; }
 .home-flyback .video iframe { min-height: 0; aspect-ratio: 510.7 / 275.2; }
-.video-fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.video-fallback:focus { position: static; width: auto; height: auto; clip-path: none; }
+.video-fallback { color: inherit; text-decoration: none; }
+.video-fallback:hover, .video-fallback:focus-visible { text-decoration: underline; }
 .home-racing { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr); gap: 0 32px; }
 .racing-overview h2 { padding: 14px 8px; font-size: 48px; line-height: 1.5; }
 .racing-detail p { padding: 14px 8px; font-size: 16px; line-height: 24px; }
