@@ -102,8 +102,7 @@
 .home-cap { border: 0; padding: 0; }
 .home-cap:last-child { margin-bottom: 0; }
 .cap-intro { padding: 38px 8px; }
-.cap-intro h2 { margin: 0 0 28px; }
-.cap-intro h2 { font-variant-emoji: normal; }
+.cap-intro h2 { margin: 0 0 28px; font-family: "Roboto Mono", Arial; font-variant-emoji: normal; }
 .cap-intro p { line-height: 24px; }
 .cap-row {
   display: grid;
