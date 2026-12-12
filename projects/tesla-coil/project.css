@@ -26,8 +26,8 @@
   font-display: swap;
 }
 .tesla-page {
-  --mono: "Coil Roboto Mono", "Noto Color Emoji", ui-monospace, monospace;
-  --heading-font: "Coil Montserrat", "Noto Color Emoji", system-ui, sans-serif;
+  --mono: "Coil Roboto Mono", Arial, monospace;
+  --heading-font: "Coil Montserrat", Arial, sans-serif;
 }
 html:has(.tesla-page)::-webkit-scrollbar { width: 9px; }
 html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius: 9px; }
