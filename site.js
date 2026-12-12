@@ -40,7 +40,7 @@
     return `${label} ${label.replaceAll('yosemitie', 'yosemite')}`;
   };
   const closeNavigation = () => {
-    const wasOpen = nav.classList.contains('is-open');
+    if (!nav.classList.contains('is-open')) return;
     nav.classList.remove('is-open');
     document.body.classList.remove('nav-open');
     backdrop.hidden = true;
@@ -50,7 +50,7 @@
     toggleParent.insertBefore(toggle, toggleNextSibling);
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open navigation');
-    if (wasOpen && mobileNavigation.matches) toggle.focus();
+    if (mobileNavigation.matches) toggle.focus();
   };
   toggle.addEventListener('click', () => {
     if (nav.classList.contains('is-open')) { closeNavigation(); return; }
