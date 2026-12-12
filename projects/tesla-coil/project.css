@@ -128,7 +128,7 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 }
 .project .coil-embed figcaption {
   position: absolute;
-  bottom: 0;
+  top: 100%;
   inset-inline: 0;
   padding: 3px 6px;
   background: #fffe;
