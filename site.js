@@ -70,16 +70,16 @@
   projects.querySelector('summary').addEventListener('click', (event) => {
     // A mouse click confirms the hover-open menu instead of closing it.
     // Keyboard activation and touch-only desktops retain native toggling.
-    if (event.detail > 0 && !mobileNavigation.matches && projectGroup.matches(':hover')) {
+    if (event.pointerType === 'mouse' && !mobileNavigation.matches && projectGroup.matches(':hover')) {
       event.preventDefault();
       projects.open = true;
     }
   });
-  projectGroup.addEventListener('mouseenter', () => {
-    if (!mobileNavigation.matches) projects.open = true;
+  projectGroup.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' && !mobileNavigation.matches) projects.open = true;
   });
-  projectGroup.addEventListener('mouseleave', () => {
-    if (!mobileNavigation.matches && !projectGroup.contains(document.activeElement)) projects.open = false;
+  projectGroup.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && !mobileNavigation.matches && !projectGroup.contains(document.activeElement)) projects.open = false;
   });
   projectGroup.addEventListener('focusout', (event) => {
     if (!mobileNavigation.matches && !projectGroup.contains(event.relatedTarget) && !projectGroup.matches(':hover')) projects.open = false;
