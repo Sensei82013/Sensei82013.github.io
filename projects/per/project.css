@@ -54,7 +54,7 @@
   display: block;
   width: calc((100% - 2 * var(--per-gutter)) / 3);
   margin-inline: auto;
-  padding: 16px 12px;
+  padding: 8px 12px;
   color: #1c1c1c;
   background: #ffd966;
   border: 0;
