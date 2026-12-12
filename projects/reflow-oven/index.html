@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Reflow Oven | Tobi Spitz</title>
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="./project.css">
   <link rel="stylesheet" href="../reference.css">
+  <link rel="stylesheet" href="./project.css">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
   <script src="../../site.js" defer></script>
@@ -43,54 +43,57 @@
     <p class="search-empty" hidden>No matching pages.</p>
   </dialog>
   <main id="main" class="wrap project reference-project reference-reflow">
-<div class="page-heading">
-      <a class="breadcrumb" href="../../projects/">← All projects</a>
-      <h1>Reflow Oven</h1>
-      <p class="lede">This is honestly just an excuse to make more PCBs.</p>
-      <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Reflow-Oven">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-    </div>
     <article class="content">
-      <img class="project-cover limited-image" src="../../assets/home-09.webp" width="915" height="891" style="--image-ratio: calc(915 / 891)" alt="CAD rendering of the oven controller PCB" loading="lazy" decoding="async">
-      <div class="content-block">
-        <h2>This is the original reflow oven:</h2>
+      <div class="content-block reflow-intro">
+        <h1>This is the original reflow oven:</h1>
         <ul><li>a $6 toaster oven from Goodwill,</li><li>custom PCB+thermocouple+SSRelay</li><li>HVAC aluminum tape,</li><li>some thermal insulation,</li></ul>
         <p>note, its a project <a href="https://www.instructables.com/DIY-REFLOW-OVEN/">from Autodesk Instructables,</a> my spin is the custom PCB and scrappy 3D printed fixture to hold it on the oven</p>
       </div>
-      <div class="content-block">
+      <div class="content-block reflow-photos">
         <div class="media-grid">
 <img src="../../assets/reflow-oven-01.webp" width="1280" height="852" alt="" loading="lazy" decoding="async">
 <img src="../../assets/reflow-oven-02.webp" width="972" height="1162" alt="" loading="lazy" decoding="async">
 </div>
       </div>
-      <div class="content-block">
+      <div class="content-block reflow-photos">
         <div class="media-grid">
 <img src="../../assets/reflow-oven-03.webp" width="845" height="1052" alt="" loading="lazy" decoding="async">
 <img src="../../assets/reflow-oven-04.webp" width="1280" height="765" alt="" loading="lazy" decoding="async">
 </div>
       </div>
-      <div class="content-block">
-        <div class="media-grid">
-<img src="../../assets/reflow-oven-05.webp" width="221" height="201" alt="" loading="lazy" decoding="async">
-</div>
-        <p>IC with solder paste (i went waay ovrkill lol)</p>
-        <p>After running the specific solder paste profile in oven</p>
+      <div class="content-block reflow-photos">
+        <div class="media-grid reflow-results">
+          <figure class="solder-before">
+            <img src="../../assets/reflow-oven-05.webp" width="221" height="201" alt="IC with solder paste before reflow" loading="lazy" decoding="async">
+            <figcaption>IC with solder paste (i went waay ovrkill lol)</figcaption>
+          </figure>
+          <figure class="solder-after">
+            <img src="./solder-after.webp" width="690" height="417" alt="IC solder joints after running the oven's solder paste profile" loading="lazy" decoding="async">
+            <figcaption>After running the specific solder paste profile in oven</figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="content-block">
+      <div class="content-block reflow-thermal-intro">
         <p>I then used the same Thermocouple+Solid State Relay+Heating Element+PCB+touchscreen idea for a thermal chamber testing other PCBs</p>
       </div>
-      <div class="content-block">
+      <div class="content-block reflow-photos">
         <div class="media-grid">
 <img src="../../assets/reflow-oven-07.webp" width="902" height="1203" alt="" loading="lazy" decoding="async">
-<img src="../../assets/reflow-oven-08.webp" width="1280" height="706" alt="" loading="lazy" decoding="async">
+          <figure class="thermal-chamber">
+            <img src="../../assets/reflow-oven-08.webp" width="1280" height="706" alt="" loading="lazy" decoding="async">
+            <figcaption>Bomb vibes! 🤗</figcaption>
+          </figure>
 </div>
-        <p>Bomb vibes! 🤗</p>
+      </div>
+      <div class="content-block reflow-return">
+        <a class="button" href="../../projects/">Back to Projects <span aria-hidden="true">↩️</span></a>
       </div>
     </article>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div><p>Email me at: <a href="mailto:tobi.spitz25@gmail.com">tobi.spitz25@gmail.com</a></p><small>"Whether you think you can or you think you can't, you are right"</small></div>
-      <nav class="footer-links" aria-label="Contact"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a><a href="https://github.com/Sensei82013">GitHub</a><a href="../../photography/">Photography</a></nav>
+      <nav class="footer-links" aria-label="Contact"><a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a><a href="https://github.com/Sensei82013/Reflow-Oven" aria-label="Reflow Oven GitHub repository">GitHub</a><a href="../../photography/">Photography</a></nav>
     </div>
   </footer>
 </body>
