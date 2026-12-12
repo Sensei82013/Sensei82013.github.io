@@ -62,6 +62,10 @@
 .home .button:has(> span) { display: flex; align-items: center; justify-content: center; height: 51.5px; padding: 0; background: none; }
 .home .button > span { display: block; width: 100%; padding: 6px 12px; border-radius: 4px; background: #ffd966; }
 .home .button:hover > span { background: #f1cb60; }
+.home-tesla .button > span { padding: 5px 9.25px; border: 1px solid #000; background: #fff; }
+.home-tesla .button:hover > span { background: #f1f1f1; }
+.home-flyback figcaption { color: #b7b7b7; }
+.racing-detail p { color: #999; }
 .home-racing > p .button, .home-extruder > p .button, .showcase-action .button { width: min(100% - 2px, 400px); }
 @media (min-width: 651px) and (max-width: 1000px) {
   .home-flyback { grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr); }
@@ -79,7 +83,7 @@
   .racing-overview h2 { line-height: 1.5; }
   .racing-detail { margin-top: 48px; }
   .home .home-soon { font-size: 36px; }
-  .home-tesla .button > span { padding-inline: 6px; }
+  .home-tesla .button > span { padding-inline: 3.25px; }
   .extruder-images { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .home-tesla { gap: 48px; padding-top: 24px; }
   .home-tesla img { --image-max-height: 466.7px; justify-self: center; }

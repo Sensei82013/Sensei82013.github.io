@@ -8,6 +8,7 @@
 .about-copy p:last-child { margin-left: 20px; }
 .about-section { display: block; }
 .about-section h2 { font: 500 32px/1.5 var(--mono); padding: 32px 8px; margin: 0; }
+.about-section:has(.about-maker, .about-goals) h2 { font-weight: 400; }
 .about-photos, .about-maker, .about-goals { display: grid; gap: 32px; padding-block: 24px 38px; }
 .about-photos { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.568%; margin-top: 18.5px; }
 .about-photos::before, .about-goals::before { content: ""; position: absolute; top: -9.75px; height: 1px; background: #aaa; left: 0; right: 0; }
@@ -15,10 +16,12 @@
 .about figure img { width: 100%; }
 .about figcaption { padding: 14px 8px 0; font-size: 16px; line-height: 24px; }
 .about-maker { grid-template-columns: 6fr 4.95fr; margin-left: 8.56%; column-gap: 32.65px; }
-.about-maker figcaption { font: 400 18.6667px/1.5 var(--mono); }
+.about-maker figcaption { font: 400 18.6667px/28px var(--mono); }
+.about-maker figcaption > span { font-size: 16px; color: #b7b7b7; }
 .about-section:has(.about-maker) { padding-bottom: 88px; }
 .about-goals { position: relative; grid-template-columns: 3fr 5.22fr 3fr; margin: 18.5px 0 0 8.56%; column-gap: 32.65px; padding-top: 21.5px; }
 .about-goals > figure:first-child figcaption { padding-top: 12px; }
+.about-goals::before { left: -9.362%; }
 .about-section:has(.about-goals) { padding-bottom: 88px; }
 .about-back { display: flex; justify-content: center; padding: 16px 0; }
 .about-back .button { display: flex; align-items: center; width: min(100% - 2px, 400px); height: 52px; border: 0; padding: 0; background: none; font: 400 16px/24px Montserrat, sans-serif; text-align: center; }
@@ -33,5 +36,6 @@
   .about-photos, .about-maker, .about-goals { grid-template-columns: minmax(0, 1fr); gap: 62px; margin-left: 0; }
   .about-photos, .about-goals { margin-top: 59px; }
   .about-photos::before, .about-goals::before { top: -30px; }
+  .about-goals::before { left: 0; }
   .about-goals > figure:nth-child(odd) { width: min(100%, 256.5px); justify-self: center; }
 }
