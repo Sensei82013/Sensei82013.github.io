@@ -1,7 +1,9 @@
 /* Page-local Google Sites layout; shared navigation and motion stay unchanged. */
+:root:has(.reference-per)::-webkit-scrollbar { width: 9px; }
 .project.reference-per {
   width: calc((min(100%, 1400px) - 96px) * .975);
   --per-gutter: calc((min(100vw, 1400px) - 96px) * .025);
+  --per-body-font: Montserrat, "Noto Color Emoji", system-ui, sans-serif;
   color: #000;
 }
 .reference-per .page-heading {
@@ -14,7 +16,7 @@
 .reference-per .page-heading .lede {
   max-width: none;
   color: #000;
-  font: italic 400 16px/24px var(--heading-font);
+  font: italic 400 16px/24px var(--per-body-font);
 }
 .reference-per .content { gap: 0; }
 .reference-per .content-block { display: block; padding: 24px 0; }
@@ -31,10 +33,10 @@
 /* Override the legacy twelve-track placement from reference.css. */
 .reference-per .per-early > img { grid-column: auto; }
 .reference-per .per-design { padding-top: 40px; }
-.reference-per .per-prose { padding: 14px 8px; font: 400 16px/1.38 var(--heading-font); }
+.reference-per .per-prose { padding: 14px 8px; font: 400 16px/1.38 var(--per-body-font); }
 .reference-per .per-prose p { line-height: 1.38; margin-bottom: 10.6667px; }
 .reference-per .per-design .per-prose { text-align: justify; }
-.reference-per figcaption, .reference-per .per-copy { padding: 14px 8px; font: 400 16px/24px var(--heading-font); }
+.reference-per figcaption, .reference-per .per-copy { padding: 14px 8px; font: 400 16px/24px var(--per-body-font); }
 .reference-per .per-copy ul { padding-left: 20px; margin-top: 6px; }
 .reference-per .per-copy li { line-height: 24px; margin-bottom: 6px; }
 .reference-per .per-copy li:last-child { margin-bottom: 0; padding-bottom: 24px; }
@@ -42,7 +44,7 @@
 .reference-per .per-orientation-intro .per-prose { padding-top: 8px; padding-bottom: 8px; }
 .reference-per .per-orientation { grid-template-columns: minmax(0, 2.081081fr) minmax(0, 1fr); }
 .reference-per .per-orientation p { padding: 8px; font-style: italic; }
-.reference-per .per-board img { width: calc((100% - var(--per-gutter)) * 2 / 3); margin-inline: auto; }
+.reference-per .per-board img { width: calc((200% - var(--per-gutter)) / 3); margin-inline: auto; }
 .reference-per .per-back .button {
   display: block;
   width: calc((100% - 2 * var(--per-gutter)) / 3);
@@ -51,7 +53,7 @@
   border: 1px solid #1c1c1c;
   border-radius: 4px;
   text-align: center;
-  font: 400 16px/20px var(--heading-font);
+  font: 400 16px/20px var(--per-body-font);
 }
 @media (max-width: 767px) {
   .project.reference-per { width: calc((min(100%, 544px) - 10px) * .925); }
