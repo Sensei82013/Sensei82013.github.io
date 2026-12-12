@@ -26,7 +26,7 @@
   font-display: swap;
 }
 .tesla-page {
-  --mono: "Coil Roboto Mono", Arial, monospace;
+  --mono: "Coil Roboto Mono", "Courier New", monospace;
   --heading-font: "Coil Montserrat", Arial, sans-serif;
 }
 html:has(.tesla-page)::-webkit-scrollbar { width: 9px; }
