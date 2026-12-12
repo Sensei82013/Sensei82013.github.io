@@ -103,6 +103,8 @@
 .home-cap:last-child { margin-bottom: 0; }
 .cap-intro { padding: 38px 8px; }
 .cap-intro h2 { margin: 0 0 28px; font-family: "Roboto Mono", Arial; font-variant-emoji: normal; }
+/* The reference's subset font falls back to Arial for this glyph. */
+.cap-intro .cap-globe { font-family: Arial; }
 .cap-intro p { line-height: 24px; }
 .cap-row {
   display: grid;
