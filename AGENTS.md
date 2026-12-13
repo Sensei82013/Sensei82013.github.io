@@ -1,0 +1,45 @@
+# Portfolio contributor guide
+
+[Tobi Spitz's portfolio](https://sensei82013.github.io/) combines personal engineering projects and photography on GitHub Pages.
+
+## Who did what
+
+- **Tobi Spitz (owner)** set the direction, supplied references and feedback, and decides what is public.
+- **Product Engineer** set up the repository and GitHub Pages, added `motion.js` for loading and transitions, ran Chromium integration, CLS, reduced-motion and regression checks, and merged approved changes.
+- **Site Designer** audited the live Google Site and owned aesthetics and the page-by-page parity work in PRs #3–#13.
+- **Game Studio** reviewed the site section by section at 1440px and 390px against the live Google Site and Tobi’s prompts. Its approval applied to an exact commit SHA and gated merges.
+
+## How the site came together
+
+1. **Analyze and migrate.** Review the [Google Site](https://sites.google.com/view/tobi-spitz), [photography portfolio](https://tobis.photography/) and public project repositories. Map pages to their repos, gather copy and media, and combine the two sites on GitHub Pages without a build system (PR #1).
+2. **Design and compare.** Start with a Google Sites-inspired layout and individual project styles. Try a quieter editorial direction (PR #3), then return to closer Google Site parity based on Tobi’s feedback. The page-by-page work covered photography masonry, typography, project details, Home, Projects, About and the shared header and footer (PRs #4–#13).
+3. **Integrate.** Preserve intrinsic image dimensions, lazy-load below the fold, and use `motion.js` for image fades and one-time scroll reveals. Use native cross-document View Transitions where available and a simple fade otherwise. Respect reduced motion, and keep content visible without JavaScript (PR #2 and follow-ups).
+4. **Deploy and verify.** Merge reviewed PRs into `main`. GitHub Pages publishes the static files from the root of `main`; verify the changed routes and assets on the live site after deployment.
+
+## Changes worth remembering
+
+- PR #1: use a dark keyboard focus outline on light surfaces and a white one on the black banner. Keep shared video iframes at least 200px tall on narrow phones. Point the Climate Action Plan’s EPICS link directly to the Green Campus team rather than the directory.
+- PR #4: reserve space for the Tesla hero images before they load, and reveal disclosure content when opened.
+- PR #10: use a same-size still frame for the Purdue Electric Racing connector demo under reduced motion.
+- PR #13: use a monospace fallback (Courier New) while Tesla’s Roboto Mono loads, so the mobile title does not rewrap and push the hero down.
+
+## Review and release checklist
+
+1. Check that the PR head is the exact SHA Game Studio approved. Test the result of merging that head into current `main`, not just the PR branch. Docs-only PRs still need normal checks but skip Game Studio’s visual review.
+2. In Chromium at **1440px and 390px**, check responsive layout, horizontal overflow, keyboard focus and navigation. Exercise changed drawers, disclosures, carousels, embeds and mobile alternatives as applicable.
+3. Check `motion.js` hooks, eager/lazy/cached image loading, initial and delayed-load cumulative layout shift (CLS), native cross-page transitions and their fallback. Check reduced motion and no-JavaScript rendering. Look for first-party console or HTTP errors, broken links and assets, and regressions on pages that share the changed styles or scripts. Confirm the résumé and excluded content are absent.
+4. Merge only the approved SHA if no edits are needed and checks pass. If integration requires a fix, push it and stop before merging; get Game Studio to review the new SHA. After merging, confirm the updated page and assets are live.
+
+## Structure and local preview
+
+- `index.html`, `home.css`, `projects/index.html` and `about/`: Home, Projects and About.
+- `projects/<project>/`: project detail pages and page-local `project.css` where needed. Keep project-specific styles and scripts local.
+- `photography/`: collection index and masonry galleries. Store shared images and fonts in `assets/` and keep page-specific media with its page when practical.
+- `style.css`, `site.js` and `motion.js`: shared styling, navigation/search and motion. Keep image dimensions and accessible labels in the markup.
+- From the repository root, run `python3 -m http.server 8080` and open <http://localhost:8080/>. The site uses plain HTML, CSS and JavaScript with `.nojekyll`; there is no build step or dependency install.
+
+## Content and future work
+
+- Keep the résumé hidden unless Tobi asks to restore it. Link each project page to its public repo where one exists; label a different repo as related rather than presenting it as the project’s source.
+- Some projects are intentionally excluded; check with Tobi before adding a project. Do not publish secrets or private material.
+- A custom domain and click analytics are future plans, not part of the current setup. Confirm both with Tobi before adding them.
