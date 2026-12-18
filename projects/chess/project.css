@@ -33,3 +33,4 @@ main {
   .chess-dropdown > summary::after { position: static; }
 }
 .project-cover { margin-inline: auto; }
+.media-grid > .chess-wide { grid-column: 1 / -1; }
