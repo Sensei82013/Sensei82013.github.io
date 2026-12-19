@@ -8,7 +8,7 @@
 .home-copy p + p { margin-top: 16px; }
 .home-muted, .home-soon { color: #646464; }
 .home-soon { margin-top: 1.6rem; font-size: clamp(1.8rem, 3.35vw, 3rem); }
-.home-tesla, .home-reflow, .home-photography {
+.home-tesla, .home-chess, .home-reflow, .home-photography {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr);
   align-items: start;
@@ -55,6 +55,11 @@
 .home-reflow .home-copy > p { margin-top: 127px; }
 .home-reflow .showcase-action { margin-top: 24px; }
 .home-reflow img, .home-photography img { --image-max-height: 391.5px; justify-self: center; }
+.home-chess { grid-template-columns: minmax(0, 6fr) minmax(0, 6.32fr); align-items: center; }
+.home-chess img { --image-max-height: 420px; justify-self: center; }
+.home-chess .home-copy p:has(.button) { margin-top: 28px; }
+.home-flyback .home-copy p { margin-top: 16px; }
+.home-flyback .home-copy .button { width: 100%; }
 .home-projects { text-align: center; padding-top: 1.25rem; }
 .home .project-list { text-align: left; margin-inline: auto; }
 .home .project-list h2 { font-size: 24px; }
@@ -81,7 +86,8 @@
   .home-section { margin-bottom: 59px; }
   .home-section:not(.home-cap)::after { bottom: -30px; }
   .home h1, .home h2 { font-size: 36px; }
-  .home-tesla, .home-extruder, .home-reflow, .home-photography, .home-flyback, .home-racing { grid-template-columns: minmax(0, 1fr); }
+  .home-tesla, .home-chess, .home-extruder, .home-reflow, .home-photography, .home-flyback, .home-racing { grid-template-columns: minmax(0, 1fr); }
+  .home-chess { gap: 48px; }
   .home-flyback { gap: 48px; }
   .home-flyback h2 { font-size: 29.3333px; line-height: 1.5; }
   .home-flyback .home-copy { padding: 42.5px 8px 26.5px; }

@@ -156,7 +156,9 @@ h1, h2, h3 { overflow-wrap: normal; }
 .connect-bar { position: sticky; top: 0; z-index: 60; height: 64px; align-items: center; padding: 8px 16px; }
 .connect-bar a { font-size: 16px; line-height: 24px; padding: 4px 24px; }
 .connect-bar a span { font-family: Arial, sans-serif; font-variant-emoji: text; }
-.site-header { position: sticky; top: 64px; background: #fff; z-index: 50; }
+.site-header { position: sticky; top: 64px; background: transparent; z-index: 50; }
+/* Frosted, translucent bar; the blur sits on a pseudo-element so the mobile drawer stays fixed to the viewport. */
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / .72); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); }
 .header-inner { width: calc(100% - 56px); min-height: 56px; padding: 0; flex-wrap: nowrap; gap: 22px; margin: auto; }
 .brand { font-size: 20px; font-weight: 400; margin-right: auto; }
 .nav { gap: 28px; align-items: center; }
@@ -210,6 +212,7 @@ h1, h2, h3 { overflow-wrap: normal; }
   body.nav-open { overflow: hidden; }
   .nav-backdrop:not([hidden]) { display: block; position: fixed; inset: 96px 0 0; z-index: 49; border: 0; padding: 0; background: #0009; cursor: pointer; }
   .nav-open .site-header { background: transparent; pointer-events: none; }
+  .nav-open .site-header::before { display: none; }
   .nav-open .nav, .nav-open .menu-toggle { pointer-events: auto; }
   .nav-open .brand, .nav-open .search-toggle { visibility: hidden; }
   .nav-open .menu-toggle { position: fixed; left: 8px; top: 104px; z-index: 1; }
