@@ -233,3 +233,17 @@ h1, h2, h3 { overflow-wrap: normal; }
   .footer-inner p > a { display: block; font-size: 22.6667px; }
   .footer-links { align-self: center; margin-top: auto; }
 }
+
+/* Full-size image viewer (site.js). */
+.lightbox { box-sizing: border-box; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 56px 16px 16px; border: 0; background: rgb(0 0 0 / .94); color: #fff; }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: transparent; }
+.lightbox-image { max-width: 100%; max-height: calc(100dvh - 72px); width: auto; height: auto; object-fit: contain; cursor: default; }
+.lightbox-close { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .12); color: #fff; cursor: pointer; }
+.lightbox-close:hover { background: rgb(255 255 255 / .24); }
+.lightbox :focus-visible { outline-color: #fff; }
+html:has(.lightbox[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: lightbox-in .18s ease-out; }
+}
+@keyframes lightbox-in { from { opacity: 0; } }

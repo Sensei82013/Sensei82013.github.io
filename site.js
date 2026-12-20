@@ -115,4 +115,35 @@
     }
     search.querySelector('.search-empty').hidden = count > 0;
   });
+  // Full-size images open in an on-page viewer instead of replacing the page.
+  // Esc, the close button, a click outside the image or the back gesture
+  // returns to the page; without JavaScript the links still open the file.
+  const imageFile = /\.(webp|png|jpe?g|gif|avif)$/i;
+  const viewer = document.createElement('dialog');
+  viewer.className = 'lightbox';
+  viewer.setAttribute('aria-label', 'Full-size image');
+  viewer.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close image"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><img class="lightbox-image" alt="" decoding="async">';
+  document.body.append(viewer);
+  const viewerImage = viewer.querySelector('img');
+  const closeViewer = () => { if (viewer.open) viewer.close(); };
+  viewer.querySelector('.lightbox-close').addEventListener('click', closeViewer);
+  viewer.addEventListener('click', (event) => { if (event.target !== viewerImage) closeViewer(); });
+  viewer.addEventListener('close', () => {
+    viewerImage.removeAttribute('src');
+    if (history.state && history.state.lightbox) history.back();
+  });
+  window.addEventListener('popstate', () => { if (viewer.open) viewer.close(); });
+  document.querySelector('main')?.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !imageFile.test(url.pathname)) return;
+    event.preventDefault();
+    const thumbnail = link.querySelector('img');
+    viewerImage.alt = (thumbnail && thumbnail.alt) || link.getAttribute('aria-label') || '';
+    viewerImage.src = url.href;
+    viewer.showModal();
+    viewer.querySelector('.lightbox-close').focus();
+    history.pushState({ lightbox: true }, '');
+  });
 })();
