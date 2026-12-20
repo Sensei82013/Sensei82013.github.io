@@ -5,6 +5,10 @@ main {
 }
 .page-heading { border-bottom: 3px double #8a67a4; }
 .video { margin-inline: auto; }
+/* 2022 prototype: video and photo side by side, stacked on phones (shared .media-grid rule). */
+.fb-proto { align-items: start; gap: 1rem; }
+.fb-proto > .video { width: 100%; margin: 0; }
+.fb-proto > img { height: auto; }
 
 /* RevB PCBA renders, Gerbers and schematics. */
 .fb-gallery { padding-top: 1.5rem; border-top: 1px solid var(--line); }
