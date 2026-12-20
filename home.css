@@ -36,10 +36,10 @@
 .home-racing { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr); gap: 0 32.65px; text-align: left; }
 .racing-overview h2 { padding: 14px 8px; font-size: 48px; line-height: 1.5; }
 .racing-detail p { padding: 14px 8px; font-size: 16px; line-height: 24px; }
-.home-racing > p, .home-extruder > p, .showcase-action { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-start; height: 112px; padding-top: 16px; }
+.home-racing > p, .home-extruder > p, .home-flyback > p, .showcase-action { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-start; height: 112px; padding-top: 16px; }
 .home-racing > p { height: 124px; }
 .home-racing > p { margin-top: 24px; }
-.home-racing, .home-extruder, .home-reflow { padding-bottom: 0; }
+.home-racing, .home-extruder, .home-reflow, .home-flyback { padding-bottom: 0; }
 .home-story { display: grid; gap: 1.4rem; }
 .home-story .home-copy { max-width: 68ch; margin-inline: auto; }
 .home-extruder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
@@ -58,8 +58,6 @@
 .home-chess { grid-template-columns: minmax(0, 6fr) minmax(0, 6.32fr); align-items: center; }
 .home-chess img { --image-max-height: 420px; justify-self: center; }
 .home-chess .home-copy p:has(.button) { margin-top: 28px; }
-.home-flyback .home-copy p { margin-top: 16px; }
-.home-flyback .home-copy .button { width: 100%; }
 .home-projects { text-align: center; padding-top: 1.25rem; }
 .home .project-list { text-align: left; margin-inline: auto; }
 .home .project-list h2 { font-size: 24px; }
@@ -75,7 +73,7 @@
 .home-tesla .button:hover > span { background: #f1f1f1; }
 .home-flyback figcaption { color: #b7b7b7; }
 .racing-detail p { color: #999; }
-.home-racing > p .button, .home-extruder > p .button, .showcase-action .button { width: min(100% - 2px, 400px); }
+.home-racing > p .button, .home-extruder > p .button, .home-flyback > p .button, .showcase-action .button { width: min(100% - 2px, 400px); }
 .home-racing > p .button { text-align: center; }
 @media (min-width: 651px) and (max-width: 1000px) {
   .home-flyback { grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr); }
