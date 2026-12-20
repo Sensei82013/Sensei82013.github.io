@@ -5,3 +5,24 @@ main {
 }
 .page-heading { border-bottom: 3px double #8a67a4; }
 .video { margin-inline: auto; }
+
+/* RevB PCBA renders, Gerbers and schematics. */
+.fb-gallery { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.fb-note { color: var(--muted); font-size: .9rem; }
+.fb-gallery .media-grid { gap: 1.5rem 1rem; }
+.fb-gallery figure { min-width: 0; margin: 0; }
+.fb-gallery figure > a { display: block; cursor: zoom-in; }
+.fb-gallery img { width: 100%; height: auto; }
+.fb-gallery figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; }
+.media-grid.fb-hero > :only-child { width: min(100%, 44rem); margin-inline: auto; }
+.media-grid.fb-hero.fb-wide > :only-child { width: 100%; }
+.fb-sections { grid-template-columns: minmax(0, 1fr); }
+.fb-sections figure { width: min(100%, 51rem); margin-inline: auto; }
+.fb-dropdown > summary { position: relative; list-style: none; cursor: pointer; border-bottom: 1px solid #777; padding: 16px 42px 16px 8px; font: 400 24px/1.5 var(--mono); }
+.fb-dropdown > summary::-webkit-details-marker { display: none; }
+.fb-dropdown > summary::after { content: ""; position: absolute; right: 18px; top: 27px; width: 10px; height: 10px; border: solid #777; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fb-dropdown[open] > summary::after { transform: rotate(225deg); top: 32px; }
+.fb-dropdown .dropdown-content { padding: 24px 8px; }
+@media (max-width: 650px) {
+  .fb-dropdown > summary { font-size: 22.67px; }
+}
