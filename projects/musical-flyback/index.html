@@ -48,7 +48,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Musical Flyback</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Musical-Flyback">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/156a94593d870be9bf98a9e9eb3983e18a92259d"><code>156a945</code></a> (2026-12-21).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/9526ed47d4c5ccac58bf6ed13f7043ccfe9db4be"><code>9526ed4</code></a> (2026-12-21).</p>
     </div>
     <article class="content markdown-body">
 <h2 id="the-2022-prototype">The 2022 prototype</h2>
@@ -68,7 +68,7 @@
 <tbody>
 <tr>
 <td>Board</td>
-<td>Ã˜95 mm, 2 layers, SMD where practical, made for JLCPCB assembly</td>
+<td>Ã˜95 mm with eight 45Â° rim notches, 2 layers, SMD where practical, made for JLCPCB assembly</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -171,14 +171,14 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ã˜95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer. The heatsink is grounded: each FET's metal M3 screw head sits on an exposed ground ring on the top side, and the four M4 holes are grounded too.</li>
+<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ã˜95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer. The heatsink floats: nothing on the board grounds it. The M4 holes are on ground, so mount the board to the disk with nylon standoffs (or insulating washers) to keep it that way.</li>
 <li><strong>Copper:</strong> power runs on wide planes on top, and the bottom is one ground plane with a few short jumpers. Planes stay 2 mm from the edge.</li>
 <li><strong>Spacing:</strong> IPC-2221 voltage spacing is written into the board's design rules.</li>
 <li><strong>Test points:</strong> 18 scope loops, TP1 to TP18.</li>
 <li><strong>Mounting:</strong> four plated M4 holes, all on ground. The two near Q1 and Q2 sit close to their live tabs, so use standoffs and nuts no wider than 8 mm, or nylon.</li>
 </ul>
 <h3 id="heatsink-drilling">Heatsink drilling</h3>
-<p>Millimetres from the board centre, seen from the top, x to the right (toward J1), y down (toward the audio jack). Tap M3 at the three FET holes. Use metal M3 screws there: they ground the heatsink.</p>
+<p>Millimetres from the board centre, seen from the top, x to the right (toward J1), y down (toward the audio jack). Tap M3 at the three FET holes.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -327,12 +327,12 @@
 <td>LCSC C440890, can ship with the JLC order. No DigiKey listing found</td>
 </tr>
 <tr>
-<td>2 TO-247 and 1 TO-220 insulator pads, 3 insulating M3 shoulder washers, 3 metal M3 screws</td>
+<td>2 TO-247 and 1 TO-220 insulator pads, 3 insulating M3 shoulder washers (or nylon M3 screws)</td>
 <td>Any supplier</td>
 </tr>
 </tbody>
 </table></div>
-<p>After mounting the FETs, check with a meter that each tab is open-circuit to ground (the heatsink is ground now). One missing washer or pad shorts the bus: Q1 and Q3 tabs are the 24 V bus, Q2's is the switch node.</p>
+<p>After mounting the FETs, check with a meter that each tab is open-circuit to the heatsink, and the heatsink open-circuit to ground.</p>
 <h2 id="first-power-up">First power-up</h2>
 <ol>
 <li>Scope U5 pin 11 and set VR3 for about 46 kHz.</li>
