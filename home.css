@@ -58,7 +58,6 @@
 .home-chess { grid-template-columns: minmax(0, 6fr) minmax(0, 6.32fr); align-items: center; }
 .home-chess img { --image-max-height: 420px; justify-self: center; }
 .home-chess .home-copy p:has(.button) { margin-top: 28px; }
-.home-projects { text-align: center; padding-top: 1.25rem; }
 .home .project-list { text-align: left; margin-inline: auto; }
 .home .project-list h2 { font-size: 24px; }
 

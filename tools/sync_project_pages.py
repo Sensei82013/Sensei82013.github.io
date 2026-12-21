@@ -180,6 +180,11 @@ def build(cfg, repos_dir, state, force):
     repo_dir = os.path.join(repos_dir, cfg['clone'])
     sha = git(repo_dir, 'rev-parse', 'HEAD')
     branch = cfg.get('branch', 'main')
+    remote = subprocess.run(['gh', 'api', f"repos/{cfg['repo']}/commits/{branch}", '--jq', '.sha'],
+                            check=True, capture_output=True, text=True).stdout.strip()
+    if remote != sha:
+        # The README text comes from GitHub, the images from the clone: they must match.
+        sys.exit(f"{slug}: clone is at {sha[:7]} but {cfg['repo']} {branch} is at {remote[:7]}; pull the clone first")
     if not force and state.get(slug, {}).get('commit') == sha:
         print(f'{slug}: unchanged at {sha[:7]}')
         return False
@@ -192,7 +197,10 @@ def build(cfg, repos_dir, state, force):
 
     # Refresh the page's own stylesheet and script lines.
     head = re.sub(r'\n\s*<link rel="stylesheet" href="\.\./reference\.css">', '', head)
-    head = re.sub(r'\n\s*<[^>]*data-repo-sync[^>]*>(?:</script>)?', '', head)
+    head = re.sub(r'\n\s*<script[^>]*data-repo-sync[^>]*>.*?</script>', '', head, flags=re.S)
+    head = re.sub(r'\n\s*<link[^>]*data-repo-sync[^>]*>', '', head)
+    # Clean up text an earlier version of this script could leave after a script tag.
+    head = re.sub(r'(?<=</script>)(?:import mermaid from [^\n]*?</script>)+', '', head)
     rendered = readme_html(cfg['repo'])
 
     # Rebuild images from scratch so files the README dropped go away.
@@ -215,7 +223,7 @@ def build(cfg, repos_dir, state, force):
     heading = (f'''
   <main id="main" class="wrap project repo-page">
     <div class="page-heading">
-      <a class="breadcrumb" href="../../projects/">← All projects</a>
+      <a class="breadcrumb" href="../../">← All projects</a>
       <h1>{title or html.escape(cfg['title'])}</h1>
       <div class="actions"><a class="button primary" href="https://github.com/{full}">View GitHub repository <span aria-hidden="true">↗</span></a></div>
       <p class="repo-source">From the <a href="https://github.com/{full}#readme">{full.split('/')[1]} README</a>, commit <a href="https://github.com/{full}/commit/{sha}"><code>{sha[:7]}</code></a> ({date}).</p>

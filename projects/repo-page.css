@@ -12,7 +12,7 @@
 .markdown-body h2 { margin-top: 2.6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .markdown-body h3 { margin-top: 2rem; }
 .markdown-body h4 { margin-top: 1.5rem; font: 500 1rem/1.4 var(--mono); }
-.markdown-body > h2:first-child, .markdown-body > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.markdown-body > h2:first-child, .markdown-body > h3:first-child, .markdown-body > :first-child h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .markdown-body ul, .markdown-body ol { padding-inline-start: 1.35em; }
 .markdown-body li + li { margin-top: .3rem; }
 .markdown-body a { overflow-wrap: anywhere; }

@@ -7,7 +7,7 @@ required.
 To preview locally, run `python3 -m http.server 8080` in the repository and open
 <http://localhost:8080/>.
 
-- `projects/`: project index and individual pages with links to public repositories.
+- `projects/`: individual project pages, linked from the home page and the Projects menu. `projects/index.html` only redirects to the home page.
 - `photography/`: collection index and photo galleries, with images hosted locally.
 - `about/`: bio and contact links.
 - `style.css` and `assets/`: shared styles, fonts, and optimized images.
