@@ -165,6 +165,20 @@ def convert(body, cfg, repo_dir, branch, page_dir):
     body = re.sub(r' dir="auto"', '', body)
     body = re.sub(r' style="max-width: 100%;"', '', body)
     body = re.sub(r' rel="nofollow"', '', body)
+    # A paragraph that is only a YouTube link becomes a playable embed (the link stays as its caption).
+    def youtube(m):
+        url, text = html.unescape(m.group(1)), m.group(2)
+        vid = re.search(r'(?:v=|youtu\.be/)([A-Za-z0-9_-]{6,})', url)
+        if not vid:
+            return m.group(0)
+        return (f'<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid.group(1)}" title="{text}" loading="lazy" '
+                'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" '
+                'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+                f'<figcaption><a href="{html.escape(url)}">{text}</a></figcaption></figure>')
+    body = re.sub(r'<p>(?:<strong>)?<a href="(https://(?:www\.)?(?:youtube\.com/watch\?[^"]*|youtu\.be/[^"]*))">([^<]*)</a>(?:</strong>)?</p>', youtube, body)
+    # A video followed straight away by a lone image sits beside it, stacked on phones.
+    body = re.sub(r'(<figure class="video">.*?</figure>)\s*<p>(<a class="repo-image"[^>]*><img [^>]*></a>)</p>',
+                  r'<div class="video-pair">\1\2</div>', body, flags=re.S)
 
     # The README's first h1 becomes the page title.
     title = None

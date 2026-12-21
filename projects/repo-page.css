@@ -38,6 +38,13 @@
 .markdown-body .pl-s, .markdown-body .pl-pds { color: #22863a; }
 .markdown-body .pl-en, .markdown-body .pl-smi { color: #6f42c1; }
 
+/* A README YouTube link plays on the page; beside a following photo where there is one. */
+.markdown-body figure.video { margin: 0; }
+.markdown-body .video-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.markdown-body .video-pair > figure { width: 100%; }
+.markdown-body .video-pair > a.repo-image, .markdown-body .video-pair img { display: block; width: 100%; height: auto; }
+@media (max-width: 650px) { .markdown-body .video-pair { grid-template-columns: minmax(0, 1fr); } }
+
 /* Mermaid diagrams render in the browser; without JavaScript the source shows. */
 .markdown-body pre.mermaid { display: flex; justify-content: center; background: #fff; white-space: pre; }
 .markdown-body pre.mermaid[data-processed] { white-space: normal; border-color: transparent; }
