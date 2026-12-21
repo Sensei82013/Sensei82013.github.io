@@ -17,6 +17,8 @@
 .markdown-body li + li { margin-top: .3rem; }
 .markdown-body a { overflow-wrap: anywhere; }
 .markdown-body hr { height: 0; margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
+/* A README rule right before a section heading would double the heading's own line. */
+.markdown-body hr:has(+ h2) { display: none; }
 
 /* Images open in the site's full-size viewer. */
 .markdown-body a.repo-image { display: inline-block; cursor: zoom-in; }
