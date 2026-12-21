@@ -1,0 +1,9 @@
+{
+  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand.",
+  "pages": [
+    {"slug": "chess", "repo": "Sensei82013/Chess", "clone": "chess", "title": "Chess"},
+    {"slug": "musical-flyback", "repo": "Sensei82013/Musical-Flyback", "clone": "musical-flyback", "title": "Musical Flyback Transformer"},
+    {"slug": "reflow-oven", "repo": "Sensei82013/Reflow-Oven", "clone": "reflow-oven", "title": "Reflow Oven"},
+    {"slug": "pet-bottle-recycler", "repo": "Sensei82013/PET-Bottle-Recycler", "clone": "pet-bottle-recycler", "title": "PET Bottle Recycler"}
+  ]
+}
