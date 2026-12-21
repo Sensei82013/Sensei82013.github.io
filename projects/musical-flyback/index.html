@@ -48,13 +48,14 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Musical Flyback</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Musical-Flyback">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/da016b45b6e26186fcb8adb88f7b901a69fd037b"><code>da016b4</code></a> (2026-12-21).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/156a94593d870be9bf98a9e9eb3983e18a92259d"><code>156a945</code></a> (2026-12-21).</p>
     </div>
     <article class="content markdown-body">
 <h2 id="the-2022-prototype">The 2022 prototype</h2>
-<p>The video and photo below are from my first prototype in 2022. The new board further down is a work in progress.</p>
+<p>I wanted to make music out of lightning, because it's cool and it sounds so good. Like my Tesla coil, it started with YouTube videos about high voltage, and a musical arc showed up in my recommendations. In the summer of 2022, after my first core EE courses, I was back home in my garage with my school lab kit and breadboard, trying to get it working in the two weeks before I left for my first internship in the Midwest. The video and photo below are what came out of it. After that, school, work and life kept me busy, and I never came back to do it better.</p>
 <p>15kV at 1kHz and &lt;100mA</p>
 <div class="video-pair"><figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/dJZtLxLYU8c" title="Watch the 2022 prototype demo on YouTube" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=dJZtLxLYU8c">Watch the 2022 prototype demo on YouTube</a></figcaption></figure><a class="repo-image" href="repo/docs-images-prototype-2022-arc.webp"><img src="repo/docs-images-prototype-2022-arc.webp" alt="Plasma arc from the 2022 Musical Flyback Transformer prototype" width="600" height="414" fetchpriority="high" decoding="async"></a></div>
+<p>Now, with a full-time job and AI tools that save me a lot of time, I'm moving fast on the second version below. Since starting at Base I've learned to value speed: get a prototype built, learn from it and go again, because keeping the momentum going is what keeps the ideas coming. I don't see an end point for this one, but the short-term plan is a stereo pair I can play drums through.</p>
 <p>A plasma arc speaker. A flyback transformer makes an arc of up to 25 kV, and the audio changes how strong that arc is. The arc heats and cools the air around it at audio rate, and that is the sound: no cone, no magnet.</p>
 <p><a class="repo-image" href="repo/docs-images-render-iso.webp"><img src="repo/docs-images-render-iso.webp" alt="Round RevB board" width="1568" height="1568" loading="lazy" decoding="async"></a></p>
 <div class="table-wrap"><table>
@@ -67,7 +68,7 @@
 <tbody>
 <tr>
 <td>Board</td>
-<td>Ø95 mm, 2 layers, SMD where practical, made for JLCPCB assembly</td>
+<td>Ã˜95 mm, 2 layers, SMD where practical, made for JLCPCB assembly</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -79,7 +80,7 @@
 </tr>
 <tr>
 <td>Power stage</td>
-<td>IR2104 + 2 × IRFP260N half-bridge, series DC-blocking capacitor</td>
+<td>IR2104 + 2 Ã— IRFP260N half-bridge, series DC-blocking capacitor</td>
 </tr>
 <tr>
 <td>Audio path</td>
@@ -137,10 +138,10 @@
 <p>Full sheet: <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/schematic.pdf">PDF</a> or <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/images/schematic-full.png">image</a>.</p>
 <h3 id="power-24-v-in-15-v-for-the-control-circuits">Power: 24 V in, 15 V for the control circuits</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-power.webp"><img src="repo/docs-images-schematic-power.webp" alt="Power schematic" width="2000" height="1123" loading="lazy" decoding="async"></a></p>
-<p>An LM2596 buck makes about 14.8 V. D5 clamps spikes on the input. The two 1000 µF capacitors sit <strong>before</strong> the modulator; after it, they would filter out the audio.</p>
+<p>An LM2596 buck makes about 14.8 V. D5 clamps spikes on the input. The two 1000 ÂµF capacitors sit <strong>before</strong> the modulator; after it, they would filter out the audio.</p>
 <h3 id="carrier-oscillator">Carrier oscillator</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-oscillator.webp"><img src="repo/docs-images-schematic-oscillator.webp" alt="Oscillator schematic" width="2000" height="770" loading="lazy" decoding="async"></a></p>
-<p>Only output A of the SG3525 is used, and it runs at <strong>half</strong> the oscillator frequency. So R16 is 10 kΩ, and the bridge reaches 46 kHz with VR3 near 4.7 kΩ. The calculation written on the sheet, which ends at 27 kΩ, is older and leaves out that factor of two.</p>
+<p>Only output A of the SG3525 is used, and it runs at <strong>half</strong> the oscillator frequency. So R16 is 10 kÎ©, and the bridge reaches 46 kHz with VR3 near 4.7 kÎ©. The calculation written on the sheet, which ends at 27 kÎ©, is older and leaves out that factor of two.</p>
 <h3 id="half-bridge">Half-bridge</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-half-bridge.webp"><img src="repo/docs-images-schematic-half-bridge.webp" alt="Half-bridge schematic" width="2000" height="1180" loading="lazy" decoding="async"></a></p>
 <p>The IR2104 drives Q1 and Q2 with a bootstrapped high side. Each FET has an RC snubber. C24, in series with the primary, keeps DC out of the transformer; it is drawn at the bottom left of the full sheet.</p>
@@ -170,14 +171,14 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ø95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer.</li>
+<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ã˜95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer. The heatsink is grounded: each FET's metal M3 screw head sits on an exposed ground ring on the top side, and the four M4 holes are grounded too.</li>
 <li><strong>Copper:</strong> power runs on wide planes on top, and the bottom is one ground plane with a few short jumpers. Planes stay 2 mm from the edge.</li>
 <li><strong>Spacing:</strong> IPC-2221 voltage spacing is written into the board's design rules.</li>
 <li><strong>Test points:</strong> 18 scope loops, TP1 to TP18.</li>
-<li><strong>Mounting:</strong> four plated M4 holes. The two near Q1 and Q2 sit close to their live tabs, so use standoffs and nuts no wider than 8 mm, or nylon.</li>
+<li><strong>Mounting:</strong> four plated M4 holes, all on ground. The two near Q1 and Q2 sit close to their live tabs, so use standoffs and nuts no wider than 8 mm, or nylon.</li>
 </ul>
 <h3 id="heatsink-drilling">Heatsink drilling</h3>
-<p>Millimetres from the board centre, seen from the top, x to the right (toward J1), y down (toward the audio jack). Tap M3 at the three FET holes.</p>
+<p>Millimetres from the board centre, seen from the top, x to the right (toward J1), y down (toward the audio jack). Tap M3 at the three FET holes. Use metal M3 screws there: they ground the heatsink.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -190,7 +191,7 @@
 <tr>
 <td>Q1 screw</td>
 <td>+31.11</td>
-<td>−16.70</td>
+<td>âˆ’16.70</td>
 </tr>
 <tr>
 <td>Q2 screw</td>
@@ -199,13 +200,13 @@
 </tr>
 <tr>
 <td>Q3 screw</td>
-<td>−13.16</td>
-<td>−22.04</td>
+<td>âˆ’13.16</td>
+<td>âˆ’22.04</td>
 </tr>
 <tr>
 <td>M4 mounting holes</td>
-<td>±26.0</td>
-<td>±29.1</td>
+<td>Â±26.0</td>
+<td>Â±29.1</td>
 </tr>
 </tbody>
 </table></div>
@@ -270,7 +271,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The transformer maker doesn't publish inductance, so these runs assume 5 µH leakage and 50 µH magnetising. Measuring the real 40-turn primary comes first.</p>
+<p>The transformer maker doesn't publish inductance, so these runs assume 5 ÂµH leakage and 50 ÂµH magnetising. Measuring the real 40-turn primary comes first.</p>
 <h2 id="ordering">Ordering</h2>
 <p>Everything JLCPCB needs is in <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab">fab</a>:</p>
 <div class="table-wrap"><table>
@@ -326,12 +327,12 @@
 <td>LCSC C440890, can ship with the JLC order. No DigiKey listing found</td>
 </tr>
 <tr>
-<td>2 TO-247 and 1 TO-220 insulator pads, 3 insulating M3 shoulder washers (or nylon M3 screws)</td>
+<td>2 TO-247 and 1 TO-220 insulator pads, 3 insulating M3 shoulder washers, 3 metal M3 screws</td>
 <td>Any supplier</td>
 </tr>
 </tbody>
 </table></div>
-<p>After mounting the FETs, check with a meter that each tab is open-circuit to the heatsink.</p>
+<p>After mounting the FETs, check with a meter that each tab is open-circuit to ground (the heatsink is ground now). One missing washer or pad shorts the bus: Q1 and Q3 tabs are the 24 V bus, Q2's is the switch node.</p>
 <h2 id="first-power-up">First power-up</h2>
 <ol>
 <li>Scope U5 pin 11 and set VR3 for about 46 kHz.</li>
@@ -354,10 +355,6 @@
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round">Musical Flyback RevB Round</a></td>
 <td><strong>The current board.</strong> Open <code>Musical Flyback RevB.kicad_pro</code> in KiCad 9</td>
-</tr>
-<tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB">Musical Flyback RevB</a></td>
-<td>Earlier rectangular board. Keep it: the round board uses its part libraries</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevA">Musical Flyback RevA</a></td>
@@ -383,6 +380,8 @@
 </table></div>
 <h2 id="background">Background</h2>
 <p>Started from the <a href="https://franzolielectronics.com/easy-flyback-i/">Easy Flyback I</a> design by Franzoli Electronics and Marko Bakula's <a href="https://markobakula.wordpress.com/about/half-bridge-flyback-driver/">half-bridge flyback driver</a>.</p>
+<h2 id="compare-notes">Compare notes</h2>
+<p>This one turns music into something you can see and hear in the air. If you've built a singing arc, a plasma speaker or a Tesla coil that plays music, I'd like to hear how yours went, and questions or ideas about this board are welcome too. <a href="https://github.com/Sensei82013/Musical-Flyback/issues">Open an issue</a> or message me on <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>.</p>
     </article>
   </main>
   <footer class="site-footer">
