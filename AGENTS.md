@@ -38,6 +38,21 @@
 - `style.css`, `site.js` and `motion.js`: shared styling, navigation/search and motion. Keep image dimensions and accessible labels in the markup.
 - From the repository root, run `python3 -m http.server 8080` and open <http://localhost:8080/>. The site uses plain HTML, CSS and JavaScript with `.nojekyll`; there is no build step or dependency install.
 
+## Project pages synced from repos
+
+Since 2026-12-21, Tobi asked for each project page to show its own repo's content, with the site's look applied, re-checked daily (about 20:47 Buenos Aires time, the same cadence as the repo updates), and pushed and merged to `main` without a separate review step.
+
+| Page | Source |
+|---|---|
+| `projects/chess/` | [Sensei82013/Chess](https://github.com/Sensei82013/Chess) README |
+| `projects/musical-flyback/` | [Sensei82013/Musical-Flyback](https://github.com/Sensei82013/Musical-Flyback) README |
+| `projects/reflow-oven/` | [Sensei82013/Reflow-Oven](https://github.com/Sensei82013/Reflow-Oven) README |
+| `projects/pet-bottle-recycler/` | [Sensei82013/PET-Bottle-Recycler](https://github.com/Sensei82013/PET-Bottle-Recycler) README |
+
+- Tesla Coil, Filament Extruder, Purdue Electric Racing and Climate Action Plan have no public repo, so they stay hand-edited. Private repos, Financial Hub and KiCad-Tools are out of scope. Don't add pages for other repos until Tobi asks.
+- `tools/sync_project_pages.py` rebuilds a page from GitHub's own rendering of the README (`gh api repos/OWNER/REPO/readme`, HTML), keeps the page's header, footer and `project.css`, copies repo images to `projects/<page>/repo/` as WebP, points other repo-relative links at GitHub, and renders Mermaid diagrams with mermaid.js. `tools/project-sync.json` is the page-to-repo map; `tools/project-sync-state.json` records the last synced commit, so unchanged repos are skipped.
+- Daily refresh: clone each repo (shallow) into one folder, then run `python3 tools/sync_project_pages.py --repos-dir <folder>` from the site root, and commit only if it reports `changed`. Don't hand-edit the synced part of those pages; change the README in the repo instead. Shared look for them lives in `projects/repo-page.css`.
+
 ## Content and future work
 
 - Keep the résumé hidden unless Tobi asks to restore it. Link each project page to its public repo where one exists; label a different repo as related rather than presenting it as the project’s source.

@@ -11,6 +11,7 @@
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
   <script src="../../site.js" defer></script>
+  <link rel="stylesheet" href="../repo-page.css" data-repo-sync>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,18 +42,74 @@
     <ul class="search-results"><li><a href="../../">Home</a></li><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li><li><a href="../../photography/">Photography</a></li><li><a href="../../about/">About Tobi</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../photography/yosemite-pt1/">Yosemite pt1 (2023)</a></li><li><a href="../../photography/yosemitie-pt2/">Yosemitie pt2 (2023)</a></li><li><a href="../../photography/yosemitie-pt3/">Yosemitie pt3 (2023)</a></li><li><a href="../../photography/gila/">Gila (2023)</a></li><li><a href="../../photography/birds/">Birds (2023)</a></li><li><a href="../../photography/canyon/">Canyon (2023)</a></li><li><a href="../../photography/rock-tree/">Rock Tree (2023)</a></li><li><a href="../../photography/on-the-wall/">On The Wall (2022)</a></li><li><a href="../../photography/marine-reserve/">Marine Reserve (2023)</a></li><li><a href="../../photography/cabos/">Cabos (2024)</a></li><li><a href="../../photography/roadtrippin/">Roadtrippin (2023)</a></li><li><a href="../../photography/blue-eyes/">Blue Eyes (2023)</a></li><li><a href="../../photography/estrellitas/">Estrellitas (2022)</a></li><li><a href="../../photography/hawks-canyon/">Hawks Canyon (2024)</a></li></ul>
     <p class="search-empty" hidden>No matching pages.</p>
   </dialog>
-  <main id="main" class="wrap project">
-<div class="page-heading">
+  <main id="main" class="wrap project repo-page">
+    <div class="page-heading">
       <a class="breadcrumb" href="../../projects/">← All projects</a>
-      <h1>PET Bottle Recycler</h1>
-      <p class="lede">Turning PET bottles into 3D printer filament through pultrusion.</p>
+      <h1>PET-Bottle-Recycler</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/PET-Bottle-Recycler">View GitHub repository <span aria-hidden="true">↗</span></a></div>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/PET-Bottle-Recycler#readme">PET-Bottle-Recycler README</a>, commit <a href="https://github.com/Sensei82013/PET-Bottle-Recycler/commit/6f12d8e48ce2134793000dff13a4de6b2ea3b2a8"><code>6f12d8e</code></a> (2024-09-22).</p>
     </div>
-    <article class="content">
-      <img class="project-cover limited-image" src="../../assets/pet-0.webp" width="1350" height="1002" style="--image-ratio: calc(1350 / 1002)" alt="CAD rendering of the PET bottle recycler" fetchpriority="high" decoding="async">
-      <div class="content-block">
-        <p>This project is meant to automate teadious aspects of the PET-bottle to-&gt; 3D printer filament recycling process, commonly done via pultrusion.</p><h2>How it works</h2><p>The machine uses an Arduino Mega 2560 and a RAMPS 1.4 shield to control the motors that handle the bottle. The repository includes the CAD, control code, and bill of materials.</p><p>See also the <a href="../../projects/filament-extruder/">Filament Extruder</a>, an earlier project for recycling shredded prints.</p>
-      </div>
+    <article class="content markdown-body">
+<p align="center">
+This project is meant to automate teadious aspects of the PET-bottle to-&gt; 3D printer filament recycling process, commonly done via pultrusion.
+</p>
+<h2 id="background">Background</h2>
+<p>I'm personally not very fond of single-use plastics, but fell inlove with rapid prototyping the moment I got my first 3D printer. Watching your designs being brought to life in a matter of minutes is highly-fulfilling and an incredible time saver. This fulfilling process became a bit adictive and worriesome however, when all the small amounts of wasted/unusable plastic prints started to stack up in a shoe box. Even though the PLA is "biodegradable" it still takes at least 80 years and perfect soil/environmental conditions for it to go away. Otherwise, if sent to landfil, it still behaves like any other plastic, slowly degrading in a 400 year timeframe.
+I thought, what if I made my prototypes fully recyclable instead?
+Print and iterate within a circular economy, knowing the prints were not being totally wasted sitting on a landfill for hundreds of yearsm, waiting for nothing to happen.</p>
+<p>
+  <a href="https://github.com/user-attachments/assets/6c8c6a1f-3834-42d0-b46f-9de8d0ae8431"><img src="https://github.com/user-attachments/assets/6c8c6a1f-3834-42d0-b46f-9de8d0ae8431" alt="" width="30%" height="10%" loading="lazy" decoding="async"></a>
+  <a href="https://github.com/user-attachments/assets/6f958cd6-d4ad-4a85-b3c5-b9d49d7c2cd4"><img src="https://github.com/user-attachments/assets/6f958cd6-d4ad-4a85-b3c5-b9d49d7c2cd4" alt="" width="30%" height="10%" loading="lazy" decoding="async"></a>  
+  <a href="https://github.com/user-attachments/assets/d2438c79-360a-4039-8ee3-c3c59162be0f"><img src="https://github.com/user-attachments/assets/d2438c79-360a-4039-8ee3-c3c59162be0f" alt="" width="30%" height="10%" loading="lazy" decoding="async"></a>
+</p>
+<h3 id="pet-pulling-resources">PET-Pulling Resources</h3>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=N06FWr06iOI">CNC Kitchen Video</a></li>
+<li><a href="https://www.youtube.com/watch?v=xf8QNsDyYhE">Bottle expansion (the process this machine has automated)</a></li>
+<li>Bottle Cutting (the hardest part to automate so far)</li>
+</ul>
+<h3 id="printables">Printables:</h3>
+<ul>
+<li><a href="https://www.printables.com/model/179820-the-recreator-3d-mk5kit-ender3-diy-3d-printer-fila">Recreator 3D</a></li>
+<li><a href="https://www.printables.com/@function3d">funtion.3d</a></li>
+</ul>
+<h3 id="online-communities">Online communities:</h3>
+<ul>
+<li><a href="https://discord.gg/jwyxvpSK">Recreator 3D</a></li>
+<li><a href="https://discord.gg/QkczNAeE">Polyformer</a></li>
+</ul>
+<h2 id="project">Project</h2>
+<hr>
+<h3 id="cad">CAD</h3>
+<p><a href="https://github.com/user-attachments/assets/8637a0ce-67e1-45bc-95e3-14f4144887b1"><img src="https://github.com/user-attachments/assets/8637a0ce-67e1-45bc-95e3-14f4144887b1" alt="image"  loading="lazy" decoding="async"></a></p>
+<p>[INSERT VIDEO HERE]</p>
+<hr>
+<h3 id="electronics">Electronics</h3>
+<p>To control the machine, I've been using an Arduino Mega 2560 board with the Ramps 1.4 shield (for convenience) as it provides an organized connection to all the necessary motor controllers, servo ports, as well as any 12V components like fans and heating elements.</p>
+<p><a href="https://github.com/user-attachments/assets/3d748647-cb8f-4ecc-8605-c2dd4e585f63"><img src="https://github.com/user-attachments/assets/3d748647-cb8f-4ecc-8605-c2dd4e585f63" alt="image"  loading="lazy" decoding="async"></a></p>
+<h3 id="software">Software</h3>
+<p>Code is writton on C++ through the Arduino IDE (for convenience), and using a couple supporting libraries.</p>
+<h4 id="libraries">Libraries</h4>
+<p>Aditional libraries used:</p>
+<ul>
+<li>math.h</li>
+<li>Wire.h</li>
+<li>SparkFun_MicroPressure.h</li>
+<li>LiquidCrystal_I2C.h</li>
+<li>Servo.h.
+./ Only one change was necessary in the libraries, and that was in the Servo.h timer selection (seen below):</li>
+</ul>
+<a href="https://github.com/user-attachments/assets/b09f10bd-e775-4755-91bb-31cdcb6c4958"><img src="https://github.com/user-attachments/assets/b09f10bd-e775-4755-91bb-31cdcb6c4958" alt="" width="50%" height="50%" loading="lazy" decoding="async"></a>
+<p>Reason being, the stepper motors are connected on the Ramps 1.4 to specific timers (Timers 4, 3, and 1) leaving the servos to only be allowed for timers 5, 2 and 0.</p>
+<p>Feel free to re-arrange the timer alocation as you see fit, this just hppens to be what I've been doing, and is by no means the better alternative.</p>
+<hr>
+<h3 id="bom">B.O.M</h3>
+<p>Here's a helpful <a href="https://docs.google.com/spreadsheets/d/1O_pJlcNmvoCJK8XPin97Yl5kds8EvCdPII7h_A2TWiM/edit?gid=0#gid=0">Google Sheets</a> (pic for refference) serving as the BOM and spending tracker including every part I'm using.</p>
+<p>The expenses are calculated as a product sum of, the <em>estimated cost</em>, and the <em>quantity purchased</em> + <em>shipping costs</em>. The <em>quantity needed</em> is meant to signify how many of the items named you need for the project, regardless of how many come when prchased via the price listed.</p>
+<h4 id="example">Example)</h4>
+<p>The project requires 3 stepper motor controllers sensor, even though you get 4 on the listed Amazon order. Quantity needed is 3 but since the Amazon order includes 4, quantity purchase at $x.xx price from Amazon is then 1. Point of this   is to track what you need and what you purchase.</p>
+<p>Feel free to copy the file to your own drive and make any edits that best fit your use case. For instance, if you already have a part, I tend to mark it as "Purchased" with a $0.00 price as I've either borrowed it from older projects or dumpster-dove for it (lol)</p>
+<p><a href="https://github.com/user-attachments/assets/c7400cf9-e3f5-4fa3-a4e6-ebf111968afb"><img src="https://github.com/user-attachments/assets/c7400cf9-e3f5-4fa3-a4e6-ebf111968afb" alt="image"  loading="lazy" decoding="async"></a></p>
     </article>
   </main>
   <footer class="site-footer">

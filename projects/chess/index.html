@@ -11,6 +11,7 @@
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
   <script src="../../site.js" defer></script>
+  <link rel="stylesheet" href="../repo-page.css" data-repo-sync>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,141 +42,211 @@
     <ul class="search-results"><li><a href="../../">Home</a></li><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li><li><a href="../../photography/">Photography</a></li><li><a href="../../about/">About Tobi</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../photography/yosemite-pt1/">Yosemite pt1 (2023)</a></li><li><a href="../../photography/yosemitie-pt2/">Yosemitie pt2 (2023)</a></li><li><a href="../../photography/yosemitie-pt3/">Yosemitie pt3 (2023)</a></li><li><a href="../../photography/gila/">Gila (2023)</a></li><li><a href="../../photography/birds/">Birds (2023)</a></li><li><a href="../../photography/canyon/">Canyon (2023)</a></li><li><a href="../../photography/rock-tree/">Rock Tree (2023)</a></li><li><a href="../../photography/on-the-wall/">On The Wall (2022)</a></li><li><a href="../../photography/marine-reserve/">Marine Reserve (2023)</a></li><li><a href="../../photography/cabos/">Cabos (2024)</a></li><li><a href="../../photography/roadtrippin/">Roadtrippin (2023)</a></li><li><a href="../../photography/blue-eyes/">Blue Eyes (2023)</a></li><li><a href="../../photography/estrellitas/">Estrellitas (2022)</a></li><li><a href="../../photography/hawks-canyon/">Hawks Canyon (2024)</a></li></ul>
     <p class="search-empty" hidden>No matching pages.</p>
   </dialog>
-  <main id="main" class="wrap project">
-<div class="page-heading">
+  <main id="main" class="wrap project repo-page">
+    <div class="page-heading">
       <a class="breadcrumb" href="../../projects/">← All projects</a>
       <h1>Chess</h1>
-      <p class="lede">A custom chess board with four PCB tiles and a 3D-printed, carved-wood-style base.</p>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Chess">View GitHub repository <span aria-hidden="true">↗</span></a></div>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/2708f7f7ae858c8ab610e7b1131d47378985fa2e"><code>2708f7f</code></a> (2026-12-20).</p>
     </div>
-    <article class="content">
-      <img class="project-cover limited-image" src="../../assets/chess-board.webp" width="1300" height="894" style="--image-ratio: calc(1300 / 894)" alt="The four PCB tiles, as rendered by KiCad, sitting in the carved-wood-style base" fetchpriority="high" decoding="async">
-      <div class="content-block">
-        <h2>The board</h2><p>The base was designed for a PLA test-fit print. Four PCB tiles sit inside a cabinet-style frame with bracket feet, fluted panels, and chamfered corners. It prints as four corners that lock together like puzzle pieces, with a solid floor and an octagonal post under every square to hold the tiles up. Thin slits hidden in the fluting let the speaker out, and a finger opening at the h8 corner makes it easy to lift the first tile. In the middle, the four corners together hold the small board that links the tiles. The repository contains the board CAD, printed parts, and electronics.</p><div class="media-grid">
-<img class="chess-wide" src="../../assets/chess-open.webp" width="1300" height="894" alt="The board with one tile left out, showing the octagonal support posts underneath" loading="lazy" decoding="async">
-<img src="../../assets/chess-pieces.webp" width="1300" height="894" alt="The four printed corners of the base, pulled apart to show the solid floors, octagonal posts and puzzle tabs" loading="lazy" decoding="async">
-<img src="../../assets/chess-underside.webp" width="1300" height="894" alt="Flat underside of the assembled base, showing the four corners joined by puzzle tabs" loading="lazy" decoding="async">
-<img src="../../assets/chess-finger-opening.webp" width="1300" height="894" alt="Finger opening on the chamfered h8 corner of the base, for lifting the tile out" loading="lazy" decoding="async">
-<img src="../../assets/chess-center-post.webp" width="1300" height="894" alt="The link board with its spring pins, clipped into a post shared by all four corners" loading="lazy" decoding="async">
-</div>
-      </div>
-      <section class="content-block chess-electronics" aria-labelledby="pcb-heading">
-        <h2 id="pcb-heading">The electronics</h2>
-        <p>Four production PCB tiles form the 448 × 448 mm board. On the playing side, A5–D8 and E5–H8 sit above A1–D4 and E1–H4; underside views are flipped left to right.</p>
-        <p class="chess-media-note">Select any image to view it at full resolution. These <a href="https://github.com/Sensei82013/Chess/pull/1">KiCad board renders</a> show the available component models, not a complete assembly. Gerber views illustrate selected layers, not fabrication previews.</p>
-        <div class="media-grid chess-renders">
-          <figure>
-            <a href="./renders/board-top.webp" aria-label="Open full-size image: Playing side · four assembled tiles"><img src="./renders/board-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Playing side of the assembled four-tile chess PCB, with ranks and NFC coils" loading="lazy" decoding="async"></a>
-            <figcaption>Playing side · four assembled tiles</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/board-bottom.webp" aria-label="Open full-size image: Underside · four assembled tiles"><img src="./renders/board-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Underside of the four-tile chess PCB, flipped left to right" loading="lazy" decoding="async"></a>
-            <figcaption>Underside · four assembled tiles</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="content-block chess-electronics" aria-labelledby="layers-heading">
-        <h2 id="layers-heading">Copper and silkscreen</h2>
-        <div class="media-grid chess-renders chess-renders-three">
-          <figure>
-            <a href="./renders/board-gerber-front-silkscreen.webp" aria-label="Open full-size image: Front silkscreen"><img src="./renders/board-gerber-front-silkscreen-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Front silkscreen and board outline without copper" loading="lazy" decoding="async"></a>
-            <figcaption>Front silkscreen</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/board-gerber-copper.webp" aria-label="Open full-size image: Front and back copper"><img src="./renders/board-gerber-copper-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Assembled board copper layers, front in cyan and back in amber" loading="lazy" decoding="async"></a>
-            <figcaption>Front and back copper</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/board-gerber-back-silkscreen.webp" aria-label="Open full-size image: Copper with back silkscreen"><img src="./renders/board-gerber-back-silkscreen-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="Underside copper layers with cream back silkscreen" loading="lazy" decoding="async"></a>
-            <figcaption>Copper with back silkscreen</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="content-block chess-electronics" aria-labelledby="tiles-heading">
-        <h2 id="tiles-heading">Individual tiles</h2>
-        <p>Top and bottom views of each tile, plus an angled view of the controller tile.</p>
-        <details class="coil-dropdown chess-dropdown">
-          <summary>A5–D8 · Upper left</summary>
-          <div class="dropdown-content">
-        <div class="media-grid chess-renders">
-          <figure>
-            <a href="./renders/tile-a5-d8-top.webp" aria-label="Open full-size image: A5–D8 · playing side"><img src="./renders/tile-a5-d8-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A5–D8 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
-            <figcaption>A5–D8 · playing side</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/tile-a5-d8-bottom.webp" aria-label="Open full-size image: A5–D8 · underside"><img src="./renders/tile-a5-d8-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A5–D8 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
-            <figcaption>A5–D8 · underside</figcaption>
-          </figure>
-        </div>
-          </div>
-        </details>
-        <details class="coil-dropdown chess-dropdown">
-          <summary>E5–H8 · Upper right</summary>
-          <div class="dropdown-content">
-        <div class="media-grid chess-renders">
-          <figure>
-            <a href="./renders/tile-e5-h8-top.webp" aria-label="Open full-size image: E5–H8 · playing side"><img src="./renders/tile-e5-h8-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E5–H8 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
-            <figcaption>E5–H8 · playing side</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/tile-e5-h8-bottom.webp" aria-label="Open full-size image: E5–H8 · underside"><img src="./renders/tile-e5-h8-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E5–H8 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
-            <figcaption>E5–H8 · underside</figcaption>
-          </figure>
-        </div>
-          </div>
-        </details>
-        <details class="coil-dropdown chess-dropdown">
-          <summary>A1–D4 · Lower left · controller</summary>
-          <div class="dropdown-content">
-        <div class="media-grid chess-renders">
-          <figure>
-            <a href="./renders/tile-a1-d4-top.webp" aria-label="Open full-size image: A1–D4 · playing side"><img src="./renders/tile-a1-d4-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A1–D4 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
-            <figcaption>A1–D4 · playing side</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/tile-a1-d4-bottom.webp" aria-label="Open full-size image: A1–D4 · underside"><img src="./renders/tile-a1-d4-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="A1–D4 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
-            <figcaption>A1–D4 · underside</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/tile-a1-d4-angled.webp" aria-label="Open full-size image: A1–D4 · angled view"><img src="./renders/tile-a1-d4-angled-preview.webp" width="1200" height="982" style="aspect-ratio: 1200 / 982" alt="Angled KiCad 3D view of the A1–D4 controller tile" loading="lazy" decoding="async"></a>
-            <figcaption>A1–D4 · angled view</figcaption>
-          </figure>
-        </div>
-          </div>
-        </details>
-        <details class="coil-dropdown chess-dropdown">
-          <summary>E1–H4 · Lower right</summary>
-          <div class="dropdown-content">
-        <div class="media-grid chess-renders">
-          <figure>
-            <a href="./renders/tile-e1-h4-top.webp" aria-label="Open full-size image: E1–H4 · playing side"><img src="./renders/tile-e1-h4-top-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E1–H4 production PCB tile viewed from the playing side" loading="lazy" decoding="async"></a>
-            <figcaption>E1–H4 · playing side</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/tile-e1-h4-bottom.webp" aria-label="Open full-size image: E1–H4 · underside"><img src="./renders/tile-e1-h4-bottom-preview.webp" width="1200" height="1200" style="aspect-ratio: 1200 / 1200" alt="E1–H4 production PCB tile viewed from underneath" loading="lazy" decoding="async"></a>
-            <figcaption>E1–H4 · underside</figcaption>
-          </figure>
-        </div>
-          </div>
-        </details>
-      </section>
-      <section class="content-block chess-electronics" aria-labelledby="details-heading">
-        <h2 id="details-heading">A closer look</h2>
-        <div class="media-grid chess-renders chess-renders-three">
-          <figure>
-            <a href="./renders/detail-usb-c-and-rank-04.webp" aria-label="Open full-size image: USB-C and the rank 04 border"><img src="./renders/detail-usb-c-and-rank-04-preview.webp" width="978" height="978" style="aspect-ratio: 978 / 978" alt="Underside Gerber close-up of the USB-C connector and rank 04 border" loading="lazy" decoding="async"></a>
-            <figcaption>USB-C and the rank 04 border</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/detail-esp32-and-a3-coil.webp" aria-label="Open full-size image: ESP32 footprint and A3 NFC coil"><img src="./renders/detail-esp32-and-a3-coil-preview.webp" width="1200" height="758" style="aspect-ratio: 1200 / 758" alt="Underside Gerber close-up showing the ESP32 footprint beside the A3 NFC coil" loading="lazy" decoding="async"></a>
-            <figcaption>ESP32 footprint and A3 NFC coil</figcaption>
-          </figure>
-          <figure>
-            <a href="./renders/detail-front-rims-and-slits.webp" aria-label="Open full-size image: Front rims and LED slits"><img src="./renders/detail-front-rims-and-slits-preview.webp" width="1200" height="1003" style="aspect-ratio: 1200 / 1003" alt="KiCad 3D close-up of the A1–D4 tile front rims and LED slits" loading="lazy" decoding="async"></a>
-            <figcaption>Front rims and LED slits</figcaption>
-          </figure>
-        </div>
-      </section>
+    <article class="content markdown-body">
+<p>A smart chessboard that knows where every piece is. The board is four black PCB tiles that butt
+together into one 448 mm board, with an NFC reader under every square, 252 side-emitting LEDs, a
+speaker and an ESP32-S3. The pieces are made from power electronic components (capacitors,
+inductors, MOSFETs, chips, Zener diodes) on small round PCBs. The end goal is a kit that ships to
+friends as a gift and sets up with no tools.</p>
+<p><a class="repo-image" href="repo/chess-board-cad-board-preview-iso.webp"><img src="repo/chess-board-cad-board-preview-iso.webp" alt="The tiles in the base" width="1600" height="1100" fetchpriority="high" decoding="async"></a></p>
+<p>The full design record, with every decision and the reason for it, is
+<a href="https://github.com/Sensei82013/Chess/blob/main/AGENTS.md">AGENTS.md</a>. This page is the short version.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><strong>Four tiles, one board.</strong> Each tile is a 224 mm square, 2-layer PCB holding a 4 × 4 quadrant of
+50 mm squares (the smallest FIDE allows) plus a 24 mm label border. The tiles are named by their
+squares: A1-D4, E1-H4, A5-D8 and E5-H8.</li>
+<li><strong>Piece tracking.</strong> Every square has a reader coil in the copper and its own ST ST25R100 NFC
+reader chip on the back, 64 in all. Each piece has a 22 mm on-metal NTAG213 sticker in its foot,
+and the tag's factory ID tells the board which of the 32 pieces it is. On each tile a 74HC154
+decoder and an MCP23S17 expander pick the reader to talk to over one shared SPI bus.</li>
+<li><strong>One brain.</strong> The A1-D4 tile is the master: it carries the ESP32-S3-WROOM-1 module, the USB-C
+power and data port, and a MAX98357A amplifier with a small speaker. The other three tiles have no
+processor.</li>
+<li><strong>Tool-free link.</strong> The four tiles meet over a small link PCB at the board centre. Pogo pins on it
+touch pads under each tile, and magnets in the printed post pull on a magnet-target inductor on
+each tile, so the tiles drop in with no screws or cables.</li>
+<li><strong>Light.</strong> 63 addressable SK6812SIDE LEDs per tile sit on the back at the diagonal corners of the
+squares and shine through dashed 0.5 mm plated slits along the octagon rims, so the glow looks
+diffused rather than like a dot. They show legal moves, pieces in danger, check and hints, and are
+never all on at once.</li>
+<li><strong>Firmware</strong> (<a href="https://github.com/Sensei82013/Chess/blob/main/Chess%20Board/firmware/chessboard/README.md">firmware/chessboard</a>): scans the
+readers, learns the 32 tags from the starting position, follows a game with full chess rules,
+drives the LED hints and plays tones. Wi-Fi, the web app, remote play and an engine opponent are
+planned.</li>
+</ul>
+<h2 id="the-look">The look</h2>
+<ul>
+<li><strong>Board:</strong> strictly black and white, a "Roboto techno" style: black solder mask with white
+silkscreen, Roboto Mono labels, zero-padded rank numbers (01 to 08), tick marks, corner brackets
+and a small coordinate label in every square. Silver lead-free HASL finish. The concept drawing
+is <a href="https://github.com/Sensei82013/Chess/blob/main/Chess%20Board/chessboard.svg">chessboard.svg</a>.</li>
+<li><strong>Base:</strong> a 3D-printed, carved-wood-style plinth (details below). The final base must be
+non-metal so it doesn't disturb the NFC coils.</li>
+<li><strong>Pieces:</strong> each one is a real power component on a 17 mm round PCB, sitting on a 3D-printed body
+in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/main/Chess%20Board/CAD/Pieces/README.md">CAD/Pieces</a>).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>King</td>
+<td>STM32G070RBT6 (LQFP-64) with a finned heatsink</td>
+</tr>
+<tr>
+<td>Queen</td>
+<td>STM32G070RBT6 (LQFP-64)</td>
+</tr>
+<tr>
+<td>Bishop</td>
+<td>IRFP260N MOSFET (TO-247) with a Würth WE-HTO heatsink</td>
+</tr>
+<tr>
+<td>Knight</td>
+<td>Würth WE-FI toroidal choke (7447075 on the PCBA, 7447070 in the body design; see AGENTS.md)</td>
+</tr>
+<tr>
+<td>Rook</td>
+<td>Rubycon 10,000 µF electrolytic capacitor</td>
+</tr>
+<tr>
+<td>Pawn</td>
+<td>1N5349B 5 W Zener diode, standing upright</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="repo-image" href="repo/chess-board-pcbs-product-lineup-lineup.webp"><img src="repo/chess-board-pcbs-product-lineup-lineup.webp" alt="Piece PCBA lineup" width="2000" height="404" loading="lazy" decoding="async"></a></p>
+<h2 id="where-things-stand-2026-12-21">Where things stand (2026-12-21)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 tiles</td>
+<td>Routed, LEDs on all four, DRC clean. JLCPCB order files (Gerbers, BOM, CPL) in each <code>Tile &lt;name&gt;/fab/</code>. A first A1-D4 has been built and is waiting for bring-up; it still has R31 = 33 Ω, so unplug USB before lifting it</td>
+</tr>
+<tr>
+<td>Link PCB</td>
+<td>Routed, DRC clean, JLC files in <code>Link Post/jlcpcb/</code></td>
+</tr>
+<tr>
+<td>NFC 2×2 test board</td>
+<td>Built and reading tags. B2 resets with its field on (open item)</td>
+</tr>
+<tr>
+<td>Piece PCBAs</td>
+<td>All six designed on 17 mm boards, DRC clean</td>
+</tr>
+<tr>
+<td>Piece bodies</td>
+<td>Saber style modelled at three heights. Not printed yet; their PCB seat still needs resizing from 13 mm to the 17 mm boards</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>4 corner prints with a solid floor. Not printed and test-fitted yet</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Builds, host tests pass. Not yet run on a tile</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Open items</strong> (from AGENTS.md <em>Active tasks</em>):</p>
+<ol>
+<li>NFC check on the tapered pawn: its metal starts lower than the brass ballast rule wants.</li>
+<li>B2 on the 2×2 test board resets with its field on: inspect its antenna path and decoupling.</li>
+<li>Find a stronger magnet-target part for the tiles (the FXL0420 is the stand-in).</li>
+<li>LEDs on the other three tiles: done, waiting for your OK to close.</li>
+<li>A1-D4 USB-C: glance at J2 in JLC's placement preview when ordering, then test USB on the first
+board with the new connector.</li>
+</ol>
+<p><strong>Not in this repo yet:</strong> the centre lift guide made on 2026-12-20 (<code>tools/make_link_guide.py</code>,
+<code>CAD/Board/link_guide.step</code>, its preview and the README and AGENTS.md notes for it). It is a small
+fifth print that presses onto the link PCB's pin strips and keeps a lifted tile from sliding +5V
+onto a signal pad. It exists only on the design PC until it is committed.</p>
+<h2 id="repo-map">Repo map</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Chess Board/PCBs/product/</code></td>
+<td>The parts that get made: the 4 tiles, the link PCB and the piece PCBAs</td>
+</tr>
+<tr>
+<td><code>Chess Board/PCBs/test boards/</code></td>
+<td>NFC 2×2 test board and the early piece test boards</td>
+</tr>
+<tr>
+<td><code>Chess Board/PCBs/concepts/</code></td>
+<td>Previews and trials, never sent to a fab</td>
+</tr>
+<tr>
+<td><code>Chess Board/PCBs/lib/</code></td>
+<td>The project's KiCad library (symbols, footprints, STEP models)</td>
+</tr>
+<tr>
+<td><code>Chess Board/CAD/</code></td>
+<td>Every non-PCB 3D model (base, pieces, concepts), mirrored in Fusion</td>
+</tr>
+<tr>
+<td><code>Chess Board/firmware/</code></td>
+<td>ESP32-S3 product firmware and the 2×2 test board firmware</td>
+</tr>
+<tr>
+<td><code>Chess Board/tools/</code></td>
+<td>The generators and scripts that build the boards, base, pieces and order files</td>
+</tr>
+<tr>
+<td><code>Chess Board/datasheets/</code></td>
+<td>ST25R100 datasheet and NFC antenna notes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-base">The base</h2>
+<p>The four PCB tiles sit in a 3D-printed, carved-wood-style base that prints as <strong>4 corners</strong>, with a solid floor and an octagonal post under every square. Details: <a href="https://github.com/Sensei82013/Chess/blob/main/Chess%20Board/CAD/Board/README.md">Chess Board/CAD/Board</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>One tile left out</th>
+<th>The 4 printed corners</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-open.webp"><img src="repo/chess-board-cad-board-preview-open.webp" alt="Support posts under the tiles" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-pieces.webp"><img src="repo/chess-board-cad-board-preview-pieces.webp" alt="The 4 corners, pulled apart" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+</tr>
+<tr>
+<td><strong>Finger opening at h8, to lift the first tile</strong></td>
+<td><strong>Center post with the link PCB</strong></td>
+</tr>
+<tr>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-finger-opening.webp"><img src="repo/chess-board-cad-board-preview-finger-opening.webp" alt="Finger opening on the h8 corner" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-centre-post-pcb.webp"><img src="repo/chess-board-cad-board-preview-centre-post-pcb.webp" alt="Link PCB held by all 4 corners" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+</tr>
+</tbody>
+</table></div>
     </article>
   </main>
   <footer class="site-footer">

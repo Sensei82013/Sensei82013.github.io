@@ -7,11 +7,12 @@
   <meta name="theme-color" content="#ffffff">
   <title>Reflow Oven | Tobi Spitz</title>
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../reference.css">
   <link rel="stylesheet" href="./project.css">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
   <script src="../../site.js" defer></script>
+  <link rel="stylesheet" href="../repo-page.css" data-repo-sync>
+  <script type="module" data-repo-sync>import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs"; mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,52 +43,241 @@
     <ul class="search-results"><li><a href="../../">Home</a></li><li><a href="../../projects/tesla-coil/">Tesla Coil</a></li><li><a href="../../projects/filament-extruder/">Filament Extruder</a></li><li><a href="../../projects/reflow-oven/">Reflow Oven</a></li><li><a href="../../projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="../../projects/per/">Purdue Electric Racing</a></li><li><a href="../../projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="../../projects/chess/">Chess</a></li><li><a href="../../projects/cap/">Climate Action Plan</a></li><li><a href="../../photography/">Photography</a></li><li><a href="../../about/">About Tobi</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../photography/yosemite-pt1/">Yosemite pt1 (2023)</a></li><li><a href="../../photography/yosemitie-pt2/">Yosemitie pt2 (2023)</a></li><li><a href="../../photography/yosemitie-pt3/">Yosemitie pt3 (2023)</a></li><li><a href="../../photography/gila/">Gila (2023)</a></li><li><a href="../../photography/birds/">Birds (2023)</a></li><li><a href="../../photography/canyon/">Canyon (2023)</a></li><li><a href="../../photography/rock-tree/">Rock Tree (2023)</a></li><li><a href="../../photography/on-the-wall/">On The Wall (2022)</a></li><li><a href="../../photography/marine-reserve/">Marine Reserve (2023)</a></li><li><a href="../../photography/cabos/">Cabos (2024)</a></li><li><a href="../../photography/roadtrippin/">Roadtrippin (2023)</a></li><li><a href="../../photography/blue-eyes/">Blue Eyes (2023)</a></li><li><a href="../../photography/estrellitas/">Estrellitas (2022)</a></li><li><a href="../../photography/hawks-canyon/">Hawks Canyon (2024)</a></li></ul>
     <p class="search-empty" hidden>No matching pages.</p>
   </dialog>
-  <main id="main" class="wrap project reference-project reference-reflow">
-    <article class="content">
-      <div class="content-block reflow-intro">
-        <h1>This is the original reflow oven:</h1>
-        <ul><li>a $6 toaster oven from Goodwill,</li><li>custom PCB+thermocouple+SSRelay</li><li>HVAC aluminum tape,</li><li>some thermal insulation,</li></ul>
-        <p>note, its a project <a href="https://www.instructables.com/DIY-REFLOW-OVEN/">from Autodesk Instructables,</a> my spin is the custom PCB and scrappy 3D printed fixture to hold it on the oven</p>
-      </div>
-      <div class="content-block reflow-photos">
-        <div class="media-grid">
-<img src="../../assets/reflow-oven-01.webp" width="1280" height="852" alt="" loading="lazy" decoding="async">
-<img src="../../assets/reflow-oven-02.webp" width="972" height="1162" alt="" loading="lazy" decoding="async">
-</div>
-      </div>
-      <div class="content-block reflow-photos">
-        <div class="media-grid">
-<img src="../../assets/reflow-oven-03.webp" width="845" height="1052" alt="" loading="lazy" decoding="async">
-<img src="../../assets/reflow-oven-04.webp" width="1280" height="765" alt="" loading="lazy" decoding="async">
-</div>
-      </div>
-      <div class="content-block reflow-photos">
-        <div class="media-grid reflow-results">
-          <figure class="solder-before">
-            <img src="../../assets/reflow-oven-05.webp" width="221" height="201" alt="IC with solder paste before reflow" loading="lazy" decoding="async">
-            <figcaption>IC with solder paste (i went waay ovrkill lol)</figcaption>
-          </figure>
-          <figure class="solder-after">
-            <img src="./solder-after.webp" width="690" height="417" alt="IC solder joints after running the oven's solder paste profile" loading="lazy" decoding="async">
-            <figcaption>After running the specific solder paste profile in oven</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="content-block reflow-thermal-intro">
-        <p>I then used the same Thermocouple+Solid State Relay+Heating Element+PCB+touchscreen idea for a thermal chamber testing other PCBs</p>
-      </div>
-      <div class="content-block reflow-photos">
-        <div class="media-grid">
-<img src="../../assets/reflow-oven-07.webp" width="902" height="1203" alt="" loading="lazy" decoding="async">
-          <figure class="thermal-chamber">
-            <img src="../../assets/reflow-oven-08.webp" width="1280" height="706" alt="" loading="lazy" decoding="async">
-            <figcaption>Bomb vibes! 🤗</figcaption>
-          </figure>
-</div>
-      </div>
-      <div class="content-block reflow-return">
-        <a class="button" href="../../projects/">Back to Projects <span aria-hidden="true">↩️</span></a>
-      </div>
+  <main id="main" class="wrap project repo-page">
+    <div class="page-heading">
+      <a class="breadcrumb" href="../../projects/">← All projects</a>
+      <h1>Reflow Oven Controller</h1>
+      <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Reflow-Oven">View GitHub repository <span aria-hidden="true">↗</span></a></div>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Reflow-Oven#readme">Reflow-Oven README</a>, commit <a href="https://github.com/Sensei82013/Reflow-Oven/commit/3fc7feeeb54a9433c91cbfbf4f75ff9f3b401735"><code>3fc7fee</code></a> (2026-12-20).</p>
+    </div>
+    <article class="content markdown-body">
+<p>A toaster oven converted into a PCB reflow oven, driven by a custom
+STM32F103 board with a K-type thermocouple, a solid state relay and a 7"
+Nextion touch panel.</p>
+<p>The firmware runs a PI loop on the MCU. A host can steer it either from a
+small web app over SWD (working today) or from the Nextion panel
+(in progress).</p>
+<hr>
+<h2 id="system">System</h2>
+<pre class="mermaid">flowchart LR
+    MAINS["120 V AC mains"] --&gt; PSU["PSU&lt;br/&gt;120 VAC to 24 VDC"]
+    PSU --&gt;|24 V| SSR["SSR-25DD&lt;br/&gt;solid state relay&lt;br/&gt;3-32 V in, 25 A"]
+    SSR --&gt;|switched 24 V| HEAT["Heating element&lt;br/&gt;3.6 ohm, 160 W"]
+    HEAT -.-&gt;|heat| TC["K-type thermocouple"]
+    TC --&gt; MAX["MAX6675&lt;br/&gt;cold-junction comp&lt;br/&gt;+ 12-bit ADC"]
+    MAX --&gt;|SPI| MCU["STM32F103C8T6&lt;br/&gt;custom PCB"]
+    MCU --&gt;|PA8 PWM&lt;br/&gt;TIM1_CH1| SSR
+    MCU &lt;--&gt;|USART1&lt;br/&gt;PA9/PA10| NEX["Nextion NX8048P070-011C&lt;br/&gt;7in 800x480 capacitive"]
+    MCU &lt;--&gt;|SWD| HOST["Host PC&lt;br/&gt;OpenOCD + web app"]
+    PSU5["5 V supply, 1 A"] --&gt; NEX
+</pre>
+
+<h3 id="bill-of-the-major-pieces">Bill of the major pieces</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Detail</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MCU</strong></td>
+<td>STM32F103C8T6</td>
+<td>Custom PCB, OSHPark. 64 MHz from <strong>HSI</strong> - the 8 MHz crystal Y1 is not populated</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>K-type thermocouple to MAX6675</td>
+<td>SPI, 0.25 °C resolution, 220 ms conversion. Terminal block J5</td>
+</tr>
+<tr>
+<td><strong>Heater switch</strong></td>
+<td>SSR-25DD</td>
+<td>DC-DC, 3-32 V control, 5-200 V DC out, 25 A. Driven from PA8</td>
+</tr>
+<tr>
+<td><strong>Heating element</strong></td>
+<td>3.6 Ω at 24 V</td>
+<td>6.7 A, <strong>160 W</strong>. Hugely oversized for bench setpoints - see <code>skill.md</code></td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>120 VAC to 24 VDC</td>
+<td>Feeds the element through the SSR</td>
+</tr>
+<tr>
+<td><strong>Display</strong></td>
+<td>Nextion NX8048P070-011C</td>
+<td>7", 800x480, capacitive, <em>Intelligent</em> series. <strong>Needs its own 5 V at 1 A</strong> - no USB power</td>
+</tr>
+<tr>
+<td><strong>Debug</strong></td>
+<td>ST-Link V2 on J2</td>
+<td>3V3 / SWDIO / SWCLK / GND only. <strong>No NRST</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pin-map">Pin map</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>MCU pin</th>
+<th>Net / test point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAX6675 <code>~CS</code></td>
+<td>PA4</td>
+<td><code>Thermo_CS</code>, TP2, indicator D4</td>
+</tr>
+<tr>
+<td>MAX6675 <code>SCK</code></td>
+<td>PA5</td>
+<td><code>Thermo_SCK</code>, TP3</td>
+</tr>
+<tr>
+<td>MAX6675 <code>SO</code></td>
+<td>PA6</td>
+<td><code>Thermo_SO</code>, TP4</td>
+</tr>
+<tr>
+<td>SSR control</td>
+<td>PA8</td>
+<td><code>Relay</code>, J6, TIM1_CH1, indicator D3</td>
+</tr>
+<tr>
+<td>USART1 TX -&gt; Nextion RX</td>
+<td>PA9</td>
+<td>TP6</td>
+</tr>
+<tr>
+<td>USART1 RX &lt;- Nextion TX</td>
+<td>PA10</td>
+<td>TP5 (5 V tolerant)</td>
+</tr>
+<tr>
+<td>SWD</td>
+<td>PA13 / PA14</td>
+<td>J2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two board quirks worth knowing before wiring anything:</p>
+<ul>
+<li><strong>J4 (the 5 V serial header) does not work.</strong> Its BSS138 level shifters are
+rotated one pin position, so a signal arriving there reaches only a MOSFET
+gate - there is no DC path to the MCU. Go directly to <strong>PA9 / PA10</strong>
+(TP6 / TP5). No level shifting is needed in either direction.</li>
+<li><strong>SW1 selects BOOT0.</strong> In the +3.3 V position the part boots from SRAM and
+never runs your firmware. It belongs in the <strong>GND</strong> position.</li>
+</ul>
+<hr>
+<h2 id="repository-layout">Repository layout</h2>
+<div class="code-block"><pre class="notranslate"><code>Hardware/
+  KiCad/            schematic, PCB, gerbers, BOM, 3D step
+Software/
+  webapp/           browser UI + Python bridge (bridge.py, index.html)
+  run_webapp.ps1    build, flash, serve the web app
+  run_profile.ps1   open-loop step tests, PI profiles, hardware probes
+  run_monitor.ps1   plain thermocouple monitor
+  Display/          Nextion HMI designs
+  Embedded/
+    Thermo_Monitor/ the live firmware (all current work)
+    Reflow_Oven_STM32_SOURCE_V1_1/  original 2021 firmware, Nextion HMI
+    Reflow_Oven_STM32_Source/       earlier revision
+skill.md            project goal, architecture and the pitfalls found so far
+</code></pre></div>
+<hr>
+<h2 id="quick-start">Quick start</h2>
+<p>Everything is driven from <code>Software/</code>, with the ST-Link connected. The
+STM32CubeIDE toolchain is used in place, so nothing extra needs installing;
+<code>make</code> comes from Git Bash.</p>
+<div class="code-block"><pre><span class="pl-c"><span class="pl-c">#</span> live temperature only</span>
+.\run_monitor.ps1 <span class="pl-k">-</span>Seconds <span class="pl-c1">30</span>
+
+<span class="pl-c"><span class="pl-c">#</span> browser UI: setpoint + Kp/Ki in, temperature and duty out</span>
+.\run_webapp.ps1 <span class="pl-k">-</span>Kp <span class="pl-c1">0.2</span> <span class="pl-k">-</span>Ki <span class="pl-c1">0.002</span> <span class="pl-k">-</span>MaxDuty <span class="pl-c1">1.5</span>
+<span class="pl-c"><span class="pl-c">#</span> then open http://127.0.0.1:8770/</span>
+
+<span class="pl-c"><span class="pl-c">#</span> open-loop step test, for characterising the plant</span>
+.\run_profile.ps1 <span class="pl-k">-</span>Mode step <span class="pl-k">-</span>PwmHz <span class="pl-c1">1</span> <span class="pl-k">-</span>StepDuty <span class="pl-c1">10</span> <span class="pl-k">-</span>BaseSeconds <span class="pl-c1">180</span> <span class="pl-k">-</span>Seconds <span class="pl-c1">500</span> <span class="pl-k">-</span>Csv step.csv</pre></div>
+<p>The firmware builds in several modes, selected at compile time:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>MODE=</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(none)</em></td>
+<td>thermocouple monitor, no heating</td>
+</tr>
+<tr>
+<td><code>pi</code></td>
+<td>fixed 30/40/50 °C profile with dwells</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>open-loop step at a fixed duty, for plant characterisation</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td>park the output at a duty so the driver can be probed</td>
+</tr>
+<tr>
+<td><code>server</code></td>
+<td>PI loop steered from the host over SWD - used by the web app</td>
+</tr>
+<tr>
+<td><code>nextion</code></td>
+<td><strong>PI loop driven from the Nextion panel</strong> - Start/Stop arm it, Apply sets setpoint and gains, telemetry goes back to the screen</td>
+</tr>
+<tr>
+<td><code>hmi</code></td>
+<td>Nextion first-contact probe - baud sweep, pin checks, frame dump</td>
+</tr>
+<tr>
+<td><code>tx</code> / <code>rx</code></td>
+<td>continuous transmit / raw receive capture, for tracing wiring</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="status">Status</h2>
+<p><strong>Working:</strong> thermocouple readings, SSR drive, PWM on TIM1_CH1, PI loop on
+the MCU, web app with live charts and a dead-man switch, all the safety
+cutoffs.</p>
+<p><strong>Working on the panel:</strong> wire it <strong>straight to PA9 / PA10</strong> - not J4, whose
+level shifters are miswired. <code>MODE=nextion</code> is a full controller driven from
+the screen: Start and Stop arm and disarm the loop, Apply sets the setpoint
+and gains, and the firmware pushes temperature, setpoint, duty, error, state,
+the status LED, the P/I split and the trend waveform back to the panel. The
+object map is <code>Software/Display/README.txt</code>.</p>
+<p><strong>Remaining on the panel:</strong> a run on real hardware to confirm the arming path
+end to end. Note the trend waveform's <code>add</code> command takes a single byte, so
+the trace clips above about 91 °C - fine for bench work, not for a reflow
+profile.</p>
+<p><strong>Validated on the bench (2026-09-30):</strong> a 31-minute standalone 90 °C hold
+on the panel controller (<code>MODE=nextion</code>, setpoint ramp 0.2 °C/s) with
+<strong>Kp 1.000, Ki 0.010</strong> and a 12 % duty ceiling: 2.7 °C overshoot, mean
+89.93 °C, standard deviation 0.94 °C, no over-temperature trips. Build line:</p>
+<div class="code-block"><pre>make MODE=nextion NX_MAX_DUTY=12 NX_SP=900 NX_KP=1000 NX_KI=10 NX_QUIET=1</pre></div>
+<p><strong>Open decisions:</strong> the source defaults for <code>MODE=nextion</code> are still Kp 0.2,
+Ki 0.002, 30.0 °C and a 30 % ceiling, so a plain <code>make MODE=nextion</code> does not
+reproduce that run. Making the tuned values the defaults (and flashing them)
+is pending. A median-of-3 filter on the MAX6675 read is recommended before
+reflow temperatures, because occasional spurious samples are now the largest
+error term. Details in <code>skill.md</code>.</p>
+<p><strong>Not started:</strong> reflow profiles proper (soak / ramp / peak / cool),
+enclosure, mains-side safety.</p>
+<p>See <code>skill.md</code> for the detail, and especially for the things that cost real
+time to discover.</p>
     </article>
   </main>
   <footer class="site-footer">

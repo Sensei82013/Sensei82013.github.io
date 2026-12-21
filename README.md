@@ -13,6 +13,7 @@ To preview locally, run `python3 -m http.server 8080` in the repository and open
 - `style.css` and `assets/`: shared styles, fonts, and optimized images.
 - `home.css`: the homepage's Google Sites-inspired layout.
 - `projects/*/project.css`: styling for individual project pages.
+- `tools/sync_project_pages.py`: rebuilds the Chess, Musical Flyback, Reflow Oven and PET Bottle Recycler pages from their repos' READMEs (see AGENTS.md).
 
 The résumé is intentionally not linked in the current site. Restore the prior
 navigation link from this repository's history if it is ready to share again.
