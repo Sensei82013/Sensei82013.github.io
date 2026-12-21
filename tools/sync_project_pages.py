@@ -207,6 +207,9 @@ def build(cfg, repos_dir, state, force):
                   ' mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });</script>')
     head = head.replace('\n</head>', extra + '\n</head>', 1)
 
+    if cfg.get('extra_top'):
+        # Site-only content Tobi asked to keep on the page, above the README.
+        body = open(os.path.join(SITE, cfg['extra_top']), encoding='utf-8').read().strip() + '\n' + body
     date = git(repo_dir, 'log', '-1', '--format=%cs')
     full = cfg['repo']
     heading = (f'''

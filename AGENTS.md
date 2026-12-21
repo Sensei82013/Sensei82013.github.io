@@ -52,6 +52,7 @@ Since 2026-12-21, Tobi asked for each project page to show its own repo's conten
 - Tesla Coil, Filament Extruder, Purdue Electric Racing and Climate Action Plan have no public repo, so they stay hand-edited. Private repos, Financial Hub and KiCad-Tools are out of scope. Don't add pages for other repos until Tobi asks.
 - `tools/sync_project_pages.py` rebuilds a page from GitHub's own rendering of the README (`gh api repos/OWNER/REPO/readme`, HTML), keeps the page's header, footer and `project.css`, copies repo images to `projects/<page>/repo/` as WebP, points other repo-relative links at GitHub, and renders Mermaid diagrams with mermaid.js. `tools/project-sync.json` is the page-to-repo map; `tools/project-sync-state.json` records the last synced commit, so unchanged repos are skipped.
 - Daily refresh: clone each repo (shallow) into one folder, then run `python3 tools/sync_project_pages.py --repos-dir <folder>` from the site root, and commit only if it reports `changed`. Don't hand-edit the synced part of those pages; change the README in the repo instead. Shared look for them lives in `projects/repo-page.css`.
+- Site-only content Tobi asked to keep goes in `tools/extras/` and is named by `extra_top` in the config, which inserts it above the README. Today that is only the Musical Flyback 2022 prototype video and photo (Tobi, 2026-12-21).
 
 ## Content and future work
 
