@@ -16,8 +16,7 @@
 .about figure img { width: 100%; }
 .about figcaption { padding: 14px 8px 0; font-size: 16px; line-height: 24px; }
 .about-maker { grid-template-columns: 6fr 4.95fr; margin-left: 8.56%; column-gap: 32.65px; }
-.about-maker figcaption { font: 400 16px/28px var(--mono); }
-.about-maker figcaption > span { font-size: 16px; color: #b7b7b7; }
+.about-maker figcaption { font: 400 16px/28px var(--mono); color: #b7b7b7; }
 .about-section:has(.about-maker) { padding-bottom: 88px; }
 .about-goals { position: relative; grid-template-columns: 3fr 5.22fr 3fr; margin: 18.5px 0 0 8.56%; column-gap: 32.65px; padding-top: 24px; }
 .about-goals > figure:first-child figcaption { padding-top: 12px; }
@@ -41,4 +40,17 @@
   .about-goals { padding-top: 21.5px; }
   .about-goals > figure:nth-child(odd) { width: min(100%, 256.5px); justify-self: center; }
   .about-goals > figure:first-child { top: 0; }
+}
+/* A README table before the first section (the interests beside the koi): text and picture side by side. */
+.about-pair { display: grid; grid-template-columns: minmax(0, 619fr) minmax(0, 402fr); gap: 32px; align-items: center; width: min(83%, 1054px); margin: 0 auto 24px; padding: 8px 8px 24px; }
+.about-pair .about-text p { font: 400 16px/1.6 Montserrat, sans-serif; }
+.about-pair .about-media { text-align: center; }
+.about-pair .about-media img { width: min(100%, 256px); height: auto; image-rendering: pixelated; }
+.about-pair .about-media sub { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; vertical-align: baseline; color: #777; }
+.about-more { width: min(83%, 1054px); margin: 0 auto 24px; }
+.about-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; padding-block: 24px 38px; }
+@media (max-width: 767px) {
+  .about-pair { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-inline: 0; }
+  .about-more { width: 100%; }
+  .about-row { grid-auto-flow: row; }
 }

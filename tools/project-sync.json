@@ -25,5 +25,19 @@
       "clone": "pet-bottle-recycler",
       "title": "PET Bottle Recycler"
     }
-  ]
+  ],
+  "about": {
+    "repo": "Sensei82013/Sensei82013",
+    "clone": "sensei82013",
+    "page": "about/index.html",
+    "layouts": {
+      "my-favorite-things": "columns",
+      "a-maker-at-heart": "about-maker",
+      "value-goals--discipline": "about-goals"
+    },
+    "live_images": [
+      "koi/koi.gif"
+    ],
+    "note": "The About page is built from the GitHub profile README by tools/sync_about_page.py. layouts maps a README h2 anchor to the About layout used for its table of photos; live_images are shown straight from GitHub (the koi is redrawn daily by a workflow)."
+  }
 }

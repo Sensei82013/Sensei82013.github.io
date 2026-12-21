@@ -8,10 +8,15 @@ WebP; links to other repo files point at GitHub. The last synced commit of each
 repo is kept in tools/project-sync-state.json, so a page is only rewritten when
 its repo changed (pass --force to rebuild anyway).
 
+The About page is built the same way from the GitHub profile README
+(Sensei82013/Sensei82013), named by the config's "about" entry: its tables
+become the page's intro, photo columns and figure rows (see build_about).
+
 Usage, from the site's root:
   python3 tools/sync_project_pages.py --repos-dir /home/claude [--only chess] [--force]
 
---repos-dir holds a clone of each repo, named as in the config's "clone" field.
+--repos-dir holds a clone of each repo, named as in the config's "clone" field
+(a missing clone is fetched, shallow). Pass --only about for the About page alone.
 The rendered README comes from `gh api repos/OWNER/REPO/readme` (GitHub's own
 HTML), so `gh` must be able to read the repos.
 """
@@ -189,16 +194,29 @@ def convert(body, cfg, repo_dir, branch, page_dir):
     return body.strip(), title
 
 
-def build(cfg, repos_dir, state, force):
-    slug = cfg['slug']
-    repo_dir = os.path.join(repos_dir, cfg['clone'])
+def ensure_clone(repo_dir, full_name):
+    """Shallow-clone a repo that the repos folder doesn't hold yet."""
+    if os.path.isdir(os.path.join(repo_dir, '.git')):
+        return
+    subprocess.run(['git', 'clone', '--quiet', '--depth', '1', f'https://github.com/{full_name}', repo_dir], check=True)
+
+
+def check_clone(name, repo_dir, full_name, branch):
     sha = git(repo_dir, 'rev-parse', 'HEAD')
-    branch = cfg.get('branch', 'main')
-    remote = subprocess.run(['gh', 'api', f"repos/{cfg['repo']}/commits/{branch}", '--jq', '.sha'],
+    remote = subprocess.run(['gh', 'api', f"repos/{full_name}/commits/{branch}", '--jq', '.sha'],
                             check=True, capture_output=True, text=True).stdout.strip()
     if remote != sha:
         # The README text comes from GitHub, the images from the clone: they must match.
-        sys.exit(f"{slug}: clone is at {sha[:7]} but {cfg['repo']} {branch} is at {remote[:7]}; pull the clone first")
+        sys.exit(f"{name}: clone is at {sha[:7]} but {full_name} {branch} is at {remote[:7]}; pull the clone first")
+    return sha
+
+
+def build(cfg, repos_dir, state, force):
+    slug = cfg['slug']
+    repo_dir = os.path.join(repos_dir, cfg['clone'])
+    branch = cfg.get('branch', 'main')
+    ensure_clone(repo_dir, cfg['repo'])
+    sha = check_clone(slug, repo_dir, cfg['repo'], branch)
     if not force and state.get(slug, {}).get('commit') == sha:
         print(f'{slug}: unchanged at {sha[:7]}')
         return False
@@ -269,6 +287,9 @@ def main():
         if args.only and cfg['slug'] not in args.only:
             continue
         changed |= build(cfg, args.repos_dir, state, args.force)
+    if config.get('about') and (not args.only or 'about' in args.only):
+        from sync_about_page import build_about
+        changed |= build_about(config['about'], args.repos_dir, state, args.force)
     with open(STATE, 'w', encoding='utf-8') as f:
         json.dump(state, f, indent=2, sort_keys=True)
         f.write('\n')

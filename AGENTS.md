@@ -32,7 +32,7 @@
 
 ## Structure and local preview
 
-- `index.html`, `home.css` and `about/`: Home (which is also the projects overview) and About. `projects/index.html` only redirects to Home (Tobi, 2026-12-21: one projects overview, not two); the Projects menu link points to Home.
+- `index.html`, `home.css` and `about/`: Home (which is also the projects overview) and About (built from the profile README, see below). `projects/index.html` only redirects to Home (Tobi, 2026-12-21: one projects overview, not two); the Projects menu link points to Home.
 - `projects/<project>/`: project detail pages and page-local `project.css` where needed. Keep project-specific styles and scripts local.
 - `photography/`: collection index and masonry galleries. Store shared images and fonts in `assets/` and keep page-specific media with its page when practical.
 - `style.css`, `site.js` and `motion.js`: shared styling, navigation/search and motion. Keep image dimensions and accessible labels in the markup.
@@ -48,10 +48,12 @@ Since 2026-12-21, Tobi asked for each project page to show its own repo's conten
 | `projects/musical-flyback/` | [Sensei82013/Musical-Flyback](https://github.com/Sensei82013/Musical-Flyback) README |
 | `projects/reflow-oven/` | [Sensei82013/Reflow-Oven](https://github.com/Sensei82013/Reflow-Oven) README |
 | `projects/pet-bottle-recycler/` | [Sensei82013/PET-Bottle-Recycler](https://github.com/Sensei82013/PET-Bottle-Recycler) README |
+| `about/` | [Sensei82013/Sensei82013](https://github.com/Sensei82013/Sensei82013) profile README (since 2026-12-21) |
 
 - Tesla Coil, Filament Extruder, Purdue Electric Racing and Climate Action Plan have no public repo, so they stay hand-edited. Private repos, Financial Hub and KiCad-Tools are out of scope. Don't add pages for other repos until Tobi asks.
 - `tools/sync_project_pages.py` rebuilds a page from GitHub's own rendering of the README (`gh api repos/OWNER/REPO/readme`, HTML), keeps the page's header, footer and `project.css`, copies repo images to `projects/<page>/repo/` as WebP, points other repo-relative links at GitHub, and renders Mermaid diagrams with mermaid.js. `tools/project-sync.json` is the page-to-repo map; `tools/project-sync-state.json` records the last synced commit, so unchanged repos are skipped.
-- Daily refresh: clone or pull each repo (shallow) into one folder (the script stops if a clone is behind GitHub), then run `python3 tools/sync_project_pages.py --repos-dir <folder>` from the site root, and commit only if it reports `changed`. Don't hand-edit the synced part of those pages; change the README in the repo instead. Shared look for them lives in `projects/repo-page.css`.
+- Daily refresh: clone or pull each repo in the config, the profile repo included (shallow), into one folder (the script clones any that are missing and stops if a clone is behind GitHub), then run `python3 tools/sync_project_pages.py --repos-dir <folder>` from the site root, and commit only if it reports `changed`. Don't hand-edit the synced part of those pages; change the README in the repo instead. Shared look for them lives in `projects/repo-page.css`.
+- The About page (Tobi, 2026-12-21: one bio, kept in the GitHub profile README) is built by `tools/sync_about_page.py`, which the same command runs from the config's `about` entry. The README's first table (with the h1) becomes the intro, other tables before the first h2 become text-beside-picture blocks (the interests and koi), and each h2 section's table becomes its figures: a paragraph holding a picture is one figure and the rest of it is the caption. `layouts` picks the layout per h2 anchor (`columns` = the photo masonry, `about-maker`, `about-goals`). Pictures are copied to `about/repo/`; the koi, which the profile repo's workflow redraws daily, is shown straight from GitHub (`live_images`), so the About page is only rewritten when the README or its other pictures change (state key `about`, by content). The "Back to Projects" button and the page's header and footer stay site-side. To change the About page, edit the profile README and its `about/` pictures, not `about/index.html`.
 - Site-only content Tobi asked to keep goes in `tools/extras/` and is named by `extra_top` in the config, which inserts it above the README. None is in use: the Musical Flyback 2022 prototype now comes from its README (2026-12-21). A README paragraph that is only a YouTube link is shown as an embedded player, beside the image that follows it if there is one.
 
 ## Content and future work
