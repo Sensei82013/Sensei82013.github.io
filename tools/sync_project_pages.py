@@ -215,7 +215,10 @@ def build(cfg, repos_dir, state, force):
                   ' mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });</script>')
     head = head.replace('\n</head>', extra + '\n</head>', 1)
 
-    if cfg.get('extra_top'):
+    if cfg.get('extra_top') and cfg.get('extra_top_until') and cfg['extra_top_until'] in body:
+        # The repo's README now carries this content itself, so show it once, from the README.
+        print(f"{slug}: README now has {cfg['extra_top_until']!r}; dropping {cfg['extra_top']} (remove it from the config)")
+    elif cfg.get('extra_top'):
         # Site-only content Tobi asked to keep on the page, above the README.
         body = open(os.path.join(SITE, cfg['extra_top']), encoding='utf-8').read().strip() + '\n' + body
     date = git(repo_dir, 'log', '-1', '--format=%cs')

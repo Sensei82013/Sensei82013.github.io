@@ -1,5 +1,5 @@
 {
-  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand. A page can keep site-only content that isn't in its repo through \"extra_top\", an HTML file inserted above the README, only where Tobi asked for it.",
+  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand. A page can keep site-only content that isn't in its repo through \"extra_top\", an HTML file inserted above the README, only where Tobi asked for it. \"extra_top_until\" names text (here the demo video id) whose appearance in the README means the README now has that content, so the extra is dropped.",
   "pages": [
     {
       "slug": "chess",
@@ -12,7 +12,8 @@
       "repo": "Sensei82013/Musical-Flyback",
       "clone": "musical-flyback",
       "title": "Musical Flyback Transformer",
-      "extra_top": "tools/extras/musical-flyback-2022.html"
+      "extra_top": "tools/extras/musical-flyback-2022.html",
+      "extra_top_until": "dJZtLxLYU8c"
     },
     {
       "slug": "reflow-oven",
