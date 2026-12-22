@@ -48,7 +48,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Musical Flyback</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Musical-Flyback">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/030d60b64a712795bc3749d2499bc3f929ab40b3"><code>030d60b</code></a> (2026-12-21).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/d166660995d1bc0bd58b6a8460654eb6d2d0617a"><code>d166660</code></a> (2026-12-21).</p>
     </div>
     <article class="content markdown-body">
 <h2 id="the-2022-prototype">The 2022 prototype</h2>
@@ -171,7 +171,7 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ø95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer. The heatsink floats: nothing on the board grounds it. The M4 holes are on ground, so mount the board to the disk with nylon standoffs (or insulating washers) to keep it that way.</li>
+<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ø95 mm). <strong>All three tabs are live</strong>, so each needs an insulator (alumina with grease) and a nylon M3 screw. The heatsink floats: nothing on the board grounds it. The M4 holes are on ground, so mount the board to the disk with nylon standoffs (or insulating washers) to keep it that way.</li>
 <li><strong>Copper:</strong> power runs on wide planes on top, and the bottom is one ground plane with a few short jumpers. Planes stay 2 mm from the edge.</li>
 <li><strong>Spacing:</strong> IPC-2221 voltage spacing is written into the board's design rules.</li>
 <li><strong>Test points:</strong> 18 scope loops, TP1 to TP18.</li>
@@ -211,6 +211,8 @@
 </tbody>
 </table></div>
 <p>The Q3 position was read from the board file, not measured. Check it in KiCad before drilling.</p>
+<p><strong>Heatsink design:</strong> <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/mechanical/heatsink">mechanical/heatsink</a> has eight STEP designs (plate, straight, radial and pin fins, with and without fan mounts), a FET loss model, a 3D thermal model and a fit check against the board's own STEP. Recommended: <code>HS-H-skirt-fan.step</code>, straight fins 22 mm deep with smooth curved walls on the east and west sides and a Same Sky CFM-6015V-254-362 24 V fan on M4 screws under the fins (wired to TP2/TP4). Order it from JLC CNC without threads and tap the holes yourself; the README there has the fan, ordering options and cheaper off-the-shelf alternatives. Without a fan it holds the simulated load (~10 W, Q3 junction ~84 °C in a 30 °C room) and up to about 21 W; with the fan, about 35 W. Q3, the linear pass FET, makes ~85 % of the heat. All estimated: the transformer that sets the real load hasn't been measured.</p>
+<p><a class="repo-image" href="repo/mechanical-heatsink-results-compare.webp"><img src="repo/mechanical-heatsink-results-compare.webp" alt="Q3 junction temperature for each heatsink design" width="1320" height="484" loading="lazy" decoding="async"></a></p>
 <h3 id="jumpers-and-adjustments">Jumpers and adjustments</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -290,7 +292,7 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 <p><a class="repo-image" href="repo/simulation-plots-q3-corner.webp"><img src="repo/simulation-plots-q3-corner.webp" alt="Why a low-threshold Q3 with a weak TL072 fails" width="1470" height="577" loading="lazy" decoding="async"></a></p>
 <p>The transformer maker doesn't publish inductance, so the bridge runs assume 5 µH leakage and 50 µH magnetising. Measuring the real 40-turn primary comes first. Creepage, clearance and the order check are in <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/order-readiness-2026-12-21.md">docs/order-readiness-2026-12-21.md</a>.</p>
 <h2 id="ordering">Ordering</h2>
-<p>Everything JLCPCB needs is in <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab">fab</a>:</p>
+<p>Order <strong>RevB.2</strong>. Everything JLCPCB needs is in <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB.2/fab">fab</a>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -300,24 +302,24 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MF-RevB-gerbers.zip">MF-RevB-gerbers.zip</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB.2/fab/MF-RevB.2-gerbers.zip">MF-RevB.2-gerbers.zip</a></td>
 <td>Gerbers and drill files</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MF-RevB-BOM.csv">MF-RevB-BOM.csv</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB.2/fab/MF-RevB.2-BOM.csv">MF-RevB.2-BOM.csv</a></td>
 <td>95 parts on 43 lines, each with an LCSC number</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MF-RevB-CPL.csv">MF-RevB-CPL.csv</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB.2/fab/MF-RevB.2-CPL.csv">MF-RevB.2-CPL.csv</a></td>
 <td>Placement, in JLCPCB's own rotations</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/README.txt">README.txt</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB.2/fab/README.txt">README.txt</a></td>
 <td>Order settings and what to check in the preview</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Not fitted by JLCPCB:</strong> Q1 and Q2 (IRFP260N), Q3 (IRF9540N) and J2 (Same Sky SJ3-35053A) are soldered by hand. Each board also needs a KF2EDGK-7.62-2P plug for the transformer.</p>
+<p><strong>Not fitted by JLCPCB:</strong> Q1 and Q2 (IRFP260N), Q3 (IRF9540N) and J2 (Same Sky SJ3-35053A) are soldered by hand. Each board also needs a Phoenix Contact 1757019 plug for the transformer leads (J1, the board header, is fitted by JLCPCB).</p>
 <p>Buying the extra parts, per board:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -340,11 +342,15 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 <td>DigiKey or Mouser (not at LCSC)</td>
 </tr>
 <tr>
-<td>Transformer plug KF2EDGK-7.62-2P</td>
-<td>LCSC C440890, can ship with the JLC order. No DigiKey listing found</td>
+<td>Transformer plug: Phoenix Contact 1757019 (MSTB 2,5/2-ST-5,08, 12 A)</td>
+<td><a href="https://www.digikey.com/en/products/detail/phoenix-contact/1757019/260379">DigiKey 277-1011-ND</a>. Mates with J1, Phoenix 1755736. Trim J1's pins (4 mm long) to about 1.5 mm: the heatsink is 5 mm below</td>
 </tr>
 <tr>
-<td>2 TO-247 and 1 TO-220 insulator pads, 3 nylon M3 screws (a shoulder washer under the screw head can't reach the FET tab through the board)</td>
+<td>Fan: Same Sky CFM-6015V-254-362 (24 V, 60 × 60 × 15 mm), 4 × M4 × 20 pan-head screws. Red to TP2, black to TP4</td>
+<td>Same Sky, DigiKey, Mouser</td>
+</tr>
+<tr>
+<td>2 TO-247 and 1 TO-220 insulators (0.635 mm alumina, not Sil-Pad: <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/mechanical/heatsink/README.md#results-in-short">why</a>), thermal grease, 3 nylon M3 screws ≈ 16 mm (a shoulder washer under the screw head can't reach the FET tab through the board), 4 nylon M4 standoffs 6 mm</td>
 <td>Any supplier</td>
 </tr>
 </tbody>
@@ -370,8 +376,12 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 </thead>
 <tbody>
 <tr>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB.2">Musical Flyback RevB.2</a></td>
+<td><strong>The current board.</strong> Open <code>Musical Flyback RevB.2.kicad_pro</code> in KiCad 9. RevB with J1 changed to a Phoenix Contact header, so the transformer plug can be bought at DigiKey</td>
+</tr>
+<tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round">Musical Flyback RevB Round</a></td>
-<td><strong>The current board.</strong> Open <code>Musical Flyback RevB.kicad_pro</code> in KiCad 9</td>
+<td>RevB, kept as it was (Kefa 7.62 mm J1, plug only at LCSC)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevA">Musical Flyback RevA</a></td>
@@ -380,6 +390,10 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/web-synth">web-synth</a></td>
 <td>Browser synth for the AKAI MPK mini, used to play the flyback (moved from Claude-Music-Keyboard)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/mechanical/heatsink">mechanical/heatsink</a></td>
+<td>Heatsink STEP files, FET losses, thermal model and fit check (<a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/mechanical/heatsink/README.md">results</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/simulation">simulation</a></td>
