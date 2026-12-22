@@ -48,7 +48,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Musical Flyback</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Musical-Flyback">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/9526ed47d4c5ccac58bf6ed13f7043ccfe9db4be"><code>9526ed4</code></a> (2026-12-21).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/030d60b64a712795bc3749d2499bc3f929ab40b3"><code>030d60b</code></a> (2026-12-21).</p>
     </div>
     <article class="content markdown-body">
 <h2 id="the-2022-prototype">The 2022 prototype</h2>
@@ -68,7 +68,7 @@
 <tbody>
 <tr>
 <td>Board</td>
-<td>Ã˜95 mm with eight 45Â° rim notches, 2 layers, SMD where practical, made for JLCPCB assembly</td>
+<td>Ø95 mm with eight 45° rim notches, 2 layers, SMD where practical, made for JLCPCB assembly</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -80,11 +80,11 @@
 </tr>
 <tr>
 <td>Power stage</td>
-<td>IR2104 + 2 Ã— IRFP260N half-bridge, series DC-blocking capacitor</td>
+<td>IR2104 + 2 × IRFP260N half-bridge, series DC-blocking capacitor</td>
 </tr>
 <tr>
 <td>Audio path</td>
-<td>Closed-loop amplitude modulation of the bridge supply (TL072 + IRF9540N)</td>
+<td>Closed-loop amplitude modulation of the bridge supply (OPA2171 + IRF9540N)</td>
 </tr>
 <tr>
 <td>Noise gate</td>
@@ -119,7 +119,7 @@
 </ul>
 <h2 id="how-it-works">How it works</h2>
 <pre class="mermaid">flowchart LR
-    JACK["3.5 mm audio"] --&gt; VOL["VR2 volume"] --&gt; AMP["TL072&lt;br/&gt;gain + error amp"] --&gt; Q3["Q3 IRF9540N&lt;br/&gt;series modulator"]
+    JACK["3.5 mm audio"] --&gt; VOL["VR2 volume"] --&gt; AMP["OPA2171&lt;br/&gt;gain + error amp"] --&gt; Q3["Q3 IRF9540N&lt;br/&gt;series modulator"]
     DC["24 V DC"] --&gt; Q3 --&gt;|"24Vbus: 12 V idle,&lt;br/&gt;follows the audio"| HB["Q1 / Q2&lt;br/&gt;half-bridge"]
     Q3 -.-&gt;|feedback| AMP
     DC --&gt; BUCK["LM2596 buck&lt;br/&gt;15 V"]
@@ -138,16 +138,16 @@
 <p>Full sheet: <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/schematic.pdf">PDF</a> or <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/images/schematic-full.png">image</a>.</p>
 <h3 id="power-24-v-in-15-v-for-the-control-circuits">Power: 24 V in, 15 V for the control circuits</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-power.webp"><img src="repo/docs-images-schematic-power.webp" alt="Power schematic" width="2000" height="1123" loading="lazy" decoding="async"></a></p>
-<p>An LM2596 buck makes about 14.8 V. D5 clamps spikes on the input. The two 1000 ÂµF capacitors sit <strong>before</strong> the modulator; after it, they would filter out the audio.</p>
+<p>An LM2596 buck makes about 14.8 V. D5 clamps spikes on the input. The two 1000 µF capacitors sit <strong>before</strong> the modulator; after it, they would filter out the audio.</p>
 <h3 id="carrier-oscillator">Carrier oscillator</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-oscillator.webp"><img src="repo/docs-images-schematic-oscillator.webp" alt="Oscillator schematic" width="2000" height="770" loading="lazy" decoding="async"></a></p>
-<p>Only output A of the SG3525 is used, and it runs at <strong>half</strong> the oscillator frequency. So R16 is 10 kÎ©, and the bridge reaches 46 kHz with VR3 near 4.7 kÎ©. The calculation written on the sheet, which ends at 27 kÎ©, is older and leaves out that factor of two.</p>
+<p>Only output A of the SG3525 is used, and it runs at <strong>half</strong> the oscillator frequency. So R16 is 10 kΩ, and the bridge reaches 46 kHz with VR3 near 4.7 kΩ. The calculation written on the sheet, which ends at 27 kΩ, is older and leaves out that factor of two.</p>
 <h3 id="half-bridge">Half-bridge</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-half-bridge.webp"><img src="repo/docs-images-schematic-half-bridge.webp" alt="Half-bridge schematic" width="2000" height="1180" loading="lazy" decoding="async"></a></p>
 <p>The IR2104 drives Q1 and Q2 with a bootstrapped high side. Each FET has an RC snubber. C24, in series with the primary, keeps DC out of the transformer; it is drawn at the bottom left of the full sheet.</p>
 <h3 id="audio-modulator">Audio modulator</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-modulator.webp"><img src="repo/docs-images-schematic-modulator.webp" alt="Modulator schematic" width="2000" height="912" loading="lazy" decoding="async"></a></p>
-<p>Half of the TL072 amplifies the audio 11 times. The other half compares it with the actual bridge voltage and drives Q3 until they match. An earlier open-loop version left Q3 fully on, so almost no audio reached the arc. Simulation caught that before any boards were made.</p>
+<p>Half of the OPA2171 (U4) amplifies the audio 11 times. The other half compares it with the actual bridge voltage and drives Q3 until they match. An earlier open-loop version left Q3 fully on, so almost no audio reached the arc. Simulation caught that before any boards were made.</p>
 <h3 id="noise-gate">Noise gate</h3>
 <p><a class="repo-image" href="repo/docs-images-schematic-noise-gate.webp"><img src="repo/docs-images-schematic-noise-gate.webp" alt="Noise gate schematic" width="1600" height="496" loading="lazy" decoding="async"></a></p>
 <p>When the audio level falls below the threshold set by VR1, the comparator shuts the SG3525 down and the arc goes out between songs.</p>
@@ -171,7 +171,7 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ã˜95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer. The heatsink floats: nothing on the board grounds it. The M4 holes are on ground, so mount the board to the disk with nylon standoffs (or insulating washers) to keep it that way.</li>
+<li><strong>Heatsink:</strong> Q1, Q2 and Q3 lie flat on the bottom, tabs down, on an aluminium disk the same size as the board (Ø95 mm). <strong>All three tabs are live</strong>, so each needs an insulating pad and shoulder washer. The heatsink floats: nothing on the board grounds it. The M4 holes are on ground, so mount the board to the disk with nylon standoffs (or insulating washers) to keep it that way.</li>
 <li><strong>Copper:</strong> power runs on wide planes on top, and the bottom is one ground plane with a few short jumpers. Planes stay 2 mm from the edge.</li>
 <li><strong>Spacing:</strong> IPC-2221 voltage spacing is written into the board's design rules.</li>
 <li><strong>Test points:</strong> 18 scope loops, TP1 to TP18.</li>
@@ -191,7 +191,7 @@
 <tr>
 <td>Q1 screw</td>
 <td>+31.11</td>
-<td>âˆ’16.70</td>
+<td>−16.70</td>
 </tr>
 <tr>
 <td>Q2 screw</td>
@@ -200,13 +200,13 @@
 </tr>
 <tr>
 <td>Q3 screw</td>
-<td>âˆ’13.16</td>
-<td>âˆ’22.04</td>
+<td>−13.16</td>
+<td>−22.04</td>
 </tr>
 <tr>
 <td>M4 mounting holes</td>
-<td>Â±26.0</td>
-<td>Â±29.1</td>
+<td>±26.0</td>
+<td>±29.1</td>
 </tr>
 </tbody>
 </table></div>
@@ -243,35 +243,52 @@
 </tbody>
 </table></div>
 <h2 id="simulation">Simulation</h2>
-<p>Run in ngspice. Plots, scripts and all results are in <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/simulation/RESULTS.md">simulation</a>.</p>
-<p><a class="repo-image" href="repo/simulation-fix-am.webp"><img src="repo/simulation-fix-am.webp" alt="Modulator with the switching bridge" width="1210" height="770" loading="lazy" decoding="async"></a></p>
+<p>Everything is simulated in ngspice from Python, and there is one script per block. How to run them, what each
+one covers, and the results are in <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/simulation/README.md">simulation/README.md</a>. The short version:</p>
+<div class="code-block"><pre>pip install <span class="pl-k">-</span>r simulation<span class="pl-k">/</span>requirements.txt</pre></div>
+<div class="code-block"><pre>python simulation<span class="pl-k">/</span>run_all.py</pre></div>
+<p><code>run_all.py</code> uses KiCad 9's ngspice library and takes about 9 minutes. Plots go to <code>simulation/plots/</code> and results to <code>simulation/results/</code>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Check</th>
+<th>Check (current board, every supply and part-tolerance corner)</th>
 <th>Result</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Modulator loop stability</td>
+<td>Phase margin 56–84°</td>
+</tr>
+<tr>
+<td>Audio response, jack → bridge supply</td>
+<td>About 21 dB at full volume, flat within 0.14 dB from 1.7 Hz to 71 kHz or more</td>
+</tr>
+<tr>
+<td>Distortion, 1 kHz</td>
+<td>≤ 1 % up to 1 V peak at the jack; 0.1–0.2 % through the switching bridge, carrier 34–66 kHz</td>
+</tr>
+<tr>
 <td>Bridge supply at idle</td>
 <td>12.1 V</td>
 </tr>
 <tr>
-<td>Full chain, 0.5 V peak at the audio jack, full volume</td>
-<td>Supply swings 6.6 to 17.6 V, 0.2 % distortion</td>
-</tr>
-<tr>
 <td>Q3 heat</td>
-<td>About 9 W, into the heatsink</td>
+<td>9.7–14.5 W at idle, into the heatsink</td>
 </tr>
 <tr>
 <td>Gate drive</td>
 <td>No overlap between Q1 and Q2, about 340 ns dead time</td>
 </tr>
+<tr>
+<td>One failing corner, fixed</td>
+<td>A Q3 with a low gate threshold (≲ 2.5–2.8 V) <strong>and</strong> a TL072 at its weakest output swing gave no audio. U4 is now an OPA2171 (rail-to-rail output), which removes it for any IRF9540N (<a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/q3-alternatives-2026-12-21.md">details</a>)</td>
+</tr>
 </tbody>
 </table></div>
-<p>The transformer maker doesn't publish inductance, so these runs assume 5 ÂµH leakage and 50 ÂµH magnetising. Measuring the real 40-turn primary comes first.</p>
+<p><a class="repo-image" href="repo/simulation-plots-sweep.webp"><img src="repo/simulation-plots-sweep.webp" alt="Corner sweep of the modulator" width="1680" height="945" loading="lazy" decoding="async"></a></p>
+<p><a class="repo-image" href="repo/simulation-plots-q3-corner.webp"><img src="repo/simulation-plots-q3-corner.webp" alt="Why a low-threshold Q3 with a weak TL072 fails" width="1470" height="577" loading="lazy" decoding="async"></a></p>
+<p>The transformer maker doesn't publish inductance, so the bridge runs assume 5 µH leakage and 50 µH magnetising. Measuring the real 40-turn primary comes first. Creepage, clearance and the order check are in <a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/docs/order-readiness-2026-12-21.md">docs/order-readiness-2026-12-21.md</a>.</p>
 <h2 id="ordering">Ordering</h2>
 <p>Everything JLCPCB needs is in <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab">fab</a>:</p>
 <div class="table-wrap"><table>
@@ -283,15 +300,15 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MusicalFlyback-RevB-gerbers.zip">MusicalFlyback-RevB-gerbers.zip</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MF-RevB-gerbers.zip">MF-RevB-gerbers.zip</a></td>
 <td>Gerbers and drill files</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MusicalFlyback-RevB-BOM.csv">MusicalFlyback-RevB-BOM.csv</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MF-RevB-BOM.csv">MF-RevB-BOM.csv</a></td>
 <td>95 parts on 43 lines, each with an LCSC number</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MusicalFlyback-RevB-CPL.csv">MusicalFlyback-RevB-CPL.csv</a></td>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/Musical%20Flyback/Musical%20Flyback%20RevB%20Round/fab/MF-RevB-CPL.csv">MF-RevB-CPL.csv</a></td>
 <td>Placement, in JLCPCB's own rotations</td>
 </tr>
 <tr>
@@ -327,7 +344,7 @@
 <td>LCSC C440890, can ship with the JLC order. No DigiKey listing found</td>
 </tr>
 <tr>
-<td>2 TO-247 and 1 TO-220 insulator pads, 3 insulating M3 shoulder washers (or nylon M3 screws)</td>
+<td>2 TO-247 and 1 TO-220 insulator pads, 3 nylon M3 screws (a shoulder washer under the screw head can't reach the FET tab through the board)</td>
 <td>Any supplier</td>
 </tr>
 </tbody>
@@ -366,7 +383,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/simulation">simulation</a></td>
-<td>ngspice scripts, models, plots and results</td>
+<td>ngspice scripts, models, plots and results (<a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/simulation/README.md">how to run them</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/docs">docs</a></td>

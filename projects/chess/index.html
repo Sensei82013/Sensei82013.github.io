@@ -47,7 +47,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Chess</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Chess">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/2708f7f7ae858c8ab610e7b1131d47378985fa2e"><code>2708f7f</code></a> (2026-12-20).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/a515dcf75deb638758f9d6711c3e831b6cf0a492"><code>a515dcf</code></a> (2026-12-21).</p>
     </div>
     <article class="content markdown-body">
 <p>A smart chessboard that knows where every piece is. The board is four black PCB tiles that butt
@@ -58,6 +58,10 @@ friends as a gift and sets up with no tools.</p>
 <p><a class="repo-image" href="repo/chess-board-cad-board-preview-iso.webp"><img src="repo/chess-board-cad-board-preview-iso.webp" alt="The tiles in the base" width="1600" height="1100" fetchpriority="high" decoding="async"></a></p>
 <p>The full design record, with every decision and the reason for it, is
 <a href="https://github.com/Sensei82013/Chess/blob/main/AGENTS.md">AGENTS.md</a>. This page is the short version.</p>
+<h2 id="where-it-started">Where it started</h2>
+<p>In my junior year of college I was taking a power electronics course, and an electrical engineer friend of mine was deeply into chess.com. That gave me the idea to make them a chessboard whose pieces were power electronics parts. It was very much an arts and crafts project: I built it in the spring and summer of 2023 and gave it to my friend in the fall 2024 semester, the next time we saw each other.</p>
+<p><a class="repo-image" href="repo/docs-images-original-2023-board.webp"><img src="repo/docs-images-original-2023-board.webp" alt="The original 2023 board, with pieces made from capacitors, inductors and chips" width="695" height="695" loading="lazy" decoding="async"></a></p>
+<p>Since then I've learned to 3D print, make PCBAs and use other ways of making things, and AI has made writing web apps far easier. I had the idea to rebuild the board in March 2025 and finally set the time aside in October 2026. Working at Base Power taught me how much it pays to get to a prototype fast and keep iterating: momentum keeps me in the flow state, and that's how I find where a project should end up. I keep at it because it sits right where art and engineering meet. The plan is to make the whole thing open source, and to offer fully assembled boards if enough people want one.</p>
 <h2 id="how-it-works">How it works</h2>
 <ul>
 <li><strong>Four tiles, one board.</strong> Each tile is a 224 mm square, 2-layer PCB holding a 4 × 4 quadrant of
@@ -128,6 +132,51 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 </tbody>
 </table></div>
 <p><a class="repo-image" href="repo/chess-board-pcbs-product-lineup-lineup.webp"><img src="repo/chess-board-pcbs-product-lineup-lineup.webp" alt="Piece PCBA lineup" width="2000" height="404" loading="lazy" decoding="async"></a></p>
+<h2 id="the-electronics">The electronics</h2>
+<p>The four tiles make up the 448 × 448 mm board. On the playing side, A5-D8 and E5-H8 sit above A1-D4 and E1-H4; the underside views are flipped left to right. These are KiCad renders, so they show the component models that exist, not a full assembly. Select an image for full resolution.</p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/board-top.webp"><a class="repo-image" href="repo/docs-renders-board-top-preview.webp"><img src="repo/docs-renders-board-top-preview.webp" alt="Playing side of the assembled four-tile chess PCB, with ranks and NFC coils" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Playing side, four tiles</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/board-bottom.webp"><a class="repo-image" href="repo/docs-renders-board-bottom-preview.webp"><img src="repo/docs-renders-board-bottom-preview.webp" alt="Underside of the four-tile chess PCB, flipped left to right" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Underside, four tiles</em></p>
+<h2 id="copper-and-silkscreen-gerbers">Copper and silkscreen (Gerbers)</h2>
+<p>Views of selected Gerber layers, not fabrication previews. The order files themselves are in each <code>Chess Board/PCBs/product/Tile &lt;name&gt;/fab/</code> folder.</p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/board-gerber-front-silkscreen.webp"><a class="repo-image" href="repo/docs-renders-board-gerber-front-silkscreen-preview.webp"><img src="repo/docs-renders-board-gerber-front-silkscreen-preview.webp" alt="Front silkscreen and board outline without copper" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Front silkscreen</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/board-gerber-copper.webp"><a class="repo-image" href="repo/docs-renders-board-gerber-copper-preview.webp"><img src="repo/docs-renders-board-gerber-copper-preview.webp" alt="Assembled board copper layers, front in cyan and back in amber" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Front and back copper</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/board-gerber-back-silkscreen.webp"><a class="repo-image" href="repo/docs-renders-board-gerber-back-silkscreen-preview.webp"><img src="repo/docs-renders-board-gerber-back-silkscreen-preview.webp" alt="Underside copper layers with cream back silkscreen" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Copper with back silkscreen</em></p>
+<h2 id="individual-tiles">Individual tiles</h2>
+<p>Top and bottom of each tile, plus an angled view of the controller tile.</p>
+<h3 id="a5-d8-upper-left">A5-D8 (upper left)</h3>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-a5-d8-top.webp"><a class="repo-image" href="repo/docs-renders-tile-a5-d8-top-preview.webp"><img src="repo/docs-renders-tile-a5-d8-top-preview.webp" alt="A5-D8 tile from the playing side" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Playing side</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-a5-d8-bottom.webp"><a class="repo-image" href="repo/docs-renders-tile-a5-d8-bottom-preview.webp"><img src="repo/docs-renders-tile-a5-d8-bottom-preview.webp" alt="A5-D8 tile from underneath" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Underside</em></p>
+<h3 id="e5-h8-upper-right">E5-H8 (upper right)</h3>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-e5-h8-top.webp"><a class="repo-image" href="repo/docs-renders-tile-e5-h8-top-preview.webp"><img src="repo/docs-renders-tile-e5-h8-top-preview.webp" alt="E5-H8 tile from the playing side" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Playing side</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-e5-h8-bottom.webp"><a class="repo-image" href="repo/docs-renders-tile-e5-h8-bottom-preview.webp"><img src="repo/docs-renders-tile-e5-h8-bottom-preview.webp" alt="E5-H8 tile from underneath" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Underside</em></p>
+<h3 id="a1-d4-lower-left-controller">A1-D4 (lower left, controller)</h3>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-a1-d4-top.webp"><a class="repo-image" href="repo/docs-renders-tile-a1-d4-top-preview.webp"><img src="repo/docs-renders-tile-a1-d4-top-preview.webp" alt="A1-D4 tile from the playing side" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Playing side</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-a1-d4-bottom.webp"><a class="repo-image" href="repo/docs-renders-tile-a1-d4-bottom-preview.webp"><img src="repo/docs-renders-tile-a1-d4-bottom-preview.webp" alt="A1-D4 tile from underneath" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Underside</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-a1-d4-angled.webp"><a class="repo-image" href="repo/docs-renders-tile-a1-d4-angled-preview.webp"><img src="repo/docs-renders-tile-a1-d4-angled-preview.webp" alt="Angled KiCad 3D view of the A1-D4 controller tile" width="1200" height="982" loading="lazy" decoding="async"></a></a>
+<em>Angled view</em></p>
+<h3 id="e1-h4-lower-right">E1-H4 (lower right)</h3>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-e1-h4-top.webp"><a class="repo-image" href="repo/docs-renders-tile-e1-h4-top-preview.webp"><img src="repo/docs-renders-tile-e1-h4-top-preview.webp" alt="E1-H4 tile from the playing side" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Playing side</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/tile-e1-h4-bottom.webp"><a class="repo-image" href="repo/docs-renders-tile-e1-h4-bottom-preview.webp"><img src="repo/docs-renders-tile-e1-h4-bottom-preview.webp" alt="E1-H4 tile from underneath" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
+<em>Underside</em></p>
+<h2 id="a-closer-look">A closer look</h2>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/detail-usb-c-and-rank-04.webp"><a class="repo-image" href="repo/docs-renders-detail-usb-c-and-rank-04-preview.webp"><img src="repo/docs-renders-detail-usb-c-and-rank-04-preview.webp" alt="Underside Gerber close-up of the USB-C connector and rank 04 border" width="978" height="978" loading="lazy" decoding="async"></a></a>
+<em>USB-C and the rank 04 border</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/detail-esp32-and-a3-coil.webp"><a class="repo-image" href="repo/docs-renders-detail-esp32-and-a3-coil-preview.webp"><img src="repo/docs-renders-detail-esp32-and-a3-coil-preview.webp" alt="Underside Gerber close-up of the ESP32 footprint beside the A3 NFC coil" width="1200" height="758" loading="lazy" decoding="async"></a></a>
+<em>ESP32 footprint and the A3 NFC coil</em></p>
+<p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/detail-front-rims-and-slits.webp"><a class="repo-image" href="repo/docs-renders-detail-front-rims-and-slits-preview.webp"><img src="repo/docs-renders-detail-front-rims-and-slits-preview.webp" alt="KiCad 3D close-up of the A1-D4 front rims and LED slits" width="1200" height="1003" loading="lazy" decoding="async"></a></a>
+<em>Front rims and LED slits</em></p>
 <h2 id="where-things-stand-2026-12-21">Where things stand (2026-12-21)</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -159,7 +208,7 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 </tr>
 <tr>
 <td>Base</td>
-<td>4 corner prints with a solid floor. Not printed and test-fitted yet</td>
+<td>4 corner prints with a solid floor, held together by magnets, plus a small link guide. Not printed and test-fitted yet</td>
 </tr>
 <tr>
 <td>Firmware</td>
@@ -176,10 +225,6 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 <li>A1-D4 USB-C: glance at J2 in JLC's placement preview when ordering, then test USB on the first
 board with the new connector.</li>
 </ol>
-<p><strong>Not in this repo yet:</strong> the centre lift guide made on 2026-12-20 (<code>tools/make_link_guide.py</code>,
-<code>CAD/Board/link_guide.step</code>, its preview and the README and AGENTS.md notes for it). It is a small
-fifth print that presses onto the link PCB's pin strips and keeps a lifted tile from sliding +5V
-onto a signal pad. It exists only on the design PC until it is committed.</p>
 <h2 id="repo-map">Repo map</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -224,7 +269,24 @@ onto a signal pad. It exists only on the design PC until it is committed.</p>
 </tbody>
 </table></div>
 <h2 id="the-base">The base</h2>
-<p>The four PCB tiles sit in a 3D-printed, carved-wood-style base that prints as <strong>4 corners</strong>, with a solid floor and an octagonal post under every square. Details: <a href="https://github.com/Sensei82013/Chess/blob/main/Chess%20Board/CAD/Board/README.md">Chess Board/CAD/Board</a>.</p>
+<p>The four PCB tiles sit in a 3D-printed, carved-wood-style base. Details: <a href="https://github.com/Sensei82013/Chess/blob/main/Chess%20Board/CAD/Board/README.md">Chess Board/CAD/Board</a>.</p>
+<ul>
+<li><strong>4 corner prints</strong>, one under each tile, each 243 mm square so it fits a 256 mm printer bed.
+They have a solid floor and an octagonal post under every square to carry the tile inside its coil.</li>
+<li><strong>Held together by magnets only</strong>, no puzzle tabs: 6 × 3 mm discs pressed into the seam faces,
+in the frame and in the floor. The link PCB at the centre clips onto all four corners and ties
+them together there.</li>
+<li><strong>Clear silicone O-rings</strong> round the top of each post catch the LED light and spread it round the
+octagon. On the four centre posts the ring cuts straight through a slit in the post, so it never
+crosses the link PCB and the PCB can be lifted out with the rings in place.</li>
+<li><strong>Magnet columns</strong> under the four extra magnet-target inductors on each tile (16 in all), one magnet
+each, so the tiles are pulled down at their junctions as well as at the centre.</li>
+<li><strong>Link guide:</strong> a small fifth print that presses onto the link PCB's pin strips. Collars round
+each tile's magnet-target inductor keep a lifted tile from sliding +5V onto a signal pad. Still
+unplug USB before lifting a tile.</li>
+<li>A finger opening at the h8 corner to lift the first tile, and thin sound slits hidden in the fluting
+for the speaker.</li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -245,8 +307,26 @@ onto a signal pad. It exists only on the design PC until it is committed.</p>
 <td><a class="repo-image" href="repo/chess-board-cad-board-preview-finger-opening.webp"><img src="repo/chess-board-cad-board-preview-finger-opening.webp" alt="Finger opening on the h8 corner" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
 <td><a class="repo-image" href="repo/chess-board-cad-board-preview-centre-post-pcb.webp"><img src="repo/chess-board-cad-board-preview-centre-post-pcb.webp" alt="Link PCB held by all 4 corners" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
 </tr>
+<tr>
+<td><strong>Centre O-rings through slits, clear of the link PCB</strong></td>
+<td><strong>Link guide on the pin strips</strong></td>
+</tr>
+<tr>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-ring-slits-pcb.webp"><img src="repo/chess-board-cad-board-preview-ring-slits-pcb.webp" alt="O-rings on the centre posts" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-link-guide.webp"><img src="repo/chess-board-cad-board-preview-link-guide.webp" alt="Link guide" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+</tr>
+<tr>
+<td><strong>Magnet column under an extra target</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><a class="repo-image" href="repo/chess-board-cad-board-preview-magnet-fixture.webp"><img src="repo/chess-board-cad-board-preview-magnet-fixture.webp" alt="Magnet column" width="1600" height="1100" loading="lazy" decoding="async"></a></td>
+<td></td>
+</tr>
 </tbody>
 </table></div>
+<h2 id="say-hi">Say hi</h2>
+<p>This board is my try at making the electronics the art itself: the black and white tiles are the circuit, and every piece is a real power component. If you make things where the engineering and the look are the same job, or you just have a thought about the pieces, I'd love to hear it. Leave a comment in <a href="https://github.com/Sensei82013/Chess/issues">Issues</a> or find me on <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>.</p>
     </article>
   </main>
   <footer class="site-footer">

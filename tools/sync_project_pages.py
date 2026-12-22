@@ -288,6 +288,7 @@ def main():
             continue
         changed |= build(cfg, args.repos_dir, state, args.force)
     if config.get('about') and (not args.only or 'about' in args.only):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works under python3 -I too
         from sync_about_page import build_about
         changed |= build_about(config['about'], args.repos_dir, state, args.force)
     with open(STATE, 'w', encoding='utf-8') as f:
