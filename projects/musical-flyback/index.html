@@ -48,7 +48,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Musical Flyback</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Musical-Flyback">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/d166660995d1bc0bd58b6a8460654eb6d2d0617a"><code>d166660</code></a> (2026-12-21).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Musical-Flyback#readme">Musical-Flyback README</a>, commit <a href="https://github.com/Sensei82013/Musical-Flyback/commit/5be3060330d28251531e1b1192babdeaec9d1ddb"><code>5be3060</code></a> (2026-12-22).</p>
     </div>
     <article class="content markdown-body">
 <h2 id="the-2022-prototype">The 2022 prototype</h2>
@@ -211,7 +211,7 @@
 </tbody>
 </table></div>
 <p>The Q3 position was read from the board file, not measured. Check it in KiCad before drilling.</p>
-<p><strong>Heatsink design:</strong> <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/mechanical/heatsink">mechanical/heatsink</a> has eight STEP designs (plate, straight, radial and pin fins, with and without fan mounts), a FET loss model, a 3D thermal model and a fit check against the board's own STEP. Recommended: <code>HS-H-skirt-fan.step</code>, straight fins 22 mm deep with smooth curved walls on the east and west sides and a Same Sky CFM-6015V-254-362 24 V fan on M4 screws under the fins (wired to TP2/TP4). Order it from JLC CNC without threads and tap the holes yourself; the README there has the fan, ordering options and cheaper off-the-shelf alternatives. Without a fan it holds the simulated load (~10 W, Q3 junction ~84 °C in a 30 °C room) and up to about 21 W; with the fan, about 35 W. Q3, the linear pass FET, makes ~85 % of the heat. All estimated: the transformer that sets the real load hasn't been measured.</p>
+<p><strong>Heatsink design:</strong> <a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/mechanical/heatsink">mechanical/heatsink</a> has twelve STEP designs (plates, straight, radial and pin fins, with and without fan mounts), a FET loss model, a 3D thermal model and a fit check against the board's own STEP. Recommended: <code>HS-J-mid-fan.step</code>, 16 mm straight fins with 7 mm slots and four bosses for an optional Same Sky CFM-6015V-254-362 24 V fan on M4 screws under the fins (wired to TP2/TP4). JLC CNC quoted it at US$73 (6061, black anodised, no threads: tap the holes yourself), against $97 for the deeper 28 mm-fin design it replaced. Without a fan it holds the simulated load (~10 W, Q3 junction ~88 °C in a 30 °C room) and up to about 19 W (1.3 A average from the adapter); with the fan, about 32 W. Buy the fan only if the measured adapter current needs it. Q3, the linear pass FET, makes ~85 % of the heat. All estimated: the transformer that sets the real load hasn't been measured.</p>
 <p><a class="repo-image" href="repo/mechanical-heatsink-results-compare.webp"><img src="repo/mechanical-heatsink-results-compare.webp" alt="Q3 junction temperature for each heatsink design" width="1320" height="484" loading="lazy" decoding="async"></a></p>
 <h3 id="jumpers-and-adjustments">Jumpers and adjustments</h3>
 <div class="table-wrap"><table>
@@ -346,7 +346,7 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 <td><a href="https://www.digikey.com/en/products/detail/phoenix-contact/1757019/260379">DigiKey 277-1011-ND</a>. Mates with J1, Phoenix 1755736. Trim J1's pins (4 mm long) to about 1.5 mm: the heatsink is 5 mm below</td>
 </tr>
 <tr>
-<td>Fan: Same Sky CFM-6015V-254-362 (24 V, 60 × 60 × 15 mm), 4 × M4 × 20 pan-head screws. Red to TP2, black to TP4</td>
+<td>Fan, only if the adapter's average current with music playing is above ~1.0–1.3 A (<a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/mechanical/heatsink/README.md#cost-down-study-2026-12-22">why</a>): Same Sky CFM-6015V-254-362 (24 V, 60 × 60 × 15 mm), 4 × M4 × 20 pan-head screws. Red to TP2, black to TP4</td>
 <td>Same Sky, DigiKey, Mouser</td>
 </tr>
 <tr>
@@ -390,6 +390,10 @@ one covers, and the results are in <a href="https://github.com/Sensei82013/Music
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/web-synth">web-synth</a></td>
 <td>Browser synth for the AKAI MPK mini, used to play the flyback (moved from Claude-Music-Keyboard)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/mechanical/stand">mechanical/stand</a></td>
+<td>3D-printed stand that holds the board and heatsink upright from the H3/H4 mounting holes (<a href="https://github.com/Sensei82013/Musical-Flyback/blob/main/mechanical/stand/README.md">README</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Sensei82013/Musical-Flyback/tree/main/mechanical/heatsink">mechanical/heatsink</a></td>
