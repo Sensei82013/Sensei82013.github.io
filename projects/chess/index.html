@@ -47,7 +47,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Chess</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Chess">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/089363153b2fb2a29cdc50443bff562f437d05d3"><code>0893631</code></a> (2026-12-26).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/eb1b9143aa6c9e21b9d9c4c8dd01188186d29cde"><code>eb1b914</code></a> (2026-12-26).</p>
     </div>
     <article class="content markdown-body">
 <p>A smart chessboard that knows where every piece is. The board is four black PCB tiles that butt
@@ -178,7 +178,7 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 <em>ESP32 footprint and the A3 NFC coil</em></p>
 <p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/detail-front-rims-and-slits.webp"><a class="repo-image" href="repo/docs-renders-detail-front-rims-and-slits-preview.webp"><img src="repo/docs-renders-detail-front-rims-and-slits-preview.webp" alt="KiCad 3D close-up of the A1-D4 front rims and LED slits" width="1200" height="1003" loading="lazy" decoding="async"></a></a>
 <em>Front rims and LED slits</em></p>
-<h2 id="where-things-stand-2026-12-21">Where things stand (2026-12-21)</h2>
+<h2 id="where-things-stand-2026-12-27">Where things stand (2026-12-27)</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -189,7 +189,7 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 <tbody>
 <tr>
 <td>4 tiles</td>
-<td>Routed, LEDs on all four, DRC clean. JLCPCB order files (Gerbers, BOM, CPL) in each <code>Tile &lt;name&gt;/fab/</code>. A first A1-D4 has been built and is waiting for bring-up; it still has R31 = 33 Ω, so unplug USB before lifting it</td>
+<td>Routed, LEDs on all four, DRC clean. JLCPCB order files (Gerbers, BOM, CPL) in each <code>Tile &lt;name&gt;/fab/</code>. The first A1-D4 (Tile 1) is built and running; it still has R31 = 33 Ω, so unplug USB before lifting it. Before ordering more, the ground cut under some readers has to be fixed in the board files (open item 2)</td>
 </tr>
 <tr>
 <td>Link PCB</td>
@@ -197,7 +197,7 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 </tr>
 <tr>
 <td>NFC 2×2 test board</td>
-<td>Built and reading tags. B2 resets with its field on (open item)</td>
+<td>Built and reading tags. B2 resets with its field on (open item 3)</td>
 </tr>
 <tr>
 <td>Piece PCBAs</td>
@@ -213,18 +213,24 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 </tr>
 <tr>
 <td>Firmware</td>
-<td>Builds, host tests pass. Not yet run on a tile</td>
+<td>Builds, host tests pass. Running on Tile 1 since 2026-12-23: all 16 readers calibrated, Wi-Fi, the web app (v1.10.0) and the board's voice</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Open items</strong> (from AGENTS.md <em>Active tasks</em>):</p>
 <ol>
 <li>NFC check on the tapered pawn: its metal starts lower than the brass ballast rule wants.</li>
-<li>B2 on the 2×2 test board resets with its field on: inspect its antenna path and decoupling.</li>
+<li>Ground cut in two under some readers: LED and link traces split the ground under a reader, so
+its capacitors reach the chip's ground the long way round. Test two repair wires on Tile 1's b1,
+and fix the board files on all four tiles before ordering any tile.</li>
+<li>B2 on the 2×2 test board resets with its field on: inspect its antenna path and decoupling.
+Likely the same ground cut.</li>
 <li>Find a stronger magnet-target part for the tiles (the FXL0420 is the stand-in).</li>
 <li>LEDs on the other three tiles: done, waiting for your OK to close.</li>
 <li>A1-D4 USB-C: glance at J2 in JLC's placement preview when ordering, then test USB on the first
 board with the new connector.</li>
+<li>Web app: choose where the hosted setup page lives, how boards given away get an AI key, and how
+long-distance games connect.</li>
 </ol>
 <h2 id="repo-map">Repo map</h2>
 <div class="table-wrap"><table>
