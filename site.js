@@ -271,6 +271,8 @@
     if (running) requestAnimationFrame(draw);
   };
   document.addEventListener('mousemove', (event) => {
+    // A held button is a drag (rotating a 3D view, selecting text): no trace.
+    if (event.buttons) { last = null; return; }
     const x = snap(event.clientX), y = snap(event.clientY);
     if (!last) { last = { x, y }; return; }
     if (x === last.x && y === last.y) return;
