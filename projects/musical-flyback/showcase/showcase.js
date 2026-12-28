@@ -166,7 +166,7 @@ async function start() {
   }
   // In-page links to the exploded view land with the step's card and model centred.
   document.addEventListener('click', (e) => {
-    const a = e.target.closest?.('a[href="#take-it-apart"], a[href^="#mf-step-"]'); if (!a) return;
+    const a = e.target.closest?.('a[href="#take-it-apart"], a[href^="#mf-step-"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const step = a.hash === '#take-it-apart' ? steps[0] : document.querySelector(a.hash); if (!step) return;
     e.preventDefault(); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); history.replaceState(null, '', a.hash);
   });
