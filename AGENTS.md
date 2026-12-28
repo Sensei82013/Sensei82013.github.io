@@ -36,6 +36,7 @@
 - `projects/<project>/`: project detail pages and page-local `project.css` where needed. Keep project-specific styles and scripts local.
 - `photography/`: collection index and masonry galleries. Store shared images and fonts in `assets/` and keep page-specific media with its page when practical.
 - `style.css`, `site.js` and `motion.js`: shared styling, navigation/search and motion. Keep image dimensions and accessible labels in the markup.
+- Cursor trail (Tobi, 2026-12-28: like richapandya.com, coloured per project): the last block of `site.js` draws the pointer's path as fading PCB traces on desktop pointers, off under reduced motion. Its `themes` map picks the colour from the `/projects/<slug>/` path (flyback purple, Tesla Coil and Filament Extruder red, chess black on light and white on dark); add a line there for a new project page.
 - From the repository root, run `python3 -m http.server 8080` and open <http://localhost:8080/>. The site uses plain HTML, CSS and JavaScript with `.nojekyll`; there is no build step or dependency install.
 
 ## Project pages synced from repos
