@@ -12,7 +12,7 @@ const SPRITES = {
   R: ['.oo.oooo.oo.', '.o#o####o#o.', '.o########o.', '..o######o..', '...o####o...', '...o####o...', '...o####o...', '...o####o...', '..o######o..', '.o########o.', '.oooooooooo.'],
   N: ['.....oo.....', '....o##oo...', '...o#####o..', '..o##o####o.', '.o########o.', 'o#####o###o.', '.oooo.o###o.', '.....o####o.', '....o####o..', '...o#####o..', '..o#######o.', '.o########o.', '.oooooooooo.'],
   B: ['.....oo.....', '....o##o....', '...o####o...', '...o##o#o...', '...o#o##o...', '...o####o...', '....o##o....', '...o####o...', '....o##o....', '...o####o...', '..o######o..', '.o########o.', '.oooooooooo.'],
-  Q: ['.o...oo...o.', 'o#o.o##o.o#o', 'o##o####o##o', '.o########o.', '..o######o..', '...o####o...', '...o####o...', '...o####o...', '..o######o..', '...o####o...', '..o######o..', '.o########o.', '.oooooooooo.'],
+  Q: ['.....oo.....', '..o.o##o.o..', '.o#oo##oo#o.', '.o########o.', '..o######o..', '..oooooooo..', '...o####o...', '....o##o....', '....o##o....', '...o####o...', '..o######o..', '.o########o.', '.oooooooooo.'],
   K: ['....oooo....', '...oo##oo...', '..o######o..', '...oo##oo...', '....o##o....', '..oo####oo..', '.o########o.', '.o########o.', '..o######o..', '...o####o...', '...o####o...', '..o######o..', '.o########o.', '.oooooooooo.'],
 };
 // Morphy's Opera Game, Paris 1858.
@@ -137,12 +137,14 @@ async function start() {
   const groups = {}, group = (n) => groups[n] ?? (groups[n] = model.add(new THREE.Group()).children.at(-1));
   const rings = [];
   const put = (g, mesh, order = 0) => { const m = mesh.material; m.userData.base = m.opacity; m.userData.clear = m.transparent; mesh.renderOrder = order; group(g).add(mesh); return mesh; };
+  // Some KiCad parts are built from solids that share faces (the ESP32's can and antenna, the reader chips' leads); lifting one of each pair by hundredths of a mm stops them flickering.
+  const LIFT = { c_cbcbcb: 0.05, c_2d2d2d: 0.1, c_cacaca: 0.05, c_cbcbd0: 0.05, c_edede7: 0.05 }, nv = new THREE.Vector3();
   gltf.scene.updateMatrixWorld(true);
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
     const [g, m] = (o.name || o.parent.name).split('__');
     const geo = o.geometry.clone(); for (const n of ['position', 'normal']) { const a = geo.attributes[n]; if (!a) continue; const f = new Float32Array(a.count * 3); const v = new THREE.Vector3();
-      for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); if (n === 'position') v.applyMatrix4(o.matrixWorld); v.toArray(f, i * 3); } geo.setAttribute(n, new THREE.BufferAttribute(f, 3)); }
+      for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); if (n === 'position') { v.applyMatrix4(o.matrixWorld); if (LIFT[m]) v.addScaledVector(nv.fromBufferAttribute(geo.attributes.normal, i), LIFT[m]); } v.toArray(f, i * 3); } geo.setAttribute(n, new THREE.BufferAttribute(f, 3)); }
     const face = m === 'face' && g.match(/^t(..)_(top|bot)$/);
     if (face) {
       const [x0, z0] = TILES[face[1]], p = geo.attributes.position, uv = new Float32Array(p.count * 2), map = tex[`t${face[1]}-${face[2]}`];
@@ -178,16 +180,19 @@ async function start() {
   for (const k of Object.keys(TILES)) { const g = quad.clone(), im = new THREE.InstancedMesh(g, glowMat, 16); im.geometry.setAttribute('glow', new THREE.InstancedBufferAttribute(new Float32Array(48), 3)); im.frustumCulled = false; im.renderOrder = 6; im.userData.n = 0; glow[k] = im; group('g' + k).add(im); }
   const cells = []; for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const im = glow[tileOf(f, r)], i = im.userData.n++; im.setMatrixAt(i, mat4.makeTranslation(X(f), 53.75, Z(r))); cells.push({ f, r, a: im.geometry.attributes.glow, i, c: new THREE.Color(0), to: new THREE.Color(0) }); }
 
-  // 8-bit pieces turned into voxels: each sprite row becomes a disc (the knight and the king's cross stay flat).
-  const PX = 2.9, voxGeo = (type, white) => {
-    const rows = SPRITES[type], n = rows.length, has = (x, y, z) => { if (x < 0 || x > 11 || z < 0 || z > 11 || y < 0 || y >= n) return false; const row = rows[y];
+  // 8-bit pieces turned into voxels: each sprite row becomes a disc (the knight and the king's cross stay flat, the queen's points stand in a ring).
+  const PX = 2.9, QUEEN = [1, 1.8, 1.8, 5, 4, 3, 4, 2.2, 2.2, 2.2, 3, 4, 5, 5];     // radius of each layer, ball to base
+  const voxGeo = (type, white) => {
+    const rows = SPRITES[type], n = type === 'Q' ? QUEEN.length : rows.length, has = (x, y, z) => { if (x < 0 || x > 11 || z < 0 || z > 11 || y < 0 || y >= n) return false; const row = rows[y];
       if (type === 'N' && y < n - 3) return row[x] !== '.' && Math.abs(z - 5.5) < 2.6; if (type === 'K' && y < 4) return row[x] !== '.' && Math.abs(z - 5.5) < 1.1;
-      const r = Math.hypot(x - 5.5, z - 5.5); if (row[Math.min(11, 6 + Math.floor(r))] === '.' && !(row.slice(6 + Math.floor(r)).includes('o') && y === 1)) return false;
-      if ((type === 'R' || type === 'Q') && y === 0 && r > 2) return ((Math.atan2(z - 5.5, x - 5.5) / Math.PI + 1) * (type === 'R' ? 4 : 5) + 0.5) % 1 < 0.6; return true; };
+      const r = Math.hypot(x - 5.5, z - 5.5), ax = Math.abs(x - 5.5), az = Math.abs(z - 5.5);
+      if (type === 'Q') return r < QUEEN[y] || ((y === 1 || y === 2) && ((ax === 3.5 && az === 3.5) || (Math.max(ax, az) === 4.5 && Math.min(ax, az) === 0.5)));
+      if (row[Math.min(11, 6 + Math.floor(r))] === '.' && !(row.slice(6 + Math.floor(r)).includes('o') && y === 1)) return false;
+      if (type === 'R' && y === 0 && r > 2) return ((Math.atan2(z - 5.5, x - 5.5) / Math.PI + 1) * 4 + 0.5) % 1 < 0.6; return true; };
     const pos = [], nor = [], col = [], light = [0.9, 0.9, 0.9], dark = [0.02, 0.02, 0.023], body = white ? light : dark, trim = white ? dark : light;
     const faces = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     for (let y = 0; y < n; y++) for (let x = 0; x < 12; x++) for (let z = 0; z < 12; z++) { if (!has(x, y, z)) continue;
-      const c = y === n - 1 || (type === 'N' && y === 3 && x === 5) ? trim : body, k = 0.88 + ((x * 7 + y * 13 + z * 5) % 5) * 0.03;
+      const c = y === n - 1 || (type === 'Q' && y === 6) || (type === 'N' && y === 3 && x === 5) ? trim : body, k = 0.88 + ((x * 7 + y * 13 + z * 5) % 5) * 0.03;
       for (const [a, b, d] of faces) { if (has(x + a, y - b, z + d)) continue;
         const u = a ? [0, 1, 0] : [1, 0, 0], v = [b * u[2] - d * u[1], d * u[0] - a * u[2], a * u[1] - b * u[0]], cx = x - 5.5 + a / 2, cy = n - 1 - y + 0.5 + b / 2, cz = z - 5.5 + d / 2;
         for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { pos.push((cx + (u[0] * p + v[0] * q) / 2) * PX, (cy + (u[1] * p + v[1] * q) / 2) * PX, (cz + (u[2] * p + v[2] * q) / 2) * PX); nor.push(a, b, d); col.push(c[0] * k, c[1] * k, c[2] * k); } } }
@@ -204,27 +209,33 @@ async function start() {
   // The robot pawn: exploded offsets are the ones used by the repo's own render script.
   const PAWN = { p_Shell: [0, 84], p_supercap: [0, 40], p_main_pcb: [0, 24], p_chips: [0, 24], p_line_led: [0, 17], p_line_sensor: [0, 17], p_motor_r: [3, 11], p_motor_l: [-3, 11], p_Hub_r: [9, 11], p_Hub_l: [-9, 11], p_tyre_r: [16, 11], p_tyre_l: [-16, 11], p_Chassis: [0, 0], p_coil_wires: [0, -3], p_ferrite: [0, -9], p_coil_pcb: [0, -15], p_felt: [0, -21], p_Bumper: [0, -27], p_screw: [0, -36] };
   const BASE = ['base_SW', 'base_SE', 'base_NW', 'base_NE'], T4 = ['tA1', 'tE1', 'tA5', 'tE5'], G4 = ['gA1', 'gE1', 'gA5', 'gE5'], LINK = ['link', 'guide'], PAWNS = Object.keys(PAWN);
-  const LAY = { ltop_silk: 150, ltop_mask: 112, ltop_cu: 74, lbot_cu: -38, lbot_mask: -76, lbot_silk: -114 };
-  const REST = [...BASE, ...LINK, 'tE1', 'tA5', 'tE5', 'gE1', 'gA5', 'gE5'];
+  const LAY = { lbot_silk: 96, lbot_mask: 58, lbot_cu: 20, ltop_cu: -56, ltop_mask: -94, ltop_silk: -132 }, UP = 60;      // the open tile, flipped: parts on top
   const DIR = { SW: [-1, 1], SE: [1, 1], NW: [-1, -1], NE: [1, -1], A1: [-1, 1], E1: [1, 1], A5: [-1, -1], E5: [1, -1] };
   const spread = (names, d, y) => Object.fromEntries(names.map((n) => { const [a, b] = DIR[n.slice(-2)]; return [n, [a * d, y, b * d]]; }));
-  const rise = (names, y) => Object.fromEntries(names.map((n) => [n, [0, y, 0]]));
-  // move: group offsets in mm; hide: groups faded out; t: camera target; fit: [width, height] in mm to frame; dim: room lights down.
+  const tiles = (d, y) => spread(T4, d, y), all = (names, at) => Object.fromEntries(names.map((n) => [n, at]));
+  const SKY = [0, 330, 0], HERE = [0, UP, 0], A1 = { tA1: HERE };
+  const GONE = { ...spread(BASE, 60, -620), link: [0, -620, 0], guide: [0, -620, 0] };                        // base out of the picture, below
+  const AWAY = { ...spread(['tE5'], 520, UP), tE1: [760, UP, 260], tA5: [-260, UP, -760] };     // the other tiles, off to the sides
+  const OFF = ['men', ...BASE, ...LINK, 'tE1', 'tA5', 'tE5'];
+  // move: group offsets in mm; hide: groups faded out; flip: tiles turned over; t: camera target; fit: [width, height] in mm to frame; dim: room lights down.
+  // when: the part of the scroll to this step in which a group moves or fades, so parts leave before others arrive.
   const STATES = [
     { az: -30, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS] },
-    { az: 24, el: 38, t: [0, 60, 0], fit: [780, 560], play: 1, move: { ...spread(T4, 42, 74), ...spread(G4, 42, 74), men: [0, 210, 0] }, hide: ['men', ...PAWNS] },
-    { az: -16, el: 56, t: [0, 50, 0], fit: [560, 500], dim: 1, wave: 1, move: { men: [0, 300, 0] }, hide: ['men', ...PAWNS] },
-    { az: 32, el: 34, t: [0, 62, 0], fit: [120, 110], move: { ...spread(T4, 120, 240), ...spread(G4, 120, 240), guide: [0, 26, 0], link: [0, 12, 0] }, hide: ['men', ...T4, ...G4, ...PAWNS] },
-    { az: -38, el: 44, t: [0, 24, 0], fit: [860, 560], move: { ...spread(BASE, 62, 0), guide: [0, 66, 0], link: [0, 46, 0], ...spread(T4, 120, 400), ...spread(G4, 120, 400) }, hide: ['men', ...T4, ...G4, ...PAWNS] },
-    { az: 34, el: 23, t: [-112, 58, 112], fit: [350, 450], move: { ...rise(BASE, -260), ...Object.fromEntries(Object.entries(LAY).map(([n, y]) => [n, [0, y, 0]])), A1parts: [0, -140, 0] }, lay: 1, hide: ['men', ...REST, 'gA1', ...PAWNS] },
-    { az: 206, el: -52, t: [-112, 52, 112], fit: [310, 290], move: { ...rise(BASE, -260) }, hide: ['men', ...REST, 'gA1', ...PAWNS] },
-    { az: 326, el: 27, t: [25, 72, 72], fit: [190, 135], drive: 1, move: { men: [0, 300, 0] }, hide: ['men'] },
-    { az: 388, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, hide: ['men', 'tA1', 'gA1', 'A1parts', ...REST] },
-    { az: -30, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS] },
+    { az: -16, el: 56, t: [0, 50, 0], fit: [560, 500], dim: 1, wave: 1, move: { men: SKY }, hide: ['men', ...PAWNS] },
+    { az: 24, el: 32, t: [0, 74, 0], fit: [760, 560], move: { ...tiles(42, 110), men: SKY }, hide: ['men', ...PAWNS] },
+    { az: 32, el: 34, t: [0, 62, 0], fit: [120, 110], move: { ...tiles(300, 190), guide: [0, 26, 0], link: [0, 12, 0], men: SKY }, hide: ['men', ...PAWNS] },
+    { az: -32, el: 27, t: [0, 92, 0], fit: [860, 640], move: { ...tiles(62, 250), ...spread(BASE, 62, -30), guide: [0, 76, 0], link: [0, 46, 0], men: SKY }, hide: ['men', ...PAWNS] },
+    { az: 4, el: 46, t: [-112, 52 + UP, 112], fit: [300, 270], flip: 1, move: { ...GONE, ...AWAY, ...A1, men: SKY }, hide: [...OFF, ...PAWNS], when: { base: [0, 0.75], link: [0, 0.75], guide: [0, 0.75], flip: [0.42, 1], tE: [0.15, 0.8], tA5: [0.15, 0.8] } },
+    { az: 34, el: 25, t: [-112, 46 + UP, 112], fit: [350, 400], flip: 1, lay: 1, move: { ...GONE, ...AWAY, ...A1, men: SKY, A1parts: [0, UP + 134, 0], ...Object.fromEntries(Object.entries(LAY).map(([n, y]) => [n, [0, UP + y, 0]])) }, hide: [...OFF, ...PAWNS] },
+    { az: -34, el: 27, t: [25, 72, 72], fit: [190, 135], drive: 1, move: { men: SKY }, hide: ['men'], when: { base: [0.3, 0.85], link: [0.3, 0.85], guide: [0.3, 0.85], l: [0, 0.4], A1parts: [0, 0.4], tA1: [0.35, 0.85], flip: [0.35, 0.8], tE: [0.3, 0.85], tA5: [0.3, 0.85], p_: [0.75, 1] } },
+    { az: 28, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, move: { men: SKY, ...all([...BASE, ...LINK, ...T4], [0, -330, 0]) }, hide: ['men', ...T4, 'A1parts', ...BASE, ...LINK] },
+    { az: -30, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS], when: { p_: [0, 0.4], men: [0.3, 1] } },
   ];
+  // Tiles turn about their own centre line.
+  const HUB = Object.fromEntries(Object.entries({ tA1: 'A1', gA1: 'A1', A1parts: 'A1', ...Object.fromEntries(Object.keys(LAY).map((n) => [n, 'A1'])), tE1: 'E1', tA5: 'A5', tE5: 'E5', gE1: 'E1', gA5: 'A5', gE5: 'E5' }).map(([n, k]) => [n, [DIR[k][0] * 112, 52.8]]));
   const names = Object.keys(groups), zero = [0, 0, 0];
   const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * k * (k * (6 * k - 15) + 10), num = (A, B, p, k) => lerp(A[p] ?? 0, B[p] ?? 0, k);
-  const cur = { az: 330, el: 33, t: new THREE.Vector3(0, 46, 0), w: 640, h: 440 }, ta = new THREE.Vector3(), tb = new THREE.Vector3(), pawnZ = { v: 125 };
+  const cur = { flip: 0, az: -30, el: 33, t: new THREE.Vector3(0, 46, 0), w: 640, h: 440 }, ta = new THREE.Vector3(), tb = new THREE.Vector3(), pawnZ = { v: 125 };
   let drag = 0, progress = 0, active = -1, visible = false, wide = false, W = 1, H = 1, onScreen = true;
 
   const resize = () => { W = stage.clientWidth; H = stage.clientHeight; wide = W >= 900 && !centred; renderer.setSize(W, H, false); camera.aspect = W / H;
@@ -240,25 +251,30 @@ async function start() {
   let last = performance.now(), snap = true;
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now;
-    const i = Math.min(STATES.length - 2, Math.floor(progress)), k = ease(progress - i), A = STATES[i], B = STATES[i + 1], f = snap ? 1 : 1 - Math.exp(-dt * 7); snap = false;
+    const i = Math.min(STATES.length - 2, Math.floor(progress)), k = ease(progress - i), A = STATES[i], B = STATES[i + 1], windows = Object.entries(B.when ?? {}), f = snap ? 1 : 1 - Math.exp(-dt * 7); snap = false;
     const lay = num(A, B, 'lay', k), dim = num(A, B, 'dim', k), wave = num(A, B, 'wave', k), play = num(A, B, 'play', k), drive = num(A, B, 'drive', k), boom = num(A, B, 'pawn', k);
+    const at = (n) => { const w = windows.find(([key]) => n.startsWith(key))?.[1]; return w ? ease(Math.min(1, Math.max(0, (progress - i - w[0]) / (w[1] - w[0])))) : k; };
+    cur.flip = lerp(cur.flip, lerp(A.flip ?? 0, B.flip ?? 0, at('flip')), f);
+    const turn = cur.flip * Math.PI, cos = Math.cos(turn), sin = Math.sin(turn);
     for (const n of names) {
-      const g = groups[n], a = A.move?.[n] ?? zero, b = B.move?.[n] ?? zero;
-      g.position.lerp(ta.fromArray(a).lerp(tb.fromArray(b), k), f);
-      const op = lerp(A.hide?.includes(n) ? 0 : 1, B.hide?.includes(n) ? 0 : 1, k);
+      const g = groups[n], off = g.userData.off ??= new THREE.Vector3(), kn = at(n), own = n in LAY || n === 'A1parts' ? 'tA1' : G4.includes(n) ? 't' + n.slice(1) : n;
+      const a0 = A.move?.[own] ?? zero, b0 = B.move?.[own] ?? zero, a = A.move?.[n] ?? a0, b = B.move?.[n] ?? b0, ko = at(own);     // layers, parts and lights ride on their tile; only their distance from it has its own timing
+      ta.fromArray(a0).lerp(tb.fromArray(b0), ko); for (const c of [0, 1, 2]) ta.setComponent(c, ta.getComponent(c) + lerp(a[c] - a0[c], b[c] - b0[c], own === n ? 0 : G4.includes(n) ? ko : kn));
+      off.lerp(ta, f); g.position.copy(off);
+      if (HUB[n]) { const [x, y] = HUB[n]; g.rotation.z = turn; g.position.x += x - (x * cos - y * sin); g.position.y += y - (x * sin + y * cos); }
+      const was = !A.hide?.includes(n), will = !B.hide?.includes(n), op = was === will ? +was : will ? ease(Math.min(1, kn / 0.4)) : 1 - ease(Math.max(0, kn - 0.6) / 0.4); g.userData.op = op;     // fades happen at the far end of the move
       g.visible = op > 0.02;
-      if (n[0] === 'g' && n.length === 3) continue;
-      for (const m of g.children) { const mat = m.material, clear = mat.userData.clear || op < 0.99; mat.opacity = (mat.userData.base ?? 1) * op; if (mat.transparent !== clear) { mat.transparent = clear; mat.needsUpdate = true; } }
+      if (n[0] === 'g' && n.length === 3) { g.visible = play + wave + drive > 0.01; continue; }
+      for (const m of g.children) { const mat = m.material, clear = mat.userData.clear || op < 0.99; mat.opacity = (mat.userData.base ?? 1) * op * (n.endsWith('_mask') ? 1.2 - 0.2 * lay : 1); if (mat.transparent !== clear) { mat.transparent = clear; mat.needsUpdate = true; } }
     }
-    // The controller tile splits into its layers; its parts only matter when the underside can be seen.
-    const apart = Math.abs(groups.ltop_silk.position.y) > 0.6;
+    // The controller tile splits into its layers.
+    const apart = Math.abs(groups.ltop_silk.userData.off.y - groups.tA1.userData.off.y) > 0.6;
     for (const n of Object.keys(LAY)) groups[n].visible &&= apart;
     for (const m of groups.tA1.children) if (m.userData.whole) m.visible = !apart;
-    groups.A1parts.visible &&= progress > 4.05 && progress < 6.95;
     // Robot pawn: rolls from e2 to e4, waits, rolls back; at the exploded step it comes apart.
     const cyc = (now / 1000) % 9, roll = cyc < 3 ? ease(cyc / 3) : cyc < 4.5 ? 1 : cyc < 7.5 ? 1 - ease((cyc - 4.5) / 3) : 0;
     pawnZ.v = lerp(pawnZ.v, lerp(75, 125 - 100 * roll, drive), f);
-    for (const n of PAWNS) { const [dx, dy] = PAWN[n], g = groups[n]; g.position.set(25 + dx * boom, 53.6 + dy * boom * 0.86, pawnZ.v); g.position.y += boom * 12; }
+    for (const n of PAWNS) { const [dx, dy] = PAWN[n], g = groups[n]; g.position.set(25 + dx * boom, 53.6 + dy * boom * 0.86, pawnZ.v); g.position.y += boom * 12 + (1 - g.userData.op) * 60; }
     // Pieces hop to their squares; taken ones shrink away.
     for (const q of men) { if (q.t < 1) q.t = Math.min(1, q.t + dt / 0.55); const e = ease(q.t); q.out = lerp(q.out, q.p.alive ? 0 : 1, 1 - Math.exp(-dt * 9));
       q.m.position.set(lerp(q.from.x, q.to[0], e), 53.7 + Math.sin(e * Math.PI) * (q.t < 1 ? 26 : 0), lerp(q.from.z, q.to[1], e)); q.m.scale.setScalar(Math.max(0.001, 1 - q.out)); q.m.visible = q.out < 0.97; }
@@ -274,7 +290,7 @@ async function start() {
     for (const g of Object.values(glow)) g.geometry.attributes.glow.needsUpdate = true;
     glowMat.uniforms.gain.value = 0.95 + dim * 2;
     for (const m of rings) { m.emissive.setHSL((s * 0.05) % 1, 1, 0.5); m.emissiveIntensity = 0.1 + 0.55 * Math.max(0, 1 - Math.abs(progress - 4)); }
-    scene.environmentIntensity = lerp(0.5, 0.05, dim); key.intensity = lerp(2, 0.1, dim); rim.intensity = lerp(1.1, 0.1, dim) * (1 - 0.8 * drive); head.intensity = lerp(0.4, 0.04, dim) + 2.4 * Math.max(0, 1 - Math.abs(progress - 6)) ;
+    scene.environmentIntensity = lerp(0.5, 0.05, dim); key.intensity = lerp(2, 0.1, dim); rim.intensity = lerp(1.1, 0.1, dim) * (1 - 0.8 * drive); head.intensity = lerp(0.4, 0.04, dim) + 0.8 * Math.max(0, 1 - Math.abs(progress - 5));
     key.castShadow = !small && groups.men.visible || drive > 0.05 && boom < 0.5;
 
     const cf = centred ? 1 : f;
@@ -296,10 +312,10 @@ async function start() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href="#take-it-apart"], a[href^="#cb-step-"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const step = a.hash === '#take-it-apart' ? steps[0] : document.querySelector(a.hash); if (!step) return;
-    e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); if (!a.closest('.cb-rail')) dots[steps.indexOf(step)]?.focus({ preventScroll: true });
+    e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); if (!a.closest('.cb-rail')) { const dot = dots[steps.indexOf(step)]; (dot?.offsetParent ? dot : step).focus({ preventScroll: true }); }
   });
-  root.classList.add('cb-live'); root.dataset.ready = '1'; measure();
-  window.__cb = { renderer, game, info: () => ({ progress, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }) };
+  steps.forEach((el) => { el.tabIndex = -1; }); root.classList.add('cb-live'); root.dataset.ready = '1'; measure();
+  window.__cb = { renderer, game, snap: () => { snap = true; }, info: () => ({ progress, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }) };
   requestAnimationFrame(frame);
 }
 
