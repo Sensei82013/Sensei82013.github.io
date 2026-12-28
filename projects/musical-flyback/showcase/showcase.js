@@ -123,7 +123,7 @@ async function start() {
   addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(root);
 
-  stage.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; stage.setPointerCapture(e.pointerId); stage.dataset.drag = e.clientX; });
+  stage.addEventListener('pointerdown', (e) => { if (e.target.closest('a, button')) return; stage.setPointerCapture(e.pointerId); stage.dataset.drag = e.clientX; });
   stage.addEventListener('pointermove', (e) => { if (stage.dataset.drag === undefined) return; drag += (e.clientX - stage.dataset.drag) * 0.35; stage.dataset.drag = e.clientX; });
   for (const ev of ['pointerup', 'pointercancel']) stage.addEventListener(ev, () => delete stage.dataset.drag);
 
@@ -164,6 +164,12 @@ async function start() {
     ticking = false;
     if (visible) requestAnimationFrame(frame);
   }
+  // In-page links to the exploded view land with the step's card and model centred.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href="#take-it-apart"], a[href^="#mf-step-"]'); if (!a) return;
+    const step = a.hash === '#take-it-apart' ? steps[0] : document.querySelector(a.hash); if (!step) return;
+    e.preventDefault(); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); history.replaceState(null, '', a.hash);
+  });
   root.classList.add('mf-live');
   root.dataset.ready = '1';
   window.__mf = { set: (p) => { progress = p; }, renderer };
