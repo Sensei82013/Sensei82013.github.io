@@ -296,7 +296,7 @@ async function start() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href="#take-it-apart"], a[href^="#cb-step-"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const step = a.hash === '#take-it-apart' ? steps[0] : document.querySelector(a.hash); if (!step) return;
-    e.preventDefault(); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); if (!a.closest('.cb-rail')) dots[steps.indexOf(step)]?.focus({ preventScroll: true }); history.replaceState(null, '', a.hash);
+    e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); if (!a.closest('.cb-rail')) dots[steps.indexOf(step)]?.focus({ preventScroll: true });
   });
   root.classList.add('cb-live'); root.dataset.ready = '1'; measure();
   window.__cb = { renderer, game, info: () => ({ progress, tris: renderer.info.render.triangles, calls: renderer.info.render.calls }) };
