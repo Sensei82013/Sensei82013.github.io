@@ -168,7 +168,7 @@ async function start() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href="#take-it-apart"], a[href^="#mf-step-"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const step = a.hash === '#take-it-apart' ? steps[0] : document.querySelector(a.hash); if (!step) return;
-    e.preventDefault(); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); history.replaceState(null, '', a.hash);
+    e.preventDefault(); step.scrollIntoView({ block: innerWidth < 900 ? 'end' : 'center' }); step.tabIndex = -1; step.focus({ preventScroll: true }); history.replaceState(null, '', a.hash);
   });
   root.classList.add('mf-live');
   root.dataset.ready = '1';
