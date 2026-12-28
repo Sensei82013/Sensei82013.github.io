@@ -215,8 +215,8 @@
     if (length < 0.5) return;
     const ux = dx / length, uy = dy / length, previous = segments.at(-1);
     // A right-angle turn gets a short chamfer, like a mitred trace corner,
-    // unless a via was just dropped on that corner.
-    if (previous && routed > 0 && Math.abs(previous.ux * ux + previous.uy * uy) < 0.25) {
+    // unless a via was just dropped on that corner or the trace restarted.
+    if (previous && previous.x2 === last.x && previous.y2 === last.y && routed > 0 && Math.abs(previous.ux * ux + previous.uy * uy) < 0.25) {
       const cut = Math.min(CHAMFER, previous.length * 0.45, length * 0.45);
       previous.x2 -= previous.ux * cut;
       previous.y2 -= previous.uy * cut;
