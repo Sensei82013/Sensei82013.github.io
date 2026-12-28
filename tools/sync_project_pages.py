@@ -146,7 +146,16 @@ def convert(body, cfg, repo_dir, branch, page_dir):
         if re.match(r'^[a-z]+:', src):
             return f'<a href="{html.escape(src)}"><img src="{html.escape(src)}" alt="{alt}" {keep} loading="lazy" decoding="async"></a>'
         rel = urllib.parse.unquote(src.split('#')[0].split('?')[0])
-        got = copy_image(repo_dir, rel, img_dir, page_dir)
+        swap = cfg.get('image_overrides', {}).get(rel)
+        if swap:
+            # Site-side picture Tobi asked for in place of the repo's (e.g. the blue board renders).
+            w = h = None
+            if Image is not None:
+                with Image.open(os.path.join(SITE, swap)) as im:
+                    w, h = im.size
+            got = (os.path.relpath(os.path.join(SITE, swap), page_dir).replace(os.sep, '/'), w, h)
+        else:
+            got = copy_image(repo_dir, rel, img_dir, page_dir)
         if not got:
             return ''
         href, w, h = got
@@ -244,7 +253,7 @@ def build(cfg, repos_dir, state, force):
     extra = '\n  <link rel="stylesheet" href="../repo-page.css" data-repo-sync>'
     if 'class="mermaid"' in body:
         extra += ('\n  <script type="module" data-repo-sync>import mermaid from "' + MERMAID + '";'
-                  ' mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });</script>')
+                  ' mermaid.initialize({ startOnLoad: true, theme: "' + cfg.get('mermaid_theme', 'neutral') + '", securityLevel: "strict" });</script>')
     head = head.replace('\n</head>', extra + '\n</head>', 1)
 
     if cfg.get('extra_top') and cfg.get('extra_top_until') and cfg['extra_top_until'] in body:
@@ -255,17 +264,23 @@ def build(cfg, repos_dir, state, force):
         body = open(os.path.join(SITE, cfg['extra_top']), encoding='utf-8').read().strip() + '\n' + body
     date = git(repo_dir, 'log', '-1', '--format=%cs')
     full = cfg['repo']
+    # Site-only showcase Tobi asked for (full-width, above the README), kept across syncs.
+    showcase = open(os.path.join(SITE, cfg['showcase']), encoding='utf-8').read().rstrip() if cfg.get('showcase') else ''
+    opening = (f'<main id="main" class="repo-page has-showcase">\n{showcase}\n    <div class="wrap project repo-notes">'
+               if showcase else '<main id="main" class="wrap project repo-page">')
+    closing = '\n    </div>' if showcase else ''
+    h = 'h2' if showcase else 'h1'    # the showcase carries the page's h1
     heading = (f'''
-  <main id="main" class="wrap project repo-page">
+  {opening}
     <div class="page-heading">
       <a class="breadcrumb" href="../../">← All projects</a>
-      <h1>{title or html.escape(cfg['title'])}</h1>
+      <{h}>{title or html.escape(cfg['title'])}</{h}>
       <div class="actions"><a class="button primary" href="https://github.com/{full}">View GitHub repository <span aria-hidden="true">↗</span></a></div>
       <p class="repo-source">From the <a href="https://github.com/{full}#readme">{full.split('/')[1]} README</a>, commit <a href="https://github.com/{full}/commit/{sha}"><code>{sha[:7]}</code></a> ({date}).</p>
     </div>
     <article class="content markdown-body">
 {body}
-    </article>
+    </article>{closing}
   </main>''')
     with open(page, 'w', encoding='utf-8') as f:
         f.write(head.rstrip() + heading + tail)
