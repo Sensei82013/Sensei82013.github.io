@@ -148,7 +148,7 @@
   .mf-rail { right: .6rem; }
   .mf-spec div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mf-dark .markdown-body pre.mermaid { justify-content: flex-start; overflow-x: auto; }
-  .mf-dark .markdown-body pre.mermaid svg { flex: none; width: 44rem; max-width: none !important; }
+  .mf-dark .markdown-body pre.mermaid svg { flex: none; width: auto; height: 14rem; max-width: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mf-hero-art img, .mf-bolt path { animation: none; }

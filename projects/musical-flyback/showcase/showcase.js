@@ -113,7 +113,7 @@ async function start() {
 
   const resize = () => { W = stage.clientWidth; H = stage.clientHeight; wide = W >= 900 && !centred;
     renderer.setSize(W, H, false); camera.aspect = W / H;
-    if (wide) camera.setViewOffset(W, H, -W * 0.15, -H * 0.05, W, H); else if (!centred) camera.setViewOffset(W, H, 0, H * 0.1, W, H);
+    if (wide) camera.setViewOffset(W, H, -W * 0.15, -H * 0.05, W, H); else if (!centred) camera.setViewOffset(W, H, 0, H * 0.06, W, H);
     camera.updateProjectionMatrix(); };
   new ResizeObserver(resize).observe(stage); resize();
 
@@ -147,7 +147,7 @@ async function start() {
     cur.lit = lerp(cur.lit, lerp(A.lit ?? 0, B.lit ?? 0, k), f);
     if (stage.dataset.drag === undefined) drag *= Math.exp(-dt * 0.6);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const span = wide ? 0.56 : 0.9, tall = wide ? 0.74 : centred ? 0.86 : 0.56;
+    const span = wide ? 0.56 : 0.9, tall = wide ? 0.74 : centred ? 0.86 : 0.42;
     const dist = Math.max(cur.h / tall / 2 / tan, cur.w / span / 2 / (tan * camera.aspect));
     const az = THREE.MathUtils.degToRad(cur.az + drag + Math.sin(now / 3800) * 5), el = THREE.MathUtils.degToRad(cur.el);
     camera.position.set(cur.t.x + dist * Math.cos(el) * Math.sin(az), cur.t.y + dist * Math.sin(el), cur.t.z + dist * Math.cos(el) * Math.cos(az));
