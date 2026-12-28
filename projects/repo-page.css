@@ -56,6 +56,8 @@
 .markdown-body th { background: var(--paper, #f6f6f6); font-weight: 600; }
 .markdown-body thead tr:not(:has(th:not(:empty))) { display: none; }
 .markdown-body td img { max-height: 28rem; }
+/* The height cap needs a free width, or the image is squashed. */
+.markdown-body td img:not([width$="%"]) { width: auto; }
 
 @media (max-width: 650px) {
   .markdown-body table { font-size: .86rem; }
