@@ -284,5 +284,9 @@
     vias = vias.slice(-MAX_VIAS);
     if (!running) { running = true; requestAnimationFrame(draw); }
   }, { passive: true });
+  // Pointer moves inside an embed or outside the window are not reported, so
+  // the next trace starts fresh instead of jumping across the gap.
+  document.addEventListener('mouseover', (event) => { if (event.target.tagName === 'IFRAME') last = null; }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { last = null; }, { passive: true });
   window.addEventListener('scroll', () => { scrollBoost = 9; }, { passive: true });
 })();
