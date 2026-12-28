@@ -147,3 +147,141 @@
     history.pushState({ lightbox: true }, '');
   });
 })();
+
+// PCB-routing cursor trail: the pointer's path is snapped to a grid and drawn
+// as 45/90 degree traces that swap layers at a via, then fade. Each project
+// page routes in its own colour; `ink` pages route in whichever of black or
+// white contrasts with the surface under the pointer.
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // [top layer, bottom layer] for light surfaces, then for dark surfaces.
+  const themes = {
+    'musical-flyback': [['#7c4dff', '#5b2fd6'], ['#b79bff', '#8257ff']],
+    'tesla-coil': [['#e0262d', '#a3151b'], ['#ff5a5f', '#e0262d']],
+    'filament-extruder': [['#e0262d', '#a3151b'], ['#ff5a5f', '#e0262d']],
+    'pet-bottle-recycler': [['#00857c', '#00635d'], ['#4fd1c5', '#1fa59a']],
+    'reflow-oven': [['#f07a1a', '#c2540a'], ['#ffa24d', '#f07a1a']],
+    per: [['#b8912f', '#8e6f3e'], ['#e3c877', '#cfb991']],
+    cap: [['#2e9e4f', '#1d7a39'], ['#6fdc8c', '#2e9e4f']],
+    chess: 'ink',
+  };
+  const ink = [['#000', '#555'], ['#fff', '#aaa']];
+  const slug = location.pathname.match(/\/projects\/([^/]+)/)?.[1];
+  const theme = themes[slug] || [['#d99a00', '#b07c00'], ['#ffd966', '#f1cb60']];
+  const palette = theme === 'ink' ? ink : theme;
+
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:70';
+  document.body.append(canvas);
+  const context = canvas.getContext('2d');
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const GRID = 24, HOLD = 70, FADE = 900, CHAMFER = 9, VIA_EVERY = 240, MAX_SEGMENTS = 40, MAX_VIAS = 7;
+  let segments = [], vias = [], last = null, layer = 0, routed = 0, scrollBoost = 0, dark = false, running = false;
+  const snap = (value) => Math.round(value / GRID) * GRID;
+
+  // True when the first opaque background behind the pointer is dark.
+  const overDark = (x, y) => {
+    for (let node = document.elementFromPoint(x, y); node; node = node.parentElement) {
+      const [r, g, b, a = 1] = getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number) || [];
+      if (a > 0.5) return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+    }
+    return false;
+  };
+  const addSegment = (x1, y1, x2, y2, born) => {
+    const dx = x2 - x1, dy = y2 - y1, length = Math.hypot(dx, dy);
+    if (length < 0.5) return;
+    segments.push({ x1, y1, x2, y2, born, dark, layer, ux: dx / length, uy: dy / length, length });
+    routed += length;
+    if (routed >= VIA_EVERY) {
+      routed = 0;
+      vias.push({ x: x2, y: y2, born, dark });
+      layer = 1 - layer;
+    }
+  };
+  const routeTo = (x, y, now) => {
+    const dx = x - last.x, dy = y - last.y, length = Math.hypot(dx, dy);
+    if (length < 0.5) return;
+    const ux = dx / length, uy = dy / length, previous = segments.at(-1);
+    // A right-angle turn gets a short chamfer, like a mitred trace corner.
+    if (previous && Math.abs(previous.ux * ux + previous.uy * uy) < 0.25) {
+      const cut = Math.min(CHAMFER, previous.length * 0.45, length * 0.45);
+      previous.x2 -= previous.ux * cut;
+      previous.y2 -= previous.uy * cut;
+      previous.length -= cut;
+      const cx = last.x + ux * cut, cy = last.y + uy * cut;
+      addSegment(previous.x2, previous.y2, cx, cy, now);
+      addSegment(cx, cy, x, y, now);
+    } else addSegment(last.x, last.y, x, y, now);
+    last = { x, y };
+  };
+  const strength = (born, now) => {
+    const age = (now - born) * (1 + scrollBoost);
+    return age < HOLD ? 1 : 1 - (age - HOLD) / FADE;
+  };
+  const line = (segment, alpha, width) => {
+    context.globalAlpha = alpha;
+    context.lineWidth = width;
+    context.beginPath();
+    context.moveTo(segment.x1, segment.y1);
+    context.lineTo(segment.x2, segment.y2);
+    context.stroke();
+  };
+  const draw = () => {
+    const now = performance.now();
+    scrollBoost = Math.max(0, scrollBoost - 0.2);
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    segments = segments.filter((segment) => {
+      const alpha = strength(segment.born, now);
+      if (alpha <= 0) return false;
+      context.strokeStyle = palette[+segment.dark][segment.layer];
+      line(segment, alpha * 0.1, 5.5);
+      line(segment, alpha * 0.5, 2);
+      return true;
+    });
+    vias = vias.filter((via) => {
+      const alpha = strength(via.born, now);
+      if (alpha <= 0) return false;
+      context.globalAlpha = alpha * 0.7;
+      context.fillStyle = via.dark ? '#08080b' : '#fff';
+      context.strokeStyle = palette[+via.dark][0];
+      context.lineWidth = 1.6;
+      context.beginPath();
+      context.arc(via.x, via.y, 4.2, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+      return true;
+    });
+    context.globalAlpha = 1;
+    running = segments.length > 0 || vias.length > 0;
+    if (running) requestAnimationFrame(draw);
+  };
+  document.addEventListener('mousemove', (event) => {
+    const x = snap(event.clientX), y = snap(event.clientY);
+    if (!last) { last = { x, y }; return; }
+    if (x === last.x && y === last.y) return;
+    const now = performance.now();
+    dark = overDark(event.clientX, event.clientY);
+    // Route the diagonal part first, then the remaining straight run.
+    const dx = x - last.x, dy = y - last.y, diagonal = Math.min(Math.abs(dx), Math.abs(dy));
+    if (diagonal > 0) routeTo(last.x + Math.sign(dx) * diagonal, last.y + Math.sign(dy) * diagonal, now);
+    routeTo(x, y, now);
+    segments = segments.slice(-MAX_SEGMENTS);
+    vias = vias.slice(-MAX_VIAS);
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  }, { passive: true });
+  window.addEventListener('scroll', () => { scrollBoost = 9; }, { passive: true });
+})();
