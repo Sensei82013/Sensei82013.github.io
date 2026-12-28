@@ -21,6 +21,7 @@ The rendered README comes from `gh api repos/OWNER/REPO/readme` (GitHub's own
 HTML), so `gh` must be able to read the repos.
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -242,6 +243,15 @@ def build(cfg, repos_dir, state, force):
     head = re.sub(r'\n\s*<link[^>]*data-repo-sync[^>]*>', '', head)
     # Clean up text an earlier version of this script could leave after a script tag.
     head = re.sub(r'(?<=</script>)(?:import mermaid from [^\n]*?</script>)+', '', head)
+    # Version the page's own stylesheet and scripts by content, so a browser holding an old copy
+    # (GitHub Pages lets it keep one for 10 minutes) never pairs it with new HTML.
+    def stamp(m):
+        path = os.path.join(page_dir, m.group(2))
+        if not os.path.isfile(path):
+            return m.group(0)
+        with open(path, 'rb') as f:
+            return f'{m.group(1)}./{m.group(2)}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"'
+    head = re.sub(r'((?:href|src)=")\./([^"?]+\.(?:css|js))(?:\?v=\w+)?"', stamp, head)
     rendered = readme_html(cfg['repo'])
 
     # Rebuild images from scratch so files the README dropped go away.
