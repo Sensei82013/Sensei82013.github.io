@@ -47,7 +47,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Chess</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Chess">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/eb1b9143aa6c9e21b9d9c4c8dd01188186d29cde"><code>eb1b914</code></a> (2026-12-26).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Chess#readme">Chess README</a>, commit <a href="https://github.com/Sensei82013/Chess/commit/9a35ba7b174a6893dc84dc7a021da1148f0350f7"><code>9a35ba7</code></a> (2026-12-27).</p>
     </div>
     <article class="content markdown-body">
 <p>A smart chessboard that knows where every piece is. The board is four black PCB tiles that butt
@@ -133,6 +133,12 @@ in a lightsaber-hilt style (<a href="https://github.com/Sensei82013/Chess/blob/m
 </tbody>
 </table></div>
 <p><a class="repo-image" href="repo/chess-board-pcbs-product-lineup-lineup.webp"><img src="repo/chess-board-pcbs-product-lineup-lineup.webp" alt="Piece PCBA lineup" width="2000" height="404" loading="lazy" decoding="async"></a></p>
+<h2 id="self-moving-pieces-in-development">Self-moving pieces (in development)</h2>
+<p>The next version of the pieces drives itself: two tiny stepper motors and wheels hidden in each base,
+charged by the same coils that read the pieces, with no battery to replace. The first pawn is
+designed but not built yet.</p>
+<p>The drive layout follows <strong><a href="https://github.com/DDeGonge/MiniBot">MiniBot</a></strong>, an open-source project by
+DDeGonge: see <a href="#credits">Credits</a>.</p>
 <h2 id="the-electronics">The electronics</h2>
 <p>The four tiles make up the 448 × 448 mm board. On the playing side, A5-D8 and E5-H8 sit above A1-D4 and E1-H4; the underside views are flipped left to right. These are KiCad renders, so they show the component models that exist, not a full assembly. Select an image for full resolution.</p>
 <p><a href="https://github.com/Sensei82013/Chess/blob/main/docs/renders/board-top.webp"><a class="repo-image" href="repo/docs-renders-board-top-preview.webp"><img src="repo/docs-renders-board-top-preview.webp" alt="Playing side of the assembled four-tile chess PCB, with ranks and NFC coils" width="1200" height="1200" loading="lazy" decoding="async"></a></a>
@@ -332,6 +338,15 @@ for the speaker.</li>
 </tr>
 </tbody>
 </table></div>
+<h2 id="credits">Credits</h2>
+<p>This project builds on other people's open work:</p>
+<ul>
+<li><strong><a href="https://github.com/DDeGonge/MiniBot">MiniBot</a></strong> by DDeGonge (MIT licence, © 2025 DDeGonge): 34
+small robots that play chess on an 8 × 8 board. The self-moving pieces take their drive layout from it: two
+PM08-2 stepper motors back to back, with the wheels on the motor shafts. None of its code or design files
+are copied here.</li>
+<li><strong><a href="https://github.com/googlefonts/RobotoMono">Roboto Mono</a></strong> (SIL Open Font License): the lettering on the board.</li>
+</ul>
 <h2 id="say-hi">Say hi</h2>
 <p>This board is my try at making the electronics the art itself: the black and white tiles are the circuit, and every piece is a real power component. If you make things where the engineering and the look are the same job, or you just have a thought about the pieces, I'd love to hear it. Leave a comment in <a href="https://github.com/Sensei82013/Chess/issues">Issues</a> or find me on <a href="https://www.linkedin.com/in/tobi-spitz-58b64a1b7/">LinkedIn</a>.</p>
     </article>
