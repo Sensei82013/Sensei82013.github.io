@@ -1,11 +1,27 @@
 {
-  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand. A page can keep site-only content that isn't in its repo through \"extra_top\", an HTML file inserted above the README, only where Tobi asked for it. \"extra_top_until\" names text (here the demo video id) whose appearance in the README means the README now has that content, so the extra is dropped. \"showcase\" names a site-only HTML file shown full-width above the README (the Musical Flyback exploded view, which Tobi asked for); \"image_overrides\" swaps a README picture for a site-side one (the blue board renders); \"mermaid_theme\" sets the diagram theme.",
+  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand. A page can keep site-only content that isn't in its repo through \"extra_top\", an HTML file inserted above the README, only where Tobi asked for it. \"extra_top_until\" names text (here the demo video id) whose appearance in the README means the README now has that content, so the extra is dropped. \"showcase\" names a site-only HTML file shown full-width above the README (the Musical Flyback and Chess exploded views, which Tobi asked for); \"image_overrides\" swaps a README picture for a site-side one (the blue board renders; the chess CAD pictures with their white background cut out); \"mermaid_theme\" sets the diagram theme.",
   "pages": [
     {
       "slug": "chess",
       "repo": "Sensei82013/Chess",
       "clone": "chess",
-      "title": "Chess"
+      "title": "Chess",
+      "showcase": "tools/extras/chess-showcase.html",
+      "mermaid_theme": "dark",
+      "image_overrides": {
+        "Chess Board/CAD/Board/preview-iso.png": "projects/chess/showcase/img/base-iso.webp",
+        "Chess Board/CAD/Board/preview-open.png": "projects/chess/showcase/img/base-open.webp",
+        "Chess Board/CAD/Board/preview-pieces.png": "projects/chess/showcase/img/base-pieces.webp",
+        "Chess Board/CAD/Board/preview-finger-opening.png": "projects/chess/showcase/img/base-finger-opening.webp",
+        "Chess Board/CAD/Board/preview-centre-post-pcb.png": "projects/chess/showcase/img/base-centre-post-pcb.webp",
+        "Chess Board/CAD/Board/preview-ring-slits-pcb.png": "projects/chess/showcase/img/base-ring-slits-pcb.webp",
+        "Chess Board/CAD/Board/preview-link-guide.png": "projects/chess/showcase/img/base-link-guide.webp",
+        "Chess Board/CAD/Board/preview-magnet-fixture.png": "projects/chess/showcase/img/base-magnet-fixture.webp",
+        "Chess Board/CAD/Pieces/Pawn/preview-cutaway.png": "projects/chess/showcase/img/pawn-cutaway.webp",
+        "Chess Board/CAD/Pieces/Pawn/preview-exploded.png": "projects/chess/showcase/img/pawn-exploded.webp",
+        "Chess Board/CAD/Pieces/Pawn/preview-on-board.png": "projects/chess/showcase/img/pawn-on-board.webp",
+        "Chess Board/CAD/Pieces/Pawn/preview-underside.png": "projects/chess/showcase/img/pawn-underside.webp"
+      }
     },
     {
       "slug": "musical-flyback",
