@@ -1,5 +1,5 @@
 {
-  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand. A page can keep site-only content that isn't in its repo through \"extra_top\", an HTML file inserted above the README, only where Tobi asked for it. \"extra_top_until\" names text (here the demo video id) whose appearance in the README means the README now has that content, so the extra is dropped.",
+  "note": "Project pages rebuilt from their repo README by tools/sync_project_pages.py. Pages not listed here (Tesla Coil, Filament Extruder, Purdue Electric Racing, Climate Action Plan) have no public repo and are edited by hand. A page can keep site-only content that isn't in its repo through \"extra_top\", an HTML file inserted above the README, only where Tobi asked for it. \"extra_top_until\" names text (here the demo video id) whose appearance in the README means the README now has that content, so the extra is dropped. \"showcase\" names a site-only HTML file shown full-width above the README (the Musical Flyback exploded view, which Tobi asked for); \"image_overrides\" swaps a README picture for a site-side one (the blue board renders); \"mermaid_theme\" sets the diagram theme.",
   "pages": [
     {
       "slug": "chess",
@@ -11,7 +11,14 @@
       "slug": "musical-flyback",
       "repo": "Sensei82013/Musical-Flyback",
       "clone": "musical-flyback",
-      "title": "Musical Flyback Transformer"
+      "title": "Musical Flyback Transformer",
+      "showcase": "tools/extras/musical-flyback-showcase.html",
+      "mermaid_theme": "dark",
+      "image_overrides": {
+        "docs/images/render-iso.png": "projects/musical-flyback/showcase/img/pcb-iso.webp",
+        "docs/images/render-top.png": "projects/musical-flyback/showcase/img/pcb-top.webp",
+        "docs/images/render-bottom.png": "projects/musical-flyback/showcase/img/pcb-bottom.webp"
+      }
     },
     {
       "slug": "reflow-oven",
