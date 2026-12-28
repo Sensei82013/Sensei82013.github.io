@@ -12,4 +12,6 @@ Needs KiCad 9 with `kicad-packages3d`, Python with `cadquery-ocp numpy pillow tr
 6. `python images.py` copies the repo's renders and the first schematic sheets to `showcase/img/`; `python app_shots.py` takes the web app pictures from `webapp/dist/chessboard.html`.
 7. The step stills (`showcase/img/step-N.webp`) are screenshots of the page opened with `?still` at 1200 × 900.
 
+The exploded view's order and timing are the `STATES` list in `showcase.js`. The controller tile's layers and parts ride on `tA1`, so moving or turning the tile takes them with it. KiCad's ESP32 and reader chip models have solids that share faces, which flicker; `LIFT` in `showcase.js` moves one of each pair out by up to 0.1 mm.
+
 The page shares the three.js copy in `projects/musical-flyback/showcase/vendor/`. The 8-bit pieces, icons and colours come from the Chess repo's `webapp/src/js/pixel.js` and `webapp/src/app.css`.
