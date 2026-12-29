@@ -1,174 +1,60 @@
-.home { width: min(88.3%, 1280px); }
-.home-section { position: relative; padding-block: 24px; margin-bottom: 18.5px; text-align: center; }
-.home-section:not(.home-cap)::after { content: ""; position: absolute; height: 1px; background: #aaa; bottom: -9.75px; left: 0; right: 0; }
-.home-copy { display: grid; justify-items: center; gap: 0; padding: 14px 8px; }
-.home h1, .home h2 { font: 500 48px/1.38 "Roboto Mono", Arial, sans-serif; font-variant-emoji: text; }
-.home-copy h1, .home-copy h2 { margin-bottom: 28px; }
-.home-copy p { line-height: 24px; }
-.home-copy p + p { margin-top: 16px; }
-.home-muted, .home-soon { color: #646464; }
-.home-soon { margin-top: 1.6rem; font-size: clamp(1.8rem, 3.35vw, 3rem); }
-.home-tesla, .home-chess, .home-reflow, .home-photography {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr);
-  align-items: start;
-  gap: 32.65px;
-}
-.home-tesla { padding-top: 16px; }
-.home-tesla img { --image-max-height: 533.8px; justify-self: end; }
-.home-tesla .button { margin-top: 0; }
-.home-tesla .home-copy p:has(.button) { margin-top: 5.5px; }
-.home-tesla .home-copy .home-soon { margin-top: 41.5px; }
-.home-flyback {
-  display: grid;
-  grid-template-columns: minmax(0, 402fr) minmax(0, 511fr) minmax(0, 293fr);
-  align-items: start;
-  gap: 32.65px;
-}
-.home-flyback h2 { font-size: 37.3333px; line-height: 1.5; margin: 0; }
-.home-flyback .home-copy { padding: 42.5px 0 0; }
-.home-flyback img { width: 100%; }
-.home figcaption { padding: 14px 8px; font-size: 16px; line-height: 24px; }
-.home-flyback .video iframe { min-height: 0; aspect-ratio: 510.7 / 275.2; }
-.home-flyback .video figcaption { margin-top: 0; }
-.video-fallback { color: inherit; text-decoration: none; }
-.video-fallback:hover, .video-fallback:focus-visible { text-decoration: underline; }
-.home-racing { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8.32fr); gap: 0 32.65px; text-align: left; }
-.racing-overview h2 { padding: 14px 8px; font-size: 48px; line-height: 1.5; }
-.racing-detail p { padding: 14px 8px; font-size: 16px; line-height: 24px; }
-.home-racing > p, .home-extruder > p, .home-flyback > p, .showcase-action { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-start; height: 112px; padding-top: 16px; }
-.home-racing > p { height: 124px; }
-.home-racing > p { margin-top: 24px; }
-.home-racing, .home-extruder, .home-reflow, .home-flyback { padding-bottom: 0; }
-.home-story { display: grid; gap: 1.4rem; }
-.home-story .home-copy { max-width: 68ch; margin-inline: auto; }
-.home-extruder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
-.home-extruder > .home-copy, .home-reflow > .home-copy { justify-items: start; text-align: left; }
-.home-extruder > .home-copy { grid-column: 4 / span 6; align-self: start; }
-.home-extruder > .home-copy > p { justify-self: stretch; text-align: center; }
-.home-extruder > img { grid-column: 10 / span 2; width: 186.5px; max-width: calc(100% + 2px); --image-max-height: 235.8px; justify-self: center; }
-.home-extruder > p { height: 114px; }
-.extruder-images { display: grid; grid-column: 1 / -1; grid-template-columns: 4fr 6.16fr; gap: 32.65px; align-items: start; width: min(100%, 1054px); margin: 48px auto 24px; }
-.home-reflow { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32.65px; }
-.home-reflow > img { grid-column: 2 / span 4; }
-.home-reflow > .home-copy { grid-column: 6 / -1; }
-.home-reflow .home-copy > p { margin-top: 127px; }
-.home-reflow .showcase-action { margin-top: 24px; }
-.home-reflow img, .home-photography img { --image-max-height: 391.5px; justify-self: center; }
-.home-chess { grid-template-columns: minmax(0, 6fr) minmax(0, 6.32fr); align-items: center; }
-.home-chess img { --image-max-height: 420px; justify-self: center; }
-.home-chess .home-copy p:has(.button) { margin-top: 28px; }
-.home .project-list { text-align: left; margin-inline: auto; }
-.home .project-list h2 { font-size: 24px; }
+/* Home: a living-room corner in 3D (room.js) beside a text column. Without .room-live
+   (no JavaScript, no WebGL) the same links show as a grid of cards. */
+.room { --room-bg: #e7e4de; background: var(--room-bg); }
+.room h1 { font: 600 30px/1.2 Montserrat, sans-serif; letter-spacing: -.01em; }
+.room-intro p { margin-top: 6px; max-width: 34ch; color: #5a5853; font-size: 20px; line-height: 1.35; }
+.room-side { width: min(100% - 3rem, 67rem); margin-inline: auto; padding-block: 40px 56px; }
+.room-card, .room-canvas { display: none; }
+.room-index { margin-top: 40px; }
+.room-index ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.room-index a, .room-more summary { display: block; color: var(--ink); text-decoration: none; cursor: pointer; }
+.room-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: #d9d4cc; margin-bottom: 10px; }
+.room-name { display: block; font: 600 20px/1.3 Montserrat, sans-serif; }
+.room-desc { display: block; margin-top: 2px; color: #5a5853; font-size: 15px; line-height: 1.45; }
+.room-index a:hover .room-name { text-decoration: underline; }
+.room-more { margin-top: 32px; padding-top: 20px; border-top: 1px solid #c9c4ba; }
+.room-more summary { list-style: none; }
+.room-more summary::-webkit-details-marker { display: none; }
+.room-more summary .room-name::after { content: "+"; float: right; font-weight: 400; }
+.room-more[open] summary .room-name::after { content: "–"; }
+.room-more ul { margin-top: 16px; }
 
-.home-muted { color: #999; }
-.home .home-soon { color: #b7b7b7; font: 400 48px/1.5 Montserrat, sans-serif; }
-.home .button { border: 0; border-radius: 4px; background: #ffd966; padding: 6px 16px; font: 400 16px/24px Montserrat, sans-serif; }
-.home .button:hover { background: #f1cb60; }
-.home .button:has(> span) { display: flex; align-items: center; justify-content: center; height: 51.5px; padding: 0; background: none; }
-.home .button > span { display: block; width: 100%; padding: 6px 12px; border-radius: 4px; background: #ffd966; }
-.home .button:hover > span { background: #f1cb60; }
-.home-tesla .button > span { padding: 5px 9.25px; border: 1px solid #000; background: #fff; }
-.home-tesla .button:hover > span { background: #f1f1f1; }
-.home-flyback figcaption { color: #b7b7b7; }
-.racing-detail p { color: #999; }
-.home-racing > p .button, .home-extruder > p .button, .home-flyback > p .button, .showcase-action .button { width: min(100% - 2px, 400px); }
-.home-racing > p .button { text-align: center; }
-@media (min-width: 651px) and (max-width: 1000px) {
-  .home-flyback { grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr); }
-  .home-flyback .home-copy { grid-column: 1 / -1; }
-}
-@media (max-width: 650px) {
-  .home { width: calc(90% + .5px); }
-  .home-section { margin-bottom: 59px; }
-  .home-section:not(.home-cap)::after { bottom: -30px; }
-  .home h1, .home h2 { font-size: 36px; }
-  .home-tesla, .home-chess, .home-extruder, .home-reflow, .home-photography, .home-flyback, .home-racing { grid-template-columns: minmax(0, 1fr); }
-  .home-chess { gap: 48px; }
-  .home-flyback { gap: 48px; }
-  .home-flyback h2 { font-size: 29.3333px; line-height: 1.5; }
-  .home-flyback .home-copy { padding: 42.5px 8px 26.5px; }
-  .racing-overview h2 { line-height: 1.5; }
-  .racing-detail { margin-top: 48px; }
-  .home .home-soon { font-size: 36px; }
-  .home-tesla .button > span { padding-inline: 3.25px; }
-  .home-tesla .home-copy .home-soon { margin-top: 40.4px; }
-  .extruder-images { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .home-tesla { gap: 48px; padding-top: 24px; }
-  .home-tesla img { --image-max-height: 466.7px; justify-self: center; }
-  .home-extruder > img, .home-extruder > .home-copy, .home-reflow > img, .home-reflow > .home-copy { grid-column: auto; }
-  .home-extruder > img { width: min(100%, 163px); margin-top: 66.5px; }
-  .home-reflow > .home-copy { margin-top: 48px; }
-  .home-reflow .home-copy > p { margin-top: 127px; }
-}
+.room-live { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); height: calc(100svh - 120px); min-height: 600px; max-height: 1100px; overflow: hidden; }
+.room-live .room-side { display: flex; flex-direction: column; width: auto; margin: 0; padding: 40px 0 28px 48px; min-height: 0; position: relative; z-index: 1; }
+.room-live .room-canvas { display: block; position: relative; min-width: 0; min-height: 0; opacity: 0; transition: opacity .6s ease; touch-action: pan-y; }
+.room-ready .room-canvas { opacity: 1; }
+.room-live .room-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.room-live .room-card { display: block; margin-top: 28px; min-height: 172px; opacity: 0; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease; }
+.room-has-card .room-card { opacity: 1; transform: none; }
+.room-card-kind { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8a867e; }
+.room-card-title { margin-top: 10px; font: 600 34px/1.12 Montserrat, sans-serif; letter-spacing: -.015em; }
+.room-card-text { margin-top: 10px; max-width: 34ch; color: #45433f; font-size: 16px; line-height: 1.5; }
+.room-card-open { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; padding: 6px 14px; border-radius: 4px; background: #ffd966; color: #1c1c1c; text-decoration: none; font-size: 15px; }
+.room-card-open:hover { background: #f1cb60; }
+.room-card-open[hidden] { display: none; }
+.room-live .room-index { margin-top: auto; padding: 16px 8px 4px 4px; margin-left: -4px; overflow-y: auto; scrollbar-width: thin; }
+.room-live .room-index ul { display: block; }
+.room-live .room-thumb, .room-live .room-index .room-desc { display: none; }
+.room-live .room-index a, .room-live .room-more summary { padding: 3px 0; }
+@media (max-height: 960px) and (min-width: 801px) { .room-live .room-name { font-size: 19px !important; } .room-live .room-card { margin-top: 20px; min-height: 150px; } .room-card-title { font-size: 30px; } }
+.room-live .room-name { font: 500 22px/1.3 Montserrat, sans-serif; color: #1c1c1c; transition: color .15s ease, transform .15s ease; }
+.room-live .room-index:hover .room-name, .room-has-card .room-index .room-name { color: #9b978f; }
+.room-live .room-index a:hover .room-name, .room-live .room-index .is-active .room-name, .room-live .room-index a:focus-visible .room-name { color: #1c1c1c; text-decoration: none; transform: translateX(6px); }
+.room-live .room-more { margin-top: 10px; padding-top: 10px; }
+.room-live .room-more ul { margin: 2px 0 0; padding-left: 14px; border-left: 2px solid #ffd966; }
+.room-live .room-more ul .room-name { font-size: 17px; }
+.room + .site-footer { margin-top: 0; }
 
-/* Shared Google Sites CAP media layout for Home and Projects. */
-.home-cap { border: 0; padding: 0; }
-.home-cap:last-child { margin-bottom: 0; }
-.cap-intro { padding: 38px 8px; }
-.cap-intro h2 { margin: 0 0 28px; font-family: "Roboto Mono", Arial; font-variant-emoji: normal; }
-/* The reference's subset font falls back to Arial for this glyph. */
-.cap-intro .cap-globe { font-family: Arial; }
-.cap-intro p { line-height: 24px; }
-.cap-row {
-  display: grid;
-  grid-template-columns: minmax(0, 510.7fr) minmax(0, 412.9fr) minmax(0, 293.4fr);
-  gap: 2.136%;
-  align-items: start;
-  padding-block: 24px;
+@media (max-width: 800px) {
+  .room-live { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; overflow: visible; }
+  .room-live .room-side { display: contents; }
+  .room-live .room-intro { order: 1; padding: 20px 20px 0; }
+  .room-live .room-intro p { font-size: 17px; }
+  .room-live .room-canvas { order: 2; height: min(110vw, 62svh); flex: none; }
+  .room-live .room-card { order: 3; margin: 0; padding: 0 20px; min-height: 0; display: none; }
+  .room-has-card .room-card { display: block; }
+  .room-card-title { font-size: 28px; }
+  .room-live .room-index { order: 4; margin: 0; padding: 20px 20px 36px; overflow: visible; }
+  .room-side { width: calc(100% - 2rem); }
 }
-.cap-team { width: 100%; height: auto; }
-.cap-copy {
-  display: grid;
-  gap: 16px;
-  padding: 24px 8px;
-  text-align: left;
-  color: #b7b7b7;
-  font: 400 16px/1.38 Montserrat, sans-serif;
-}
-.cap-document {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  aspect-ratio: 100 / 129;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #e0e0e0;
-  text-decoration: none;
-  color: #111;
-}
-.cap-document > img {
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-.cap-document-label {
-  display: flex;
-  flex: 0 0 48px;
-  align-items: center;
-  gap: 8px;
-  padding: 12px;
-  background: #f3f3f3;
-  text-align: left;
-  font: 400 16px/24px Arial, sans-serif;
-}
-.cap-document-label img { width: 24px; height: 24px; }
-.cap-actions { height: 112px; display: flex; justify-content: center; padding-top: 16.5px; }
-.cap-actions .button {
-  display: flex;
-  align-items: center;
-  width: min(100% - 2px, 400px);
-  height: 51px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: 400 16px/24px Montserrat, sans-serif;
-}
-.cap-actions .button span { width: 100%; padding: 6px; border-radius: 4px; background: #ffd966; }
-.cap-actions .button:hover span { background: #f1cb60; }
-@media (max-width: 650px) {
-  .cap-row { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .cap-document { width: min(100%, 256.5px); justify-self: center; }
-}
+@media (prefers-reduced-motion: reduce) { .room-live .room-canvas, .room-live .room-card, .room-live .room-name { transition: none; } }
