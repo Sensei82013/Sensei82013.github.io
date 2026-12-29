@@ -326,8 +326,8 @@ async function start() {
     renderer.setSize(w, h, false); camera.aspect = w / h;
     const v = THREE.MathUtils.degToRad(camera.fov) / 2, hfov = Math.atan(Math.tan(v) * camera.aspect);
     const tall = camera.aspect < 1.15; // phones: frame the sideboard wall, let the left wall run off
-    target.set(tall ? 2.75 : 2.5, tall ? 1.2 : 1.1, tall ? 0.8 : 1.05);
-    dist = Math.max(2.3 / Math.sin(v), (tall ? 2.6 : 3.2) / Math.sin(hfov));
+    target.set(tall ? 2.6 : 2.5, tall ? 1.2 : 1.1, tall ? 0.8 : 1.05);
+    dist = Math.max(2.3 / Math.sin(v), (tall ? 2.95 : 3.2) / Math.sin(hfov));
     camera.updateProjectionMatrix(); dirty = true;
   };
   new ResizeObserver(size).observe(stage); size();
