@@ -1,6 +1,6 @@
 # Chess showcase assets
 
-How `projects/chess/showcase/chess.glb`, the board textures and the pictures were made (2026-12-28, from Chess commit `6fb6b49`). Nothing here runs on the site; rerun it only when the boards, base or pawn change.
+How `projects/chess/showcase/chess.glb`, the board textures and the pictures were made (2026-12-28, from Chess commit `6fb6b49`). The four base quadrants, the A1–D4 tile mesh and the rim-notch detail preview were updated from Chess commit `eeb6f91ea804ea6ba4013f2fe680bc5155068e4e` (PR #44). Nothing here runs on the site; rerun it only when the boards, base or pawn change.
 
 Needs KiCad 9 with `kicad-packages3d`, Python with `cadquery-ocp numpy pillow trimesh scipy networkx rtree shapely mapbox_earcut cairosvg pypdfium2 playwright`, and Node for `@gltf-transform/cli`. The scripts expect the Chess repo at `~/repos/chess-src` and run from a scratch folder with `svg/` and `out/` in it.
 

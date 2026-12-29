@@ -95,7 +95,7 @@ async function start() {
   const layerMap = (name) => loader.loadAsync(at(`./${name}.webp`)).then((t) => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = small ? 4 : 8; return t; });
   const texNames = [...Object.keys(TILES).map((k) => 't' + k), 'pD', 'pC'].flatMap((k) => [`${k}-top`, `${k}-bot`]);
   const [gltf, menGltf, ...maps] = await Promise.all([
-    new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb?v=7670d7dc'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
+    new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb?v=242815b3'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(at('./men.glb?v=7f069c8c')),
     ...texNames.map(layerMap),
   ]);
