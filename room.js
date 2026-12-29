@@ -265,40 +265,75 @@ async function start() {
 
   // Tesla coil: the two cabinet bays face the viewer, as in the open-door build photo.
   const mahogany = timber('#573726');
-  const hex = (r, h, y) => cyl(r, r, h, mahogany, 0, y, 0, 6).rotateY(Math.PI / 6);
+  const hex = (r, h, y) => cyl(r, r, h, mahogany, 0, y, 0, 6);
   const tesla = group(4.72, 0, 0.9, hex(0.36, 0.045, 0.069), hex(0.345, 0.018, 0.092),
-    hex(0.322, 0.017, 0.30), hex(0.345, 0.016, 0.504), hex(0.36, 0.027, 0.525));
+    hex(0.345, 0.016, 0.504), hex(0.36, 0.027, 0.525),
+    box(0.384, 0.017, 0.32, oak, 0.074, 0.30, 0),
+    box(0.115, 0.017, 0.32, oak, -0.209, 0.30, 0));
   const battery = mat('#333337'), capBlue = mat('#335899', { roughness: 0.34 });
   for (const s of [-1, 1]) {
     const x = s * 0.105;
-    tesla.add(box(0.019, 0.405, 0.33, mahogany, s * 0.245, 0.30, 0),
+    // Four fixed faces of the hexagon; each open leaf pivots at a front corner.
+    const hinge = s * 0.276;
+    tesla.add(box(0.019, 0.395, 0.32, mahogany, hinge, 0.30, 0),
+      box(0.32, 0.395, 0.019, mahogany, hinge / 2, 0.30, -0.24).rotateY(s * Math.PI / 6),
       box(0.178, 0.145, 0.23, battery, x, 0.174, 0.084),
       box(0.132, 0.038, 0.005, black, x, 0.226, 0.20),
       box(0.158, 0.063, 0.009, dark, x, 0.17, 0.198),
       box(0.188, 0.024, 0.239, black, x, 0.252, 0.084),
       box(0.086, 0.014, 0.16, black, x, 0.271, 0.025),
-      box(0.035, 0.40, 0.028, mahogany, s * 0.244, 0.30, 0.162));
+      box(0.03, 0.395, 0.032, walnut, hinge - s * 0.006, 0.30, 0.15));
+    const panel = group(hinge, 0.30, 0.176,
+      box(0.312, 0.388, 0.018, walnut, s * 0.16, 0, -0.009),
+      box(0.034, 0.072, 0.005, dark, s * 0.16, 0.075, 0),
+      mesh(new THREE.TorusGeometry(0.032, 0.005, 8, 24), brass, s * 0.16, 0.054, -0.035));
+    panel.rotation.y = -s * 0.32;
     for (const side of [-1, 1]) {
+      panel.add(box(0.026, 0.388, 0.015, mahogany, s * (0.16 + side * 0.143), 0, -0.025),
+        box(0.26, 0.028, 0.015, mahogany, s * 0.16, side * 0.18, -0.025),
+        box(0.028, 0.046, 0.005, brass, s * 0.017, side * 0.136, 0.002),
+        cyl(0.004, 0.004, 0.006, brass, s * 0.017, side * 0.136, 0.005).rotateX(Math.PI / 2),
+        cyl(0.006, 0.006, 0.04, brass, s * 0.16, 0.075 + side * 0.015, -0.015).rotateX(Math.PI / 2));
       tesla.add(box(0.032, 0.023, 0.04, side > 0 ? red : alu, x + side * 0.06, 0.273, 0.11),
         cyl(0.012, 0.012, 0.012, alu, x + side * 0.06, 0.287, 0.11, 6),
-        box(0.028, 0.054, 0.008, brass, s * 0.244, 0.30 + side * 0.136, 0.18),
-        cyl(0.006, 0.006, 0.054, brass, s * 0.258, 0.30 + side * 0.136, 0.185),
-        cyl(0.004, 0.004, 0.007, dark, s * 0.244, 0.30 + side * 0.136, 0.184, 6).rotateX(Math.PI / 2),
+        box(0.025, 0.046, 0.008, brass, hinge - s * 0.013, 0.30 + side * 0.136, 0.168),
+        cyl(0.006, 0.006, 0.054, brass, hinge, 0.30 + side * 0.136, 0.176),
         box(0.018, 0.082, 0.012, battery, x + side * 0.061, 0.168, 0.20),
         box(0.032, 0.025, 0.015, alu, s * 0.186, 0.038, side * 0.17),
         cyl(0.027, 0.027, 0.024, black, s * 0.186, 0.027, side * 0.17, 18).rotateZ(Math.PI / 2));
     }
-    for (const [dx, y] of [[-0.046, 0.36], [0.046, 0.431]]) {
-      const cx = x + dx;
-      tesla.add(cyl(0.046, 0.046, 0.166, black, cx, y, 0.04).rotateX(Math.PI / 2),
-        cyl(0.044, 0.044, 0.005, capBlue, cx, y, 0.125).rotateX(Math.PI / 2),
-        cyl(0.011, 0.011, 0.022, alu, cx, y, 0.138, 6).rotateX(Math.PI / 2));
-      tesla.add(cable([[cx,y,0.15], [cx + 0.018,y + 0.01,0.17], [x,0.469,0.14], [x,0.5,-0.04]], 0.004, dx > 0 ? red : black));
+    tesla.add(batch(panel));
+    const bank = x * 0.83 + 0.072;
+    for (const [dx, y] of [[-0.042, 0.357], [0.042, 0.431]]) {
+      const cx = bank + dx;
+      tesla.add(box(0.03, y - 0.308, 0.16, black, cx, (y + 0.308) / 2, 0.04),
+        cyl(0.043, 0.043, 0.166, black, cx, y, 0.04).rotateX(Math.PI / 2),
+        cyl(0.041, 0.041, 0.005, capBlue, cx, y, 0.125).rotateX(Math.PI / 2),
+        cyl(0.011, 0.011, 0.022, brass, cx, y, 0.138, 6).rotateX(Math.PI / 2));
+      tesla.add(cable([[cx,y,0.15], [cx + 0.018,y + 0.01,0.17], [bank,0.469,0.14], [bank,0.5,-0.04]], 0.004, dx > 0 ? red : black));
     }
   }
-  for (let i = 0; i < 3; i++) {
-    const a = (i - 1) * Math.PI / 3;
-    tesla.add(box(0.318, 0.4, 0.018, mahogany, -Math.sin(a) * 0.275, 0.30, -Math.cos(a) * 0.275).rotateY(a));
+  // Angle grinder on the left, driving a vertical phenolic spark-gap wheel through the shelf slot.
+  const phenolic = mat('#923a1b', { roughness: 0.38 });
+  tesla.add(cyl(0.041, 0.034, 0.196, black, -0.207, 0.389, -0.023).rotateX(Math.PI / 2),
+    box(0.07, 0.045, 0.14, dark, -0.207, 0.331, 0.01),
+    cyl(0.046, 0.04, 0.068, alu, -0.207, 0.389, 0.094, 8).rotateZ(Math.PI / 2),
+    box(0.051, 0.045, 0.026, alu, -0.207, 0.389, 0.131),
+    cyl(0.012, 0.012, 0.012, black, -0.207, 0.389, 0.145).rotateX(Math.PI / 2),
+    cyl(0.028, 0.028, 0.018, alu, -0.165, 0.389, 0.094).rotateZ(Math.PI / 2),
+    cyl(0.016, 0.016, 0.064, dark, -0.15, 0.389, 0.094).rotateZ(Math.PI / 2),
+    cyl(0.094, 0.094, 0.012, phenolic, -0.135, 0.389, 0.094, 48).rotateZ(Math.PI / 2),
+    cyl(0.013, 0.013, 0.013, alu, -0.122, 0.389, 0.094, 6).rotateZ(Math.PI / 2));
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    tesla.add(cyl(0.007, 0.007, 0.021, brass, -0.135, 0.389 + Math.sin(a) * 0.081, 0.094 + Math.cos(a) * 0.081, 6).rotateZ(Math.PI / 2));
+  }
+  for (const s of [-1, 1]) {
+    for (const y of [0.374, 0.404]) {
+      tesla.add(cyl(0.004, 0.004, 0.007, dark, -0.207 + s * 0.019, y, 0.145, 6).rotateX(Math.PI / 2));
+    }
+    tesla.add(box(0.012, 0.028, 0.017, copper, -0.135 + s * 0.032, 0.322, 0.142),
+      cyl(0.006, 0.006, 0.022, brass, -0.135 + s * 0.025, 0.333, 0.142).rotateZ(Math.PI / 2));
   }
 
   // Fine enamel winding; a texture keeps the hundreds of turns from aliasing at room scale.
@@ -343,7 +378,7 @@ async function start() {
     tesla.add(cable([[0.034 * Math.cos(b), 1.56 + s * 0.012, 0.034 * Math.sin(b)],
       [0.233 * Math.cos(a), 1.56, 0.233 * Math.sin(a)]], 0.0017, alu, 1));
   }
-  tesla.rotation.y = 0.6;
+  tesla.rotation.y = 0.32;
   tesla.scale.setScalar(1.5);
   add('tesla-coil', batch(tesla), null, true);
 
@@ -517,19 +552,17 @@ async function start() {
 
   // Filament extruder: T-slot frame, auger drive, wire cage, take-up reel and guide rollers.
   const guard = mat('#ffbf19', { roughness: 0.44, metalness: 0.36 });
-  const ext = group(1.704, 1.5225, 0.17,
+  const ext = group(1.704, 1.5225, 0.19,
     box(0.455, 0.027, 0.027, alu, 0.006, 0.014, 0.107),
     box(0.397, 0.027, 0.027, alu, 0.035, 0.014, -0.104),
-    box(0.03, 0.415, 0.03, alu, -0.125, 0.235, -0.052),
-    box(0.006, 0.415, 0.031, dark, -0.125, 0.235, -0.052),
-    box(0.031, 0.415, 0.006, dark, -0.125, 0.235, -0.052),
+    box(0.03, 0.415, 0.03, alu, -0.164, 0.235, -0.032),
+    box(0.006, 0.415, 0.031, dark, -0.164, 0.235, -0.032),
+    box(0.031, 0.415, 0.006, dark, -0.164, 0.235, -0.032),
     box(0.456, 0.006, 0.028, dark, 0.006, 0.014, 0.107),
-    box(0.043, 0.133, 0.036, black, -0.126, 0.263, -0.083),
-    box(0.111, 0.055, 0.062, black, -0.126, 0.043, 0.096),
-    box(0.059, 0.024, 0.006, dark, -0.143, 0.052, 0.128),
+    box(0.043, 0.133, 0.036, black, -0.176, 0.263, -0.065),
     box(0.06, 0.047, 0.057, alu, 0.022, 0.052, 0.031),
-    box(0.174, 0.091, 0.006, dark, 0.079, 0.087, -0.037));
-  for (const x of [-0.125, 0.019, 0.187]) {
+    box(0.174, 0.091, 0.045, alu, 0.079, 0.073, -0.075));
+  for (const x of [-0.164, 0.019, 0.187]) {
     ext.add(box(0.027, 0.027, 0.243, alu, x, 0.014, 0), box(0.006, 0.028, 0.244, dark, x, 0.014, 0));
   }
   const barrel = group(-0.125, 0, 0.012,
@@ -542,8 +575,8 @@ async function start() {
     box(0.057, 0.01, 0.057, alu, 0, 0.52, 0),
     box(0.057, 0.009, 0.057, alu, 0, 0.476, 0),
     cyl(0.029, 0.009, 0.031, alu, 0, 0.186, 0, 6),
-    box(0.052, 0.051, 0.031, black, 0, 0.126, 0.009),
-    cyl(0.022, 0.022, 0.009, dark, 0, 0.125, 0.026).rotateX(Math.PI / 2));
+    box(0.052, 0.051, 0.031, black, 0, 0.126, -0.023),
+    cyl(0.022, 0.022, 0.009, dark, 0, 0.125, -0.005).rotateX(Math.PI / 2));
   for (let i = 0; i < 22; i++) {
     const a = i * Math.PI / 11;
     barrel.add(cyl(0.0017, 0.0017, 0.135, guard, Math.sin(a) * 0.041, 0.269, Math.cos(a) * 0.041, 6));
@@ -552,16 +585,17 @@ async function start() {
   for (const s of [-1, 1]) {
     for (const z of [-0.02, 0.02]) barrel.add(cyl(0.004, 0.004, 0.101, alu, s * 0.02, 0.475, z, 6));
     ext.add(box(0.017, 0.107, 0.017, alu, 0.187, 0.081, 0.022 + s * 0.062),
-      cyl(0.012, 0.012, 0.041, black, 0.022 + s * 0.014, 0.081, 0.052).rotateX(Math.PI / 2),
-      cyl(0.006, 0.006, 0.005, s < 0 ? red : leaf, -0.093 + 0.009 * s, 0.052, 0.129).rotateX(Math.PI / 2));
+      cyl(0.012, 0.012, 0.041, black, 0.022 + s * 0.014, 0.081, 0.052).rotateX(Math.PI / 2));
   }
   ext.add(cable([[-0.125,0.168,0.012], [-0.125,0.089,0.022], [-0.06,0.069,0.033], [0.022,0.094,0.044], [0.182,0.193,0.02]], 0.002, red));
+  const filament = mat('#e1e2e5');
   const exSpool = group(0.187, 0.132, 0.022,
-    cyl(0.073, 0.073, 0.069, mat('#66646a'), 0, 0, 0).rotateX(Math.PI / 2),
+    cyl(0.073, 0.073, 0.069, filament, 0, 0, 0).rotateX(Math.PI / 2),
     cyl(0.022, 0.022, 0.101, black, 0, 0, 0).rotateX(Math.PI / 2),
     cyl(0.008, 0.008, 0.149, alu, 0, 0, 0).rotateX(Math.PI / 2));
+  const flange = mat('#ccd0d8', { side: THREE.DoubleSide, transparent: true, opacity: 0.48 });
   for (const z of [-0.038, 0.038]) {
-    exSpool.add(mesh(new THREE.RingGeometry(0.021, 0.096, 48), mat('#333338', { side: THREE.DoubleSide, transparent: true, opacity: 0.65 }), 0, 0, z),
+    exSpool.add(mesh(new THREE.RingGeometry(0.021, 0.096, 48), flange, 0, 0, z),
       mesh(new THREE.TorusGeometry(0.096, 0.003, 6, 48), dark, 0, 0, z));
     for (let i = 0; i < 10; i++) {
       const a = i * Math.PI / 5;
@@ -571,29 +605,38 @@ async function start() {
   // Barrel heater, fan grille, controller and drive hardware.
   for (let i = 0; i < 9; i++) barrel.add(ring(0.023, 0.004, copper, 0.229 + i * 0.009));
   for (const r of [0.007, 0.012, 0.017, 0.021]) {
-    barrel.add(mesh(new THREE.TorusGeometry(r, 0.0008, 5, 24), alu, 0, 0.125, 0.032));
+    barrel.add(mesh(new THREE.TorusGeometry(r, 0.0008, 5, 24), alu, 0, 0.125, 0.001));
   }
   for (const s of [-1, 1]) {
-    barrel.add(box(0.002, 0.068, 0.002, dark, 0, 0.125, 0.033).rotateZ(s * Math.PI / 4));
+    barrel.add(box(0.002, 0.068, 0.002, dark, 0, 0.125, 0.002).rotateZ(s * Math.PI / 4));
     for (const dy of [-0.021, 0.021]) {
-      barrel.add(cyl(0.003, 0.003, 0.004, alu, s * 0.021, 0.125 + dy, 0.026, 6).rotateX(Math.PI / 2));
+      barrel.add(cyl(0.003, 0.003, 0.004, alu, s * 0.021, 0.125 + dy, -0.007, 6).rotateX(Math.PI / 2));
     }
     ext.add(cyl(0.009, 0.009, 0.006, alu, 0.022 + s * 0.014, 0.081, 0.074, 6).rotateX(Math.PI / 2),
-      cyl(0.011, 0.011, 0.006, brass, 0.187, 0.132, 0.077 * s + 0.022, 6).rotateX(Math.PI / 2));
+      cyl(0.011, 0.011, 0.006, brass, 0.187, 0.132, 0.077 * s + 0.022, 6).rotateX(Math.PI / 2),
+      cable([[0.022,0.052 + s * 0.009,0.096], [0.187,0.132 + s * 0.009,0.096]], 0.002, black, 1));
   }
   for (let i = 0; i < 8; i++) {
-    ext.add(mesh(new THREE.TorusGeometry(0.071, 0.004, 5, 48), dark, 0.187, 0.132, -0.008 + 0.008 * i));
+    ext.add(mesh(new THREE.TorusGeometry(0.071, 0.004, 5, 48), filament, 0.187, 0.132, -0.008 + 0.008 * i));
   }
   const display = canvasTex(256, 96, g => {
-    g.fillStyle = '#0e2d32'; g.fillRect(0, 0, 256, 96);
-    g.fillStyle = '#a7f7dc'; g.font = 'bold 34px monospace';
-    g.fillText('EXTRUDER', 16, 39); g.fillText('FILAMENT', 16, 79);
+    g.fillStyle = '#174bca'; g.fillRect(0, 0, 256, 96);
+    g.fillStyle = '#aeedff'; g.font = 'bold 34px monospace';
+    g.fillText('Progress:0%', 12, 39); g.fillText('Temp: 24°C', 12, 79);
   });
-  ext.add(mesh(new THREE.PlaneGeometry(0.051, 0.018), new THREE.MeshBasicMaterial({ map: display }), -0.143, 0.052, 0.1311),
+  const controls = group(-0.115, 0.044, 0.092,
+    box(0.128, 0.05, 0.047, black),
+    box(0.079, 0.033, 0.006, dark, -0.016, 0, 0.025),
+    mesh(new THREE.PlaneGeometry(0.069, 0.026), new THREE.MeshBasicMaterial({ map: display }), -0.016, 0, 0.029),
+    cyl(0.013, 0.013, 0.015, dark, 0.043, 0, 0.031).rotateX(Math.PI / 2));
+  controls.rotation.x = -0.58;
+  ext.add(controls, cyl(0.009, 0.009, 0.04, dark, 0.022, 0.052, 0.085).rotateX(Math.PI / 2),
     cable([[-0.151,0.491,0.011], [-0.164,0.485,-0.055], [-0.152,0.268,-0.064], [-0.151,0.092,-0.047], [-0.148,0.042,0.078]], 0.003, black),
     cable([[-0.151,0.485,0.011], [-0.158,0.48,-0.055], [-0.146,0.268,-0.064], [-0.145,0.092,-0.047], [-0.142,0.042,0.078]], 0.002, red));
   batch(ext).add(batch(barrel), batch(exSpool));
-  ext.scale.setScalar(1.18);
+  // Turn the LCD and take-up reel out toward the viewer, keeping both rails on the shelf.
+  ext.rotation.y = 0.29;
+  ext.scale.setScalar(1.03);
   add('filament-extruder', ext, (t, it) => { exSpool.rotation.z = -t * (0.8 + it.k * 3); });
 
   // Bottle Prep Assembly, with the PET preform centred on the chuck's axis.
@@ -677,19 +720,23 @@ async function start() {
     face.position.z = 0.029; f.add(face);
     return batch(f);
   };
-  const about = frame(0.62, 0.62, './about/repo/about-01.webp', '#946338'); about.position.set(0.85, 2.1, 0);
-  add('about', about, (t, it) => { about.rotation.z = Math.sin(t * 0.7 + 1) * 0.012 * (1 + it.k * 2); });
+  const about = frame(0.62, 0.62, links.get('about').querySelector('img').src, '#946338');
+  about.scale.setScalar(0.56);
+  about.position.set(2.92, 2.2225 + 0.342 * about.scale.y, 0.20);
+  about.rotation.y = 0.24;
+  shadow(2.92, 2.2225, 0.21, 0.46, 0.18);
+  add('about', about);
   const photos = new THREE.Group(); photos.rotation.y = Math.PI / 2;
   const hung = [
-    [0.95, 0.68, 'yosemite-pt1', 1.49, 2.36],
-    [0.60, 0.68, 'birds', 2.45, 2.36],
-    [0.60, 0.44, 'marine-reserve', 2.45, 1.65],
-    [0.60, 0.40, 'hawks-canyon', 2.45, 1.09],
+    [0.62, 1.05, 'photo-yosemitie-pt2-01', 2.65, 2.25],
+    [0.62, 1.05, 'room/blackbird', 1.88, 2.25],
+    [0.62, 0.38, 'photo-rock-tree-22', 2.65, 1.39],
+    [0.62, 0.38, 'photo-yosemitie-pt3-09', 1.88, 1.39],
   ].map(([w, h, src, z, y]) => {
-    const f = frame(w, h, './assets/photo-' + src + '.webp'); f.position.set(-z, y, 0); photos.add(f); return f;
+    const f = frame(w, h, './assets/' + src + '.webp'); f.position.set(-z, y, 0); photos.add(f); return f;
   });
   add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), 'always');
-  // the degree, under the portrait
+  // The degree hangs beside the shelves.
   const diploma = canvasTex(1024, 768, (g) => {
     g.scale(2, 2);
     g.fillStyle = '#f6efdc'; g.fillRect(0, 0, 512, 384); g.strokeStyle = '#b8912f'; g.lineWidth = 6; g.strokeRect(16, 16, 480, 352); g.lineWidth = 1.5; g.strokeRect(26, 26, 460, 332);
@@ -698,7 +745,7 @@ async function start() {
     g.font = 'italic 34px Georgia, serif'; g.fillText('Tobi Spitz', 256, 196); g.font = '700 25px Georgia, serif'; g.fillText('Electrical Engineering', 256, 244);
     g.fillStyle = '#cfb991'; g.beginPath(); g.arc(256, 306, 30, 0, 7); g.fill(); g.strokeStyle = '#8e6f3e'; g.lineWidth = 3; g.beginPath(); g.arc(256, 306, 22, 0, 7); g.stroke();
   });
-  const degree = frame(0.56, 0.44, diploma); degree.position.set(0.85, 1.4, 0); room.add(degree);
+  const degree = frame(0.56, 0.44, diploma); degree.position.set(0.85, 1.97, 0); room.add(degree);
 
   // A mounted front page, with the graphic from the Climate Action Plan coverage.
   const head = text(links.get('cap'), '.room-name').toUpperCase();
@@ -725,7 +772,7 @@ async function start() {
   };
   cover.src = './assets/cap-02.webp';
   const news = frame(0.78, 1.05, paper, '#52301e');
-  news.position.set(0, 1.35, 1.49); news.rotation.y = Math.PI / 2;
+  news.position.set(0, 1.99, 1.03); news.rotation.y = Math.PI / 2;
   add('cap', news);
 
   // The camera shares the Photography link with the gallery.
@@ -781,16 +828,16 @@ async function start() {
   // Close-ups use the item's local centre. Direction, distance and minimum horizontal
   // framing vary by subject: look down on the board and straight at the wall prints.
   const shots = {
-    'tesla-coil': [0.36, 0.65, 1, 7.62, 4.1],
+    'tesla-coil': [0.69, 0.23, 1, 6.8, 4.65],
     chess: [0.43, 1.06, 1, 1.92, 2.25],
     'musical-flyback': [0.38, 0.20, 1, 4.65, 1.8],
     'reflow-oven': [0.36, 0.32, 1, 1.97, 2.55],
-    'filament-extruder': [0.50, 0.29, 1, 1.98, 2.05],
+    'filament-extruder': [0.36, 0.31, 1, 1.65, 1.55],
     'pet-bottle-recycler': [0.43, 0.52, 1, 1.39, 1.92],
     more: [0.31, 0.25, 1, 1.18, 1.32],
-    photography: [1, 0.07, 0.18, 5.45, 5.1],
+    photography: [1, 0.07, 0.12, 4.6, 4.1],
     camera: [0.61, 0.29, 1, 1.04, 1.12],
-    about: [0.12, 0.05, 1, 1.94, 1.95],
+    about: [0.24, 0.09, 1, 1.13, 1.15],
     cap: [1, 0.04, 0.09, 3, 2.37],
   };
   const aim = target.clone(), destination = new THREE.Vector3(), eye = new THREE.Vector3();
