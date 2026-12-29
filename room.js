@@ -70,7 +70,7 @@ async function start() {
   };
 
   // ---- the room shell
-  const W = 5, D = 3.4, H = 3.1, T = 0.14;
+  const W = 5.45, D = 3.4, H = 3.1, T = 0.14;
   const planks = (base, n, dark) => canvasTex(512, 512, (g, w, h) => {
     const step = w / n;
     for (let i = 0; i < n; i++) {
@@ -105,19 +105,20 @@ async function start() {
   const shelf = (x, y, w) => room.add(box(w, 0.045, 0.34, oak, x, y, 0.17), box(0.03, 0.14, 0.24, dark, x - w / 2 + 0.2, y - 0.09, 0.13), box(0.03, 0.14, 0.24, dark, x + w / 2 - 0.2, y - 0.09, 0.13));
   shelf(2.35, 1.5, 2.0); shelf(3.0, 2.2, 2.0);
 
-  // dressing: plant, floor lamp, shelf bits
+  // dressing: plants and shelf bits
   const leaf = mat('#4f7f58', { roughness: 0.8 });
-  const plant = group(0.36, 0, 2.95, cyl(0.2, 0.15, 0.36, mat('#d9d2c6'), 0, 0.18, 0));
-  for (let i = 0; i < 9; i++) {
-    const l = shade(new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), leaf)); const a = i * 2.4, r = 0.1 + (i % 3) * 0.07;
-    l.scale.set(0.55, 1.5, 0.22); l.position.set(Math.cos(a) * r, 0.62 + (i % 4) * 0.13, Math.sin(a) * r); l.rotation.set(Math.sin(a) * 0.5, a, Math.cos(a) * 0.5); plant.add(l);
+  const terracotta = mat('#b5623c', { roughness: 0.85 }), soil = mat('#2e211a', { roughness: 1 });
+  // a terracotta pot: tapered body, thick rim, soil just below it, on a saucer
+  const pot = (r, h) => [cyl(r, r * 0.68, h, terracotta, 0, h / 2 + r * 0.08, 0, 28), cyl(r * 1.09, r * 1.09, h * 0.2, terracotta, 0, h * 0.9 + r * 0.08, 0, 28),
+    cyl(r * 0.95, r * 0.95, 0.012, soil, 0, h + r * 0.08, 0, 24), cyl(r * 0.95, r * 0.82, r * 0.1, terracotta, 0, r * 0.05, 0, 28)];
+  const plant = group(0.36, 0, 2.95, ...pot(0.2, 0.34));
+  for (let i = 0; i < 13; i++) {
+    const l = shade(new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), leaf)); const a = i * 2.4, r = 0.08 + (i % 3) * 0.07;
+    l.scale.set(0.55, 1.5, 0.22); l.position.set(Math.cos(a) * r, 0.56 + (i % 5) * 0.12, Math.sin(a) * r); plant.add(cyl(0.008, 0.01, 0.3 + (i % 5) * 0.12, leaf, Math.cos(a) * r * 0.6, 0.36 + (0.3 + (i % 5) * 0.12) / 2, Math.sin(a) * r * 0.6, 6)); l.rotation.set(Math.sin(a) * 0.5, a, Math.cos(a) * 0.5); plant.add(l);
   }
   room.add(plant);
-  const lamp = group(0.32, 0, 0.32, cyl(0.17, 0.19, 0.03, dark, 0, 0.015, 0), cyl(0.012, 0.012, 1.4, dark, 0, 0.72, 0, 8),
-    cyl(0.13, 0.22, 0.3, mat('#f6e7c6', { emissive: '#ffd58a', emissiveIntensity: 0.9, side: THREE.DoubleSide }), 0, 1.5, 0));
-  const lampGlow = new THREE.PointLight('#ffd9a0', 2.2, 4, 2); lampGlow.position.set(0, 1.45, 0); lamp.add(lampGlow);
-  room.add(lamp);
-  const small = group(3.75, 2.2225, 0.17, cyl(0.07, 0.05, 0.13, mat('#d9d2c6'), 0, 0.065, 0));
+  const warm = new THREE.PointLight('#ffd9a0', 1.6, 5, 2); warm.position.set(1.1, 2.2, 1.1); room.add(warm);
+  const small = group(3.75, 2.2225, 0.17, ...pot(0.07, 0.11));
   for (let i = 0; i < 5; i++) { const l = shade(new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), leaf)); l.scale.set(0.5, 1.6, 0.3); l.position.set(Math.cos(i * 1.3) * 0.04, 0.2, Math.sin(i * 1.3) * 0.04); l.rotation.z = Math.cos(i * 1.3) * 0.5; l.rotation.x = Math.sin(i * 1.3) * 0.5; small.add(l); }
   room.add(small);
   scene.add(room);
@@ -141,7 +142,7 @@ async function start() {
   const copper = mat('#c7773a', { metalness: 0.75, roughness: 0.35 }), alu = mat('#d9dbde', { metalness: 0.95, roughness: 0.2 });
   const walnut = mat('#3f2a20', { roughness: 0.6 }), black = mat('#1b1b1d', { roughness: 0.5 });
   const hex = (r, h, y, m) => cyl(r, r, h, m, 0, y, 0, 6);
-  const tesla = group(4.3, 0, 0.62, hex(0.36, 0.035, 0.075, walnut), hex(0.36, 0.03, 0.3, walnut), hex(0.36, 0.035, 0.52, walnut),
+  const tesla = group(4.72, 0, 0.9, hex(0.36, 0.035, 0.075, walnut), hex(0.36, 0.03, 0.3, walnut), hex(0.36, 0.035, 0.52, walnut),
     box(0.17, 0.15, 0.24, black, -0.1, 0.168, 0.05), box(0.17, 0.15, 0.24, black, 0.1, 0.168, 0.05),
     cyl(0.075, 0.075, 0.92, mat('#b5392f', { roughness: 0.55 }), 0, 1.02, 0), cyl(0.085, 0.085, 0.03, black, 0, 0.56, 0), cyl(0.05, 0.05, 0.05, black, 0, 1.5, 0));
   for (let i = 0; i < 6; i++) {
@@ -169,6 +170,7 @@ async function start() {
     p.needsUpdate = true;
   };
   let nextBolt = 0;
+  tesla.scale.setScalar(1.5); // Tobi, 2026-12-29: 1.5x
   add('tesla-coil', tesla, (t, it) => {
     if (t < nextBolt) return; nextBolt = t + 0.05 + Math.random() * 0.07;
     const lively = 0.55 + it.k * 0.45;
@@ -192,29 +194,50 @@ async function start() {
     led.material.opacity = c > 0.05 && c < 0.8 ? 0.55 + Math.sin(t * 6) * 0.25 : 0;
   });
 
-  // Musical Flyback: a PCB tower with a plasma arc that flickers to a beat
-  const pcb = mat('#1f4fb5', { roughness: 0.45, metalness: 0.1 }), brass = mat('#d6b25e', { metalness: 0.9, roughness: 0.3 });
-  const fly = group(2.45, 0.79, 0.3, box(0.34, 0.012, 0.3, pcb, 0, 0.03, 0), box(0.34, 0.012, 0.3, pcb, 0, 0.13, 0), box(0.34, 0.012, 0.3, pcb, 0, 0.23, 0),
-    cyl(0.05, 0.05, 0.17, mat('#2b2b2e', { roughness: 0.4 }), -0.07, 0.325, 0), box(0.07, 0.06, 0.07, mat('#111'), 0.09, 0.27, 0.07), cyl(0.022, 0.022, 0.05, mat('#27408b'), 0.1, 0.26, -0.08, 12));
-  for (const x of [-0.15, 0.15]) for (const z of [-0.13, 0.13]) fly.add(cyl(0.008, 0.008, 0.24, brass, x, 0.13, z, 8));
-  for (const s of [-1, 1]) fly.add(cyl(0.006, 0.006, 0.3, brass, s * 0.11 + 0.02, 0.39, 0, 8).rotateZ(s * 0.28));
+  // Musical Flyback: the standing tower from its own page's exploded view, in the corner. A plain stand-in holds
+  // its place (and its click target) until the model has loaded, and stays if it cannot.
+  const TOWER = 1.6; // height in the room
+  const standIn = group(0, 0, 0, box(0.3, 0.06, 0.3, mat('#4a5368', { roughness: 0.6 }), 0, 0.03, 0), box(0.2, TOWER - 0.2, 0.2, mat('#23314f', { roughness: 0.5 }), 0, TOWER / 2 - 0.07, 0), box(0.26, 0.04, 0.26, mat('#4a5368', { roughness: 0.6 }), 0, TOWER - 0.15, 0));
+  const fly = group(0.42, 0, 0.42, standIn);
+  const spark = new THREE.Vector3(0, TOWER - 0.06, 0);
   const arcMat = new THREE.LineBasicMaterial({ color: '#d7b8ff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   const arcs = [0, 1].map(() => { const l = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(10 * 3), 3)), arcMat); l.frustumCulled = false; fly.add(l); return l; });
-  const arcGlow = new THREE.PointLight('#a66bff', 1, 1.6, 2); arcGlow.position.set(0.02, 0.56, 0.05); fly.add(arcGlow);
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), new THREE.MeshBasicMaterial({ color: '#b98cff', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); halo.position.set(0.02, 0.56, 0); fly.add(halo);
-  const noteTex = (ch) => canvasTex(64, 64, (g) => { g.font = '52px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#7c4dff'; g.fillText(ch, 32, 34); });
-  const notes = ['\u266A', '\u266B', '\u266A'].map((ch, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: noteTex(ch), transparent: true, depthWrite: false })); s.scale.setScalar(0.09); s.userData.o = i / 3; fly.add(s); return s; });
+  const arcGlow = new THREE.PointLight('#a66bff', 1, 2.4, 2); fly.add(arcGlow);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), new THREE.MeshBasicMaterial({ color: '#b98cff', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); fly.add(halo);
+  const noteTex = (ch) => canvasTex(64, 64, (g) => { g.font = '52px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#b79cff'; g.fillText(ch, 32, 34); });
+  const notes = ['\u266A', '\u266B', '\u266A'].map((ch, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: noteTex(ch), transparent: true, depthWrite: false })); s.scale.setScalar(0.11); s.userData.o = i / 3; fly.add(s); return s; });
   let nextArc = 0;
-  fly.scale.setScalar(1.2);
   add('musical-flyback', fly, (t, it) => {
     const beat = 0.5 + 0.5 * Math.sin(t * 7.3) * Math.sin(t * 2.1);
     if (t >= nextArc) {
       nextArc = t + 0.045;
-      arcs.forEach((l) => { const p = l.geometry.attributes.position; for (let i = 0; i < 10; i++) { const u = i / 9, bow = Math.sin(u * Math.PI); p.setXYZ(i, -0.062 + 0.164 * u + (Math.random() - 0.5) * 0.012 * bow, 0.535 + bow * (0.05 + beat * 0.03) + (Math.random() - 0.5) * 0.014 * bow, (Math.random() - 0.5) * 0.02 * bow); } p.needsUpdate = true; });
+      arcs.forEach((l) => { const p = l.geometry.attributes.position; for (let i = 0; i < 10; i++) { const u = i / 9, bow = Math.sin(u * Math.PI); p.setXYZ(i, spark.x - 0.035 + 0.07 * u + (Math.random() - 0.5) * 0.012 * bow, spark.y + bow * (0.02 + beat * 0.03) + (Math.random() - 0.5) * 0.014 * bow, spark.z + (Math.random() - 0.5) * 0.02 * bow); } p.needsUpdate = true; });
     }
-    arcGlow.intensity = 0.7 + beat * 1.3 + it.k; halo.scale.setScalar(0.8 + beat * 0.7);
-    notes.forEach((s) => { const u = (t * 0.22 + s.userData.o) % 1; s.position.set(0.02 + Math.sin(u * 9 + s.userData.o * 9) * 0.07 + u * 0.1, 0.62 + u * 0.42, 0.02); s.material.opacity = Math.sin(u * Math.PI) * (0.55 + it.k * 0.45); });
+    arcGlow.position.copy(spark); halo.position.copy(spark);
+    arcGlow.intensity = 0.9 + beat * 1.6 + it.k; halo.scale.setScalar(0.8 + beat * 0.7);
+    notes.forEach((s) => { const u = (t * 0.22 + s.userData.o) % 1; s.position.set(spark.x + 0.1 + Math.sin(u * 9 + s.userData.o * 9) * 0.07 + u * 0.1, spark.y + 0.08 + u * 0.42, spark.z + 0.1); s.material.opacity = Math.sin(u * Math.PI) * (0.55 + it.k * 0.45); });
   });
+  Promise.all([import(`${vendor}GLTFLoader.js`), import(`${vendor}meshopt_decoder.module.js`)]).then(([{ GLTFLoader }, { MeshoptDecoder }]) =>
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${vendor}../tower.glb`)).then((gltf) => {
+    // materials by the names written into the GLB, as on the project page
+    const look = { print: ['#4a5368', 0.62, 0.1], heatsink: ['#b4bac6', 0.32, 0.95], fan: ['#1c1f27', 0.45, 0], ferrite: ['#2b2c31', 0.6, 0], bobbin: ['#e9e2cf', 0.55, 0], copper: ['#cf7a3c', 0.32, 1], hvwire: ['#c21f2b', 0.45, 0],
+      electrode: ['#9aa0aa', 0.35, 1], tungsten: ['#8b8f98', 0.3, 1], cap: ['#2c63c9', 0.4, 0], fr4: ['#8d7c45', 0.7, 0], mask: ['#02125e', 0.45, 0], silk: ['#f4f6fb', 0.8, 0], gold: ['#e0b04a', 0.28, 1] };
+    const tower = new THREE.Group(), rods = new THREE.Box3();
+    gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const [g, m] = (o.name || o.parent.name).split('__'), l = look[m];
+      const mt = m === 'glass' || m === 'acrylic' ? mat('#cfe0ff', { roughness: 0.1, transparent: true, opacity: 0.25, depthWrite: false })
+        : l ? mat(l[0], { roughness: l[1], metalness: l[2], side: g.startsWith('pcb_') ? THREE.DoubleSide : THREE.FrontSide, flatShading: g.startsWith('pcb_') })
+          : mat(o.material.color, { roughness: 0.5 });
+      const mesh = new THREE.Mesh(o.geometry, mt); mesh.applyMatrix4(o.matrixWorld); mesh.castShadow = !mt.transparent; tower.add(mesh);
+      if (g === 'rods') rods.expandByObject(mesh);
+    });
+    const b = new THREE.Box3().setFromObject(tower), k = TOWER / (b.max.y - b.min.y);
+    tower.scale.setScalar(k); tower.position.set(-(b.min.x + b.max.x) / 2 * k, -b.min.y * k, -(b.min.z + b.max.z) / 2 * k);
+    if (!rods.isEmpty()) rods.getCenter(spark).multiplyScalar(k).add(tower.position);
+    fly.remove(standIn); fly.add(tower); dirty = true;
+  }).catch(() => {});
 
   // Reflow oven, after the photo: foil-lined toaster oven with a board on the rack, and the red touchscreen controller beside it
   const steel = mat('#c9ccd0', { metalness: 0.85, roughness: 0.35 }), foil = mat('#e4e6e8', { metalness: 1, roughness: 0.28 });
@@ -225,7 +248,7 @@ async function start() {
     g.fillStyle = '#2f7de0'; for (let i = 0; i < 3; i++) g.fillRect(8 + i * 39, 106, 34, 16); g.fillStyle = '#d0342c'; g.fillRect(8, 128, 112, 24);
     g.fillStyle = '#fff'; g.font = '700 17px Arial'; g.textAlign = 'center'; g.fillText('STOP', 64, 146);
   });
-  const oven = group(3.35, 0.79, 0.31, box(0.6, 0.34, 0.42, steel, -0.07, 0.19, 0), box(0.66, 0.012, 0.5, foil, -0.07, 0.006, 0.02),
+  const oven = group(2.85, 0.79, 0.31, box(0.6, 0.34, 0.42, steel, -0.07, 0.19, 0), box(0.66, 0.012, 0.5, foil, -0.07, 0.006, 0.02),
     box(0.44, 0.22, 0.012, glow, -0.1, 0.2, 0.212), box(0.42, 0.006, 0.01, steel, -0.1, 0.15, 0.22), box(0.13, 0.035, 0.01, mat('#1f8a45', { roughness: 0.4 }), -0.1, 0.171, 0.222),
     box(0.46, 0.03, 0.03, foil, -0.1, 0.33, 0.215), box(0.46, 0.04, 0.03, foil, -0.1, 0.06, 0.215),
     box(0.1, 0.2, 0.05, mat('#c2281f', { roughness: 0.45 }), 0.31, 0.12, 0.2), (() => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.082, 0.11), new THREE.MeshBasicMaterial({ map: screen, toneMapped: false })); p.position.set(0.31, 0.14, 0.2265); return p; })());
@@ -233,6 +256,7 @@ async function start() {
   const ovenLight = new THREE.PointLight('#ff8a2a', 0.8, 1.2, 2); ovenLight.position.set(-0.1, 0.19, 0.36); oven.add(ovenLight);
   oven.rotation.y = -0.12;
   oven.scale.setScalar(1.2);
+  oven.scale.setScalar(0.75); // Tobi, 2026-12-29: 0.75x
   add('reflow-oven', oven, (t, it) => { const h = 0.5 + 0.5 * Math.sin(t * 0.9); glow.emissiveIntensity = 0.25 + h * 0.9 + it.k * 0.6; ovenLight.intensity = 0.3 + h * 0.9 + it.k * 0.6; });
 
   // Filament extruder, after its CAD render: an upright on aluminium extrusion with the stepper on top,
@@ -326,8 +350,8 @@ async function start() {
     renderer.setSize(w, h, false); camera.aspect = w / h;
     const v = THREE.MathUtils.degToRad(camera.fov) / 2, hfov = Math.atan(Math.tan(v) * camera.aspect);
     const tall = camera.aspect < 1.15; // phones: frame the sideboard wall, let the left wall run off
-    target.set(tall ? 2.5 : 2.5, tall ? 1.2 : 1.1, tall ? 0.8 : 1.05);
-    dist = Math.max(2.3 / Math.sin(v), (tall ? 3.3 : 3.2) / Math.sin(hfov));
+    target.set(W / 2, tall ? 1.2 : 1.1, tall ? 0.8 : 1.05);
+    dist = Math.max(2.3 / Math.sin(v), (tall ? 3.55 : 3.45) / Math.sin(hfov));
     camera.updateProjectionMatrix(); dirty = true;
   };
   new ResizeObserver(size).observe(stage); size();
