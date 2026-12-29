@@ -1,7 +1,7 @@
 (() => {
   // Text presentation avoids the platform-dependent blue emoji arrow.
   const bannerArrow = document.querySelector('.connect-bar a span');
-  if (bannerArrow) bannerArrow.textContent = '\u27a1\ufe0e';
+  if (bannerArrow?.textContent === '➡') bannerArrow.textContent = '\u27a1\ufe0e';
   // Older project and gallery pages share the same footer without duplicating
   // their markup changes in every folder.
   const assetRoot = new URL('assets/', document.currentScript.src);
@@ -19,10 +19,14 @@
     link.setAttribute('aria-label', label);
     link.replaceChildren(image);
   }
+})();
+
+// The room has its own project index instead of the shared header.
+(() => {
   const toggle = document.querySelector('.menu-toggle');
+  if (!toggle) return;
   const nav = document.querySelector('#main-nav');
   const projects = document.querySelector('.project-menu');
-  const search = document.querySelector('.site-search');
   const mobileNavigation = window.matchMedia('(max-width: 650px)');
   const backdrop = document.createElement('button');
   backdrop.className = 'nav-backdrop';
@@ -34,11 +38,6 @@
   const menuIcon = menuPath.getAttribute('d');
   const toggleParent = toggle.parentNode;
   const toggleNextSibling = toggle.nextSibling;
-  // Parts 2 and 3 retain the original album's "Yosemitie" spelling.
-  const searchText = (value) => {
-    const label = value.toLowerCase();
-    return `${label} ${label.replaceAll('yosemitie', 'yosemite')}`;
-  };
   const closeNavigation = () => {
     if (!nav.classList.contains('is-open')) return;
     nav.classList.remove('is-open');
@@ -101,8 +100,17 @@
     if (nav.classList.contains('is-open')) { closeNavigation(); toggle.focus(); }
   });
   mobileNavigation.addEventListener('change', closeNavigation);
+  document.querySelector('.search-toggle').addEventListener('click', closeNavigation);
+})();
+
+(() => {
+  const search = document.querySelector('.site-search');
+  // Parts 2 and 3 retain the original album's "Yosemitie" spelling.
+  const searchText = (value) => {
+    const label = value.toLowerCase();
+    return `${label} ${label.replaceAll('yosemitie', 'yosemite')}`;
+  };
   document.querySelector('.search-toggle').addEventListener('click', () => {
-    closeNavigation();
     search.showModal();
     search.querySelector('input').focus();
   });
