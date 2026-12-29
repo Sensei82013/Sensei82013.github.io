@@ -1,6 +1,6 @@
 /* Home: a living-room corner in 3D (room.js) beside a text column. Without .room-live
    (no JavaScript, no WebGL) the same links show as a grid of cards. */
-.room { --room-bg: #e7e4de; background: var(--room-bg); }
+.room { --room-bg: #d9d2c5; background: var(--room-bg); }
 .room h1 { font: 600 30px/1.2 Montserrat, sans-serif; letter-spacing: -.01em; }
 .room-intro p { margin-top: 6px; max-width: 34ch; color: #5a5853; font-size: 20px; line-height: 1.35; }
 .room-side { width: min(100% - 3rem, 67rem); margin-inline: auto; padding-block: 40px 56px; }

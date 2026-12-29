@@ -25,16 +25,16 @@ async function start() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.98;
   stage.append(renderer.domElement);
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.45;
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
 
-  scene.add(new THREE.HemisphereLight('#fff6e8', '#b9a48c', 0.9));
+  scene.add(new THREE.HemisphereLight('#ffe9cf', '#6b4f38', 0.6));
   const sun = new THREE.DirectionalLight('#fff1dc', 2.4);
   sun.position.set(6.5, 7.5, 5);
   sun.target.position.set(2.2, 0.8, 1.2);
@@ -46,6 +46,7 @@ async function start() {
   scene.add(sun, sun.target);
 
   // ---- helpers
+  const text = (a, sel) => a.querySelector(sel)?.textContent.trim() || '';
   const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0, ...o });
   const shade = (m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; return m; };
   const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = shade(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m)); b.position.set(x, y, z); return b; };
@@ -70,33 +71,36 @@ async function start() {
 
   // ---- the room shell
   const W = 5, D = 3.4, H = 3.1, T = 0.14;
-  const wood = canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = '#c69c6d'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 8; i++) {
-      g.fillStyle = `hsl(${28 + rnd() * 6} ${38 + rnd() * 10}% ${56 + rnd() * 9}%)`; g.fillRect(0, i * 64, w, 63);
-      for (let k = 0; k < 14; k++) { g.fillStyle = `rgb(90 55 25 / ${0.04 + rnd() * 0.06})`; g.fillRect(0, i * 64 + rnd() * 60, w, 1 + rnd() * 2); }
-      g.fillStyle = 'rgb(70 40 20 / .35)'; g.fillRect(((i * 197) % 512), i * 64, 2, 63);
+  const planks = (base, n, dark) => canvasTex(512, 512, (g, w, h) => {
+    const step = w / n;
+    for (let i = 0; i < n; i++) {
+      g.fillStyle = `hsl(${base[0] + rnd() * 5} ${base[1] + rnd() * 8}% ${base[2] + rnd() * 7}%)`; g.fillRect(i * step, 0, step - 1, h);
+      for (let k = 0; k < 16; k++) { g.fillStyle = `rgb(40 22 8 / ${0.05 + rnd() * 0.08})`; g.fillRect(i * step + rnd() * step, 0, 1 + rnd() * 2, h); }
+      for (let k = 0; k < 2; k++) if (rnd() < 0.5) { const x = i * step + step * (0.3 + rnd() * 0.4), y = rnd() * h; g.fillStyle = `rgb(50 28 12 / ${dark})`; g.beginPath(); g.ellipse(x, y, 4 + rnd() * 4, 7 + rnd() * 6, 0, 0, 7); g.fill(); }
+      g.fillStyle = 'rgb(30 16 6 / .5)'; g.fillRect(i * step + step - 1, 0, 1.5, h);
     }
   });
+  const wood = planks([24, 40, 30], 8, 0.35), spruce = planks([29, 40, 38], 6, 0.45);
+  spruce.wrapS = spruce.wrapT = THREE.RepeatWrapping; spruce.repeat.set(2.2, 1);
   wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(2.5, 2.5);
-  const wallMat = mat('#efe9df', { roughness: 0.95 }), edge = mat('#d8cfc2', { roughness: 0.9 });
+  const wallMat = mat('#fff', { map: spruce, roughness: 0.8 }), edge = mat('#5a3d27', { roughness: 0.9 });
   const room = new THREE.Group();
   room.add(
     box(W + T, T, D + T, [edge, edge, mat('#fff', { map: wood, roughness: 0.6 }), edge, edge, edge], (W - T) / 2, -T / 2, (D - T) / 2),
     box(W + T, H, T, wallMat, (W - T) / 2, H / 2, -T / 2),
     box(T, H, D, wallMat, -T / 2, H / 2, D / 2),
-    box(W, 0.09, 0.025, mat('#fbf8f3'), W / 2, 0.045, 0.0125), box(0.025, 0.09, D, mat('#fbf8f3'), 0.0125, 0.045, D / 2),
+    box(W, 0.09, 0.025, mat('#4a321f'), W / 2, 0.045, 0.0125), box(0.025, 0.09, D, mat('#4a321f'), 0.0125, 0.045, D / 2),
   );
-  const rug = shade(new THREE.Mesh(new THREE.CircleGeometry(1.1, 48), mat('#7d8f86', { roughness: 1 })), false);
+  const rug = shade(new THREE.Mesh(new THREE.CircleGeometry(1.1, 48), mat('#3f5a52', { roughness: 1 })), false);
   rug.rotation.x = -Math.PI / 2; rug.position.set(2.7, 0.006, 1.95);
-  const rugIn = rug.clone(); rugIn.material = mat('#e7dfd1', { roughness: 1 }); rugIn.scale.setScalar(0.82); rugIn.position.y = 0.009;
+  const rugIn = rug.clone(); rugIn.material = mat('#d8ccb6', { roughness: 1 }); rugIn.scale.setScalar(0.82); rugIn.position.y = 0.009;
   room.add(rug, rugIn);
 
   // furniture: sideboard and two wall shelves
-  const oak = mat('#b98954', { roughness: 0.55 }), dark = mat('#3b3a3d', { roughness: 0.5 });
-  const sb = group(2.45, 0, 0.32, box(2.9, 0.56, 0.6, oak, 0, 0.47, 0), box(2.96, 0.04, 0.64, mat('#a97a48', { roughness: 0.5 }), 0, 0.77, 0));
+  const oak = mat('#4e3524', { roughness: 0.5 }), dark = mat('#3b3a3d', { roughness: 0.5 });
+  const sb = group(2.45, 0, 0.32, box(2.9, 0.56, 0.6, oak, 0, 0.47, 0), box(2.96, 0.04, 0.64, mat('#432c1d', { roughness: 0.45 }), 0, 0.77, 0));
   for (const x of [-1.3, 1.3]) for (const z of [-0.22, 0.22]) sb.add(cyl(0.025, 0.02, 0.19, dark, x, 0.095, z, 10));
-  for (const x of [-0.97, 0, 0.97]) sb.add(box(0.93, 0.48, 0.012, mat('#c4935c', { roughness: 0.5 }), x, 0.47, 0.305), cyl(0.014, 0.014, 0.02, dark, x + 0.36, 0.5, 0.32, 10).rotateX(Math.PI / 2));
+  for (const x of [-0.97, 0, 0.97]) sb.add(box(0.93, 0.48, 0.012, mat('#5a3e2a', { roughness: 0.5 }), x, 0.47, 0.305), cyl(0.014, 0.014, 0.02, dark, x + 0.36, 0.5, 0.32, 10).rotateX(Math.PI / 2));
   room.add(sb);
   const shelf = (x, y, w) => room.add(box(w, 0.045, 0.34, oak, x, y, 0.17), box(0.03, 0.14, 0.24, dark, x - w / 2 + 0.2, y - 0.09, 0.13), box(0.03, 0.14, 0.24, dark, x + w / 2 - 0.2, y - 0.09, 0.13));
   shelf(2.35, 1.5, 2.0); shelf(3.0, 2.2, 2.0);
@@ -132,18 +136,32 @@ async function start() {
     hit.userData.item = it; items.push(it); scene.add(g); return it;
   };
 
-  // Tesla coil: standing on the floor, throwing sparks
-  const copper = mat('#c7773a', { metalness: 0.75, roughness: 0.35 }), alu = mat('#d5d8dc', { metalness: 0.95, roughness: 0.22 });
-  const tesla = group(4.3, 0, 0.62, box(0.62, 0.1, 0.62, dark, 0, 0.05, 0), box(0.5, 0.26, 0.5, mat('#55575c', { roughness: 0.6 }), 0, 0.23, 0),
-    cyl(0.085, 0.085, 1.0, copper, 0, 0.9, 0), cyl(0.09, 0.09, 0.04, mat('#eee'), 0, 0.39, 0), cyl(0.09, 0.09, 0.04, mat('#eee'), 0, 1.41, 0));
-  for (let i = 0; i < 5; i++) { const r = shade(new THREE.Mesh(new THREE.TorusGeometry(0.15 + i * 0.03, 0.011, 8, 40), copper)); r.rotation.x = Math.PI / 2; r.position.y = 0.4 + i * 0.022; tesla.add(r); }
-  const toroid = shade(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.075, 18, 48), alu)); toroid.rotation.x = Math.PI / 2; toroid.position.y = 1.5; tesla.add(toroid);
+  // Tesla coil, after its CAD render: hexagonal wooden cabinet with the batteries and capacitors in it,
+  // flat spiral primary, red secondary, and a big toroid around a spoked wheel
+  const copper = mat('#c7773a', { metalness: 0.75, roughness: 0.35 }), alu = mat('#d9dbde', { metalness: 0.95, roughness: 0.2 });
+  const walnut = mat('#3f2a20', { roughness: 0.6 }), black = mat('#1b1b1d', { roughness: 0.5 });
+  const hex = (r, h, y, m) => cyl(r, r, h, m, 0, y, 0, 6);
+  const tesla = group(4.3, 0, 0.62, hex(0.36, 0.035, 0.075, walnut), hex(0.36, 0.03, 0.3, walnut), hex(0.36, 0.035, 0.52, walnut),
+    box(0.17, 0.15, 0.24, black, -0.1, 0.168, 0.05), box(0.17, 0.15, 0.24, black, 0.1, 0.168, 0.05),
+    cyl(0.075, 0.075, 0.92, mat('#b5392f', { roughness: 0.55 }), 0, 1.02, 0), cyl(0.085, 0.085, 0.03, black, 0, 0.56, 0), cyl(0.05, 0.05, 0.05, black, 0, 1.5, 0));
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3 + Math.PI / 6, x = Math.cos(a) * 0.33, z = Math.sin(a) * 0.33;
+    tesla.add(box(0.045, 0.45, 0.045, walnut, x, 0.3, z).rotateY(-a), cyl(0.012, 0.012, 0.09, black, x * 0.95, 0.58, z * 0.95, 8));
+    if (i > 2) tesla.add(box(0.33, 0.42, 0.012, walnut, Math.cos(a + Math.PI / 6) * 0.3, 0.3, Math.sin(a + Math.PI / 6) * 0.3).rotateY(-a - Math.PI / 6 + Math.PI / 2)); // closed at the back, open towards the room
+    if (i < 4) tesla.add(cyl(0.028, 0.028, 0.1, mat('#2d6fd0', { roughness: 0.35 }), -0.13 + i * 0.085, 0.365, 0.12, 14));
+    if (i < 4) tesla.add(cyl(0.022, 0.022, 0.03, black, (i % 2 ? 1 : -1) * 0.22, 0.03, (i < 2 ? 1 : -1) * 0.2, 10).rotateZ(Math.PI / 2));
+  }
+  for (let i = 0; i < 7; i++) { const r = shade(new THREE.Mesh(new THREE.TorusGeometry(0.11 + i * 0.026, 0.008, 6, 40), copper)); r.rotation.x = Math.PI / 2; r.position.y = 0.6; tesla.add(r); }
+  const strike = shade(new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.007, 6, 40, 5.6), black)); strike.rotation.x = Math.PI / 2; strike.position.y = 0.63; tesla.add(strike);
+  const toroid = shade(new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.115, 20, 56), alu)); toroid.rotation.x = Math.PI / 2; toroid.position.y = 1.56; tesla.add(toroid);
+  const rim = shade(new THREE.Mesh(new THREE.TorusGeometry(0.215, 0.008, 6, 40), mat('#9a9da2', { metalness: 0.9, roughness: 0.3 }))); rim.rotation.x = Math.PI / 2; rim.position.y = 1.56; tesla.add(rim, cyl(0.03, 0.03, 0.05, black, 0, 1.56, 0, 12));
+  for (let i = 0; i < 16; i++) tesla.add(cyl(0.0025, 0.0025, 0.2, alu, Math.cos(i * Math.PI / 8) * 0.115, 1.56, Math.sin(i * Math.PI / 8) * 0.115, 4).rotateY(-i * Math.PI / 8).rotateZ(Math.PI / 2));
   const sparkMat = new THREE.LineBasicMaterial({ color: '#e9e4ff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   const sparks = [0, 1, 2, 3].map(() => { const l = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 3), 3)), sparkMat.clone()); l.frustumCulled = false; tesla.add(l); return l; });
-  const teslaGlow = new THREE.PointLight('#b9a6ff', 0, 3, 2); teslaGlow.position.set(0, 1.55, 0.1); tesla.add(teslaGlow);
+  const teslaGlow = new THREE.PointLight('#b9a6ff', 0, 3, 2); teslaGlow.position.set(0.3, 1.6, 0.3); tesla.add(teslaGlow);
   const bolt = (l, reach) => {
     const p = l.geometry.attributes.position, a = Math.random() * Math.PI * 2, up = 0.1 + Math.random() * 0.75;
-    let x = Math.cos(a) * 0.27, y = 1.5, z = Math.sin(a) * 0.27;
+    let x = Math.cos(a) * 0.44, y = 1.56, z = Math.sin(a) * 0.44;
     for (let i = 0; i < 14; i++) {
       p.setXYZ(i, x, y, z); const s = reach / 14;
       x += Math.cos(a) * s + (Math.random() - 0.5) * 0.09; z += Math.sin(a) * s + (Math.random() - 0.5) * 0.09; y += up * s + (Math.random() - 0.5) * 0.09;
@@ -198,36 +216,58 @@ async function start() {
     notes.forEach((s) => { const u = (t * 0.22 + s.userData.o) % 1; s.position.set(0.02 + Math.sin(u * 9 + s.userData.o * 9) * 0.07 + u * 0.1, 0.62 + u * 0.42, 0.02); s.material.opacity = Math.sin(u * Math.PI) * (0.55 + it.k * 0.45); });
   });
 
-  // Reflow oven: a toaster oven with a glowing window and its controller board
-  const steel = mat('#c9ccd0', { metalness: 0.85, roughness: 0.35 });
-  const glow = mat('#3a1a08', { emissive: '#ff7a1a', emissiveIntensity: 1.2, roughness: 0.3 });
-  const oven = group(3.35, 0.79, 0.31, box(0.6, 0.34, 0.42, steel, 0, 0.19, 0), box(0.4, 0.22, 0.012, glow, -0.075, 0.19, 0.212), box(0.42, 0.24, 0.008, mat('#17181a', { transparent: true, opacity: 0.35, roughness: 0.1 }), -0.075, 0.19, 0.22),
-    cyl(0.01, 0.01, 0.36, dark, -0.075, 0.325, 0.235, 8).rotateZ(Math.PI / 2), box(0.13, 0.3, 0.012, mat('#2a2b2e'), 0.215, 0.19, 0.212));
-  for (const y of [0.27, 0.19, 0.11]) oven.add(cyl(0.022, 0.022, 0.02, mat('#e8e8e8', { metalness: 0.6, roughness: 0.3 }), 0.215, y, 0.225, 16).rotateX(Math.PI / 2));
+  // Reflow oven, after the photo: foil-lined toaster oven with a board on the rack, and the red touchscreen controller beside it
+  const steel = mat('#c9ccd0', { metalness: 0.85, roughness: 0.35 }), foil = mat('#e4e6e8', { metalness: 1, roughness: 0.28 });
+  const glow = mat('#8d8f92', { emissive: '#ff7a1a', emissiveIntensity: 0.6, roughness: 0.4, metalness: 0.6 });
+  const screen = canvasTex(128, 160, (g) => {
+    g.fillStyle = '#0d2a55'; g.fillRect(0, 0, 128, 160); g.fillStyle = '#2f7de0'; g.fillRect(0, 0, 128, 22); g.fillStyle = '#e9f1ff'; g.fillRect(8, 30, 112, 70);
+    g.strokeStyle = '#d0342c'; g.lineWidth = 3; g.beginPath(); g.moveTo(12, 92); g.lineTo(40, 66); g.lineTo(66, 62); g.lineTo(88, 38); g.lineTo(112, 88); g.stroke();
+    g.fillStyle = '#2f7de0'; for (let i = 0; i < 3; i++) g.fillRect(8 + i * 39, 106, 34, 16); g.fillStyle = '#d0342c'; g.fillRect(8, 128, 112, 24);
+    g.fillStyle = '#fff'; g.font = '700 17px Arial'; g.textAlign = 'center'; g.fillText('STOP', 64, 146);
+  });
+  const oven = group(3.35, 0.79, 0.31, box(0.6, 0.34, 0.42, steel, -0.07, 0.19, 0), box(0.66, 0.012, 0.5, foil, -0.07, 0.006, 0.02),
+    box(0.44, 0.22, 0.012, glow, -0.1, 0.2, 0.212), box(0.42, 0.006, 0.01, steel, -0.1, 0.15, 0.22), box(0.13, 0.035, 0.01, mat('#1f8a45', { roughness: 0.4 }), -0.1, 0.171, 0.222),
+    box(0.46, 0.03, 0.03, foil, -0.1, 0.33, 0.215), box(0.46, 0.04, 0.03, foil, -0.1, 0.06, 0.215),
+    box(0.1, 0.2, 0.05, mat('#c2281f', { roughness: 0.45 }), 0.31, 0.12, 0.2), (() => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.082, 0.11), new THREE.MeshBasicMaterial({ map: screen, toneMapped: false })); p.position.set(0.31, 0.14, 0.2265); return p; })());
   for (const x of [-0.25, 0.25]) for (const z of [-0.16, 0.16]) oven.add(cyl(0.02, 0.02, 0.02, dark, x, 0.01, z, 10));
-  const ovenLight = new THREE.PointLight('#ff8a2a', 0.8, 1.2, 2); ovenLight.position.set(-0.07, 0.19, 0.36); oven.add(ovenLight);
+  const ovenLight = new THREE.PointLight('#ff8a2a', 0.8, 1.2, 2); ovenLight.position.set(-0.1, 0.19, 0.36); oven.add(ovenLight);
   oven.rotation.y = -0.12;
   oven.scale.setScalar(1.2);
-  add('reflow-oven', oven, (t, it) => { const h = 0.5 + 0.5 * Math.sin(t * 0.9); glow.emissiveIntensity = 0.5 + h * 1.5 + it.k; ovenLight.intensity = 0.3 + h * 0.9 + it.k * 0.6; });
+  add('reflow-oven', oven, (t, it) => { const h = 0.5 + 0.5 * Math.sin(t * 0.9); glow.emissiveIntensity = 0.25 + h * 0.9 + it.k * 0.6; ovenLight.intensity = 0.3 + h * 0.9 + it.k * 0.6; });
 
-  // Filament extruder: barrel, hopper and a spool that keeps winding
-  const red = mat('#d8342c', { roughness: 0.5 });
-  const spoolOf = (color) => { const g = new THREE.Group(); g.add(cyl(0.1, 0.1, 0.012, dark, 0, 0, -0.04).rotateX(Math.PI / 2), cyl(0.1, 0.1, 0.012, dark, 0, 0, 0.04).rotateX(Math.PI / 2), cyl(0.075, 0.075, 0.07, mat(color, { roughness: 0.55 }), 0, 0, 0).rotateX(Math.PI / 2)); for (let i = 0; i < 3; i++) g.add(box(0.03, 0.03, 0.094, mat('#777'), Math.cos(i * 2.1) * 0.05, Math.sin(i * 2.1) * 0.05, 0)); return g; };
-  const exSpool = spoolOf('#d8342c'); exSpool.position.set(0.27, 0.13, 0);
-  const ext = group(1.7, 1.5225, 0.17, box(0.34, 0.02, 0.2, mat('#2f3033'), -0.08, 0.01, 0), cyl(0.028, 0.028, 0.26, steel, -0.06, 0.09, 0, 16).rotateZ(Math.PI / 2), cyl(0.036, 0.036, 0.06, mat('#e0a73a', { metalness: 0.7, roughness: 0.35 }), 0.04, 0.09, 0, 16).rotateZ(Math.PI / 2),
-    cyl(0.06, 0.022, 0.09, red, -0.14, 0.165, 0, 4), box(0.07, 0.09, 0.09, mat('#3a3b3f'), -0.215, 0.075, 0), cyl(0.004, 0.004, 0.2, red, 0.17, 0.13, 0, 6).rotateZ(Math.PI / 2 - 0.35), exSpool,
-    box(0.012, 0.14, 0.012, dark, 0.27, 0.07, -0.055), box(0.012, 0.14, 0.012, dark, 0.27, 0.07, 0.055));
+  // Filament extruder, after its CAD render: an upright on aluminium extrusion with the stepper on top,
+  // black hopper, yellow guard around the barrel, and a spool winding beside it
+  const rail = mat('#c5c8cc', { metalness: 0.8, roughness: 0.35 }), printed = mat('#1c1c1e', { roughness: 0.55 });
+  const spoolOf = (color, r = 0.1) => { const g = new THREE.Group(), side = mat('#5d5e62', { roughness: 0.5 }); g.add(cyl(r, r, 0.01, side, 0, 0, -0.035).rotateX(Math.PI / 2), cyl(r, r, 0.01, side, 0, 0, 0.035).rotateX(Math.PI / 2), cyl(r * 0.72, r * 0.72, 0.06, mat(color, { roughness: 0.55 }), 0, 0, 0).rotateX(Math.PI / 2), cyl(r * 0.2, r * 0.2, 0.09, printed, 0, 0, 0, 10).rotateX(Math.PI / 2)); for (let i = 0; i < 5; i++) g.add(box(r * 0.5, 0.012, 0.082, side, Math.cos(i * 1.257) * r * 0.5, Math.sin(i * 1.257) * r * 0.5, 0).rotateZ(i * 1.257)); return g; };
+  const exSpool = spoolOf('#77787c'); exSpool.position.set(0.2, 0.12, 0.02);
+  const guard = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 14, 5, true), new THREE.MeshBasicMaterial({ color: '#e8b923', wireframe: true }));
+  guard.position.set(-0.1, 0.25, 0.03);
+  const ext = group(1.7, 1.5225, 0.17, box(0.46, 0.028, 0.028, rail, 0.04, 0.014, -0.05), box(0.028, 0.028, 0.2, rail, -0.1, 0.014, 0.03), box(0.028, 0.028, 0.2, rail, 0.2, 0.014, 0.03),
+    box(0.03, 0.42, 0.03, rail, -0.1, 0.24, -0.05), box(0.06, 0.2, 0.012, printed, -0.1, 0.27, -0.03),
+    cyl(0.022, 0.022, 0.15, mat('#b08a2e', { metalness: 0.7, roughness: 0.4 }), -0.1, 0.25, 0.03, 14), guard,
+    cyl(0.085, 0.03, 0.075, printed, -0.1, 0.36, 0.03, 20), box(0.07, 0.02, 0.09, printed, -0.1, 0.405, 0.01),
+    cyl(0.03, 0.03, 0.05, rail, -0.1, 0.44, 0.03, 16), box(0.055, 0.03, 0.055, printed, -0.1, 0.48, 0.03), cyl(0.027, 0.027, 0.012, rail, -0.1, 0.5, 0.03, 16),
+    box(0.035, 0.11, 0.05, printed, -0.145, 0.2, -0.05), box(0.08, 0.05, 0.07, printed, -0.19, 0.045, 0.06).rotateY(0.4), box(0.05, 0.05, 0.05, printed, -0.1, 0.15, 0.03),
+    box(0.07, 0.04, 0.06, printed, 0.05, 0.048, 0.03), cyl(0.012, 0.012, 0.03, rail, 0.05, 0.08, 0.03, 10).rotateX(Math.PI / 2),
+    box(0.014, 0.12, 0.014, rail, 0.2, 0.06, -0.03), box(0.014, 0.12, 0.014, rail, 0.2, 0.06, 0.07), box(0.13, 0.09, 0.008, mat('#9a9c9f', { roughness: 0.5 }), 0.1, 0.075, -0.035), exSpool,
+    cyl(0.003, 0.003, 0.13, mat('#d8342c'), -0.03, 0.105, 0.03, 6).rotateZ(Math.PI / 2 - 0.25));
   ext.scale.setScalar(1.2);
   add('filament-extruder', ext, (t, it) => { exSpool.rotation.z = -t * (0.8 + it.k * 3); });
 
-  // PET bottle recycler: a bottle being pulled into filament
-  const teal = '#1fa59a';
-  const bottle = group(-0.17, 0.02, 0, cyl(0.05, 0.05, 0.17, mat('#bfe9e4', { transparent: true, opacity: 0.55, roughness: 0.08 }), 0, 0.085, 0, 20), cyl(0.018, 0.05, 0.05, mat('#bfe9e4', { transparent: true, opacity: 0.55, roughness: 0.08 }), 0, 0.195, 0, 20), cyl(0.02, 0.02, 0.022, mat(teal), 0, 0.23, 0, 14));
-  const petSpool = spoolOf(teal); petSpool.scale.setScalar(0.85); petSpool.position.set(0.2, 0.115, 0);
-  const pet = group(2.52, 1.5225, 0.17, box(0.56, 0.02, 0.2, mat('#2f3033'), 0, 0.01, 0), bottle, box(0.08, 0.07, 0.08, steel, 0.02, 0.055, 0), cyl(0.004, 0.004, 0.14, mat(teal), 0.1, 0.1, 0, 6).rotateZ(Math.PI / 2 - 0.2), petSpool,
-    box(0.012, 0.12, 0.012, dark, 0.2, 0.06, -0.05), box(0.012, 0.12, 0.012, dark, 0.2, 0.06, 0.05));
+  // PET bottle recycler, after its CAD render: black frame on two extrusions, the gear drive on top,
+  // the rod a bottle rides on, the blue LCD and the RAMPS board in front
+  const petCol = mat('#bfe9e4', { transparent: true, opacity: 0.5, roughness: 0.08 });
+  const bottle = group(0.02, 0.105, 0, cyl(0.04, 0.04, 0.14, petCol, 0, 0, 0, 18), cyl(0.014, 0.04, 0.04, petCol, 0, 0.09, 0, 18), cyl(0.016, 0.016, 0.018, mat('#1fa59a'), 0, 0.118, 0, 12));
+  bottle.rotation.z = -Math.PI / 2;
+  const lcd = group(-0.19, 0.045, 0.13, box(0.13, 0.06, 0.02, printed, 0, 0, 0), box(0.1, 0.034, 0.004, mat('#1c3fd6', { emissive: '#2a55ff', emissiveIntensity: 0.9 }), 0, 0.002, 0.011)); lcd.rotation.x = -0.6;
+  const pet = group(2.52, 1.5225, 0.17, box(0.5, 0.024, 0.024, printed, 0, 0.012, -0.07), box(0.5, 0.024, 0.024, printed, 0, 0.012, 0.07), box(0.5, 0.024, 0.024, printed, 0, 0.2, -0.02),
+    box(0.024, 0.024, 0.2, printed, -0.22, 0.012, 0), box(0.024, 0.024, 0.2, printed, 0.22, 0.012, 0),
+    cyl(0.006, 0.006, 0.6, rail, 0.02, 0.105, 0, 8).rotateZ(Math.PI / 2), bottle,
+    box(0.11, 0.06, 0.055, mat('#8d8f93', { roughness: 0.5 }), -0.06, 0.245, -0.02), cyl(0.035, 0.035, 0.03, mat('#77797d', { roughness: 0.5 }), 0.0, 0.245, 0.02, 16).rotateX(Math.PI / 2), cyl(0.022, 0.022, 0.05, printed, -0.13, 0.245, -0.02, 12).rotateZ(Math.PI / 2),
+    lcd, box(0.1, 0.008, 0.075, mat('#c2281f', { roughness: 0.4 }), 0.0, 0.03, 0.125), box(0.07, 0.012, 0.05, mat('#2456c9', { roughness: 0.4 }), 0.0, 0.042, 0.125), box(0.02, 0.016, 0.03, mat('#2fa84f'), 0.045, 0.046, 0.125));
+  for (const x of [-0.17, 0.17]) { const up = shade(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.022, 3), printed)); up.rotation.set(Math.PI / 2, 0, 0); up.rotation.order = 'YXZ'; up.rotation.y = Math.PI / 2; up.scale.set(1, 1, 1.25); up.position.set(x, 0.11, -0.005); pet.add(up); }
   pet.scale.setScalar(1.2);
-  add('pet-bottle-recycler', pet, (t, it) => { petSpool.rotation.z = -t * (0.7 + it.k * 3); bottle.rotation.y = t * 0.6; });
+  add('pet-bottle-recycler', pet, (t, it) => { bottle.rotation.x = t * (0.9 + it.k * 3); });
 
   // The book that holds the quieter projects, in a row of plain ones
   const spine = canvasTex(64, 256, (g) => { g.fillStyle = '#ffd966'; g.fillRect(0, 0, 64, 256); g.fillStyle = '#1c1c1c'; g.fillRect(8, 14, 48, 3); g.fillRect(8, 239, 48, 3); g.save(); g.translate(32, 128); g.rotate(Math.PI / 2); g.font = '700 26px Montserrat, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MORE PROJECTS', 0, 2); g.restore(); });
@@ -245,6 +285,32 @@ async function start() {
   const photos = new THREE.Group(); photos.rotation.y = Math.PI / 2;
   const hung = [[0.95, 0.68, './assets/photo-yosemite-pt1.webp', -1.5, 2.0], [0.5, 0.66, './assets/photo-birds.webp', -2.42, 2.12], [0.6, 0.44, './assets/photo-marine-reserve.webp', -2.4, 1.42], [0.55, 0.4, './assets/photo-hawks-canyon.webp', -1.35, 1.3]].map(([w, h, src, x, y]) => { const f = frame(w, h, src); f.position.set(x, y, 0); photos.add(f); return f; });
   add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), true);
+  // the degree, under the portrait
+  const diploma = canvasTex(512, 384, (g) => {
+    g.fillStyle = '#f6efdc'; g.fillRect(0, 0, 512, 384); g.strokeStyle = '#b8912f'; g.lineWidth = 6; g.strokeRect(16, 16, 480, 352); g.lineWidth = 1.5; g.strokeRect(26, 26, 460, 332);
+    g.fillStyle = '#1c1c1c'; g.textAlign = 'center'; g.font = '700 40px Georgia, serif'; g.fillText('PURDUE UNIVERSITY', 256, 96);
+    g.font = 'italic 20px Georgia, serif'; g.fillText('College of Engineering', 256, 130);
+    g.font = 'italic 34px Georgia, serif'; g.fillText('Tobi Spitz', 256, 196); g.font = '700 25px Georgia, serif'; g.fillText('Electrical Engineering', 256, 244);
+    g.fillStyle = '#cfb991'; g.beginPath(); g.arc(256, 306, 30, 0, 7); g.fill(); g.strokeStyle = '#8e6f3e'; g.lineWidth = 3; g.beginPath(); g.arc(256, 306, 22, 0, 7); g.stroke();
+  });
+  const degree = group(0.85, 1.4, 0, box(0.56, 0.44, 0.03, mat('#1c1c1c', { roughness: 0.4 }), 0, 0, 0.015), (() => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.375), new THREE.MeshBasicMaterial({ map: diploma, toneMapped: false })); p.position.z = 0.032; return p; })());
+  room.add(degree);
+
+  // Climate Action Plan: front-page news, propped against the left wall
+  const head = text(links.get('cap'), '.room-name').toUpperCase();
+  const paper = canvasTex(512, 704, (g) => {
+    g.fillStyle = '#ece6d6'; g.fillRect(0, 0, 512, 704); g.fillStyle = '#161616'; g.textAlign = 'center';
+    g.font = '700 46px Georgia, serif'; g.fillText('The Campus Times', 256, 62); g.fillRect(24, 78, 464, 4); g.fillRect(24, 86, 464, 1.5);
+    g.font = '900 64px Georgia, serif'; head.split(' ').reduce((rows, w) => { const last = rows[rows.length - 1]; if (last && g.measureText(last + ' ' + w).width < 460) rows[rows.length - 1] = last + ' ' + w; else rows.push(w); return rows; }, []).forEach((row, i) => g.fillText(row, 256, 160 + i * 66));
+    g.fillStyle = '#2e9e4f'; g.fillRect(24, 372, 220, 150); g.fillStyle = '#6fdc8c'; g.beginPath(); g.arc(134, 447, 48, 0, 7); g.fill();
+    g.fillStyle = '#55524b'; for (let c = 0; c < 2; c++) for (let i = 0; i < (c ? 24 : 12); i++) g.fillRect(c ? 264 : 24, (c ? 376 : 540) + i * 13, (c ? 224 : 220) - (i % 5 === 4 ? 60 : 0), 5);
+  });
+  const sheet = mat('#ece6d6', { roughness: 0.9 });
+  const news = group(0.1, 0, 1.75, box(0.52, 0.72, 0.012, [sheet, sheet, sheet, sheet, mat('#fff', { map: paper, roughness: 0.9 }), sheet], 0, 0.36, 0));
+  news.rotation.y = Math.PI / 2;
+  news.children[0].rotation.x = -0.2; news.children[0].position.z = 0.06;
+  add('cap', news, (t, it) => { news.children[0].rotation.x = -0.2 - it.k * 0.06 + Math.sin(t * 0.9) * 0.008; });
+
   // a camera on the top shelf belongs to Photography too
   const cam = group(2.55, 2.2225, 0.17, box(0.2, 0.12, 0.09, mat('#232326', { roughness: 0.45 }), 0, 0.06, 0), box(0.07, 0.035, 0.07, mat('#232326'), -0.01, 0.135, 0), cyl(0.045, 0.05, 0.1, mat('#18181a', { roughness: 0.35 }), 0.01, 0.06, 0.09, 20).rotateX(Math.PI / 2), cyl(0.036, 0.036, 0.004, mat('#4a6a8f', { metalness: 0.9, roughness: 0.08 }), 0.01, 0.06, 0.142, 20).rotateX(Math.PI / 2), cyl(0.012, 0.012, 0.012, mat('#c33'), -0.07, 0.126, 0.01, 10));
   cam.rotation.y = 0.35;
@@ -271,7 +337,6 @@ async function start() {
   const hits = items.map((i) => i.hit), groups = items.map((i) => i.g);
   items.forEach((i) => { i.g.userData.owner = i; });
   let current = null, pinned = null;
-  const text = (a, sel) => a.querySelector(sel)?.textContent.trim() || '';
   const show = (id) => {
     if (id === current) return; current = id; dirty = true;
     links.forEach((a, k) => a.classList.toggle('is-active', k === id));
