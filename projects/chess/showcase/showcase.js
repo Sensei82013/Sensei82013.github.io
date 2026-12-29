@@ -93,9 +93,9 @@ async function start() {
   const TILES = { A1: [-224, 0], E1: [0, 0], A5: [-224, -224], E5: [0, -224] };     // west edge x, north edge z
   const loader = new THREE.TextureLoader();
   const layerMap = (name) => loader.loadAsync(at(`./${name}.webp`)).then((t) => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = small ? 4 : 8; return t; });
-  const texNames = Object.keys(TILES).flatMap((k) => [`t${k}-top`, `t${k}-bot`]);
+  const texNames = [...Object.keys(TILES).map((k) => 't' + k), 'pD', 'pC'].flatMap((k) => [`${k}-top`, `${k}-bot`]);
   const [gltf, menGltf, ...maps] = await Promise.all([
-    new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb?v=73521ad5'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
+    new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb?v=7670d7dc'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(at('./men.glb?v=7f069c8c')),
     ...texNames.map(layerMap),
   ]);
@@ -126,6 +126,28 @@ async function start() {
   };
 
   const M = (o) => new THREE.MeshStandardMaterial(o);
+  // The pawn's two round boards, green as ordered. On the coil board, charge lights the outer coil and tag the inner one.
+  const coils = { charge: { value: 0 }, tagged: { value: 0 } }, dark = { charge: { value: 0 }, tagged: { value: 0 } };
+  const roundMat = (map, lit) => { const m = M({ side: THREE.DoubleSide, envMapIntensity: 0.5 });
+    m.onBeforeCompile = (s) => { s.uniforms.layers = { value: map }; Object.assign(s.uniforms, lit);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLay;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay = uv;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLay; uniform sampler2D layers; uniform float charge, tagged;')
+        .replace('#include <map_fragment>', `vec3 l = texture2D(layers, vLay).rgb; float bare = l.b * (1.0 - l.r); vec3 c = mix(vec3(0.004, 0.045, 0.02), vec3(0.012, 0.14, 0.055), l.g); c = mix(c, vec3(0.6), bare * l.g); c = mix(c, vec3(0.8), l.r); diffuseColor.rgb = c;
+          float outer = step(11.5, distance(vLay, vec2(0.5)) * 32.0); vec3 lGlow = l.g * (1.0 - l.b) * mix(vec3(0.0, 0.72, 1.0) * tagged, vec3(1.0, 0.36, 0.02) * charge, outer) * 1.5;`)
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += lGlow;')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.42, 0.3, bare * l.g);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.85 * bare * l.g;'); };
+    m.customProgramCacheKey = () => 'cb-round'; return m; };
+  // The supercapacitor's sleeve, printed like the real part, with its usable charge as a glow (level 0 to 1).
+  const gauge = { level: { value: 1 }, on: { value: 0 } }, CAP = [15.1, 37.4];
+  const capMat = () => { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#12349a'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#e9edf5';
+    for (const x of [0, 512]) { g.fillRect(x + 6, 0, 74, 512); g.fillStyle = '#12349a'; for (let y = 40; y < 512; y += 110) g.fillRect(x + 24, y, 38, 12); g.fillStyle = '#e9edf5'; g.save(); g.translate(x + 300, 256); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.font = '700 128px "Roboto Mono", monospace'; g.fillText('5 F', 0, 0); g.font = '500 62px "Roboto Mono", monospace'; g.fillText('2.7 V', 0, 82); g.restore(); }
+    const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = THREE.RepeatWrapping;
+    const m = M({ map, roughness: 0.3 }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, gauge);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = uv.y;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform float level, on;')
+        .replace('#include <emissivemap_fragment>', 'float full = step(vUp, level), bar = step(0.05, fract(vUp * 4.0 + 0.025)); totalEmissiveRadiance += vec3(0.0, 0.3, 0.05) * full * bar * on; diffuseColor.rgb *= mix(1.0, mix(0.35, 1.0, full), on); diffuseColor.r *= 1.0 - 0.5 * on * full;'); };
+    m.customProgramCacheKey = () => 'cb-cap'; return m; };
   const bend = { value: 0 }, mark = { value: 0 }, magMat = M({ color: 0xd6dae0, roughness: 0.22, metalness: 1, emissive: 0x00dcff, emissiveIntensity: 0 });
   const look = {
     // The four hooks on the centre post bend out of the link PCB's way (bend, in mm at their tips).
@@ -141,8 +163,8 @@ async function start() {
     mask: () => M({ color: 0x15171b, roughness: 0.4 }),
     fr4: () => M({ color: 0x3d3a2c, roughness: 0.8, side: THREE.DoubleSide }),
     shell: () => M({ color: 0xf1f1ee, roughness: 0.5 }), chassis: () => M({ color: 0x8fb4cc, roughness: 0.55 }), hub: () => M({ color: 0xffa000, roughness: 0.5 }),
-    tyre: () => M({ color: 0x17181b, roughness: 0.85 }), steel: () => M({ color: 0xc3c7cd, roughness: 0.28, metalness: 1 }), pcbgreen: () => M({ color: 0x101214, roughness: 0.4 }),
-    felt: () => M({ color: 0x9b1c26, roughness: 1 }), cap: () => M({ color: 0x1f56d8, roughness: 0.35 }), ledred: () => M({ color: 0xff2020, roughness: 0.25, emissive: 0xff1010, emissiveIntensity: 0.35 }),
+    tyre: () => M({ color: 0x17181b, roughness: 0.85 }), steel: () => M({ color: 0xc3c7cd, roughness: 0.28, metalness: 1 }), 
+    felt: () => M({ color: 0x9b1c26, roughness: 1 }), cap: capMat, ledred: () => M({ color: 0xff2020, roughness: 0.25, emissive: 0xff1010, emissiveIntensity: 0.35 }),
     clear: () => M({ color: 0xd9ecf5, roughness: 0.15, transparent: true, opacity: 0.75 }), chip: () => M({ color: 0x4a4d54, roughness: 0.45, metalness: 0.3 }),
   };
   const model = new THREE.Group(); scene.add(model);
@@ -155,7 +177,7 @@ async function start() {
   gltf.scene.traverse((o) => {
     if (!o.isMesh) return;
     const [g, m] = (o.name || o.parent.name).split('__');
-    const geo = o.geometry.clone(); for (const n of ['position', 'normal']) { const a = geo.attributes[n]; if (!a) continue; const f = new Float32Array(a.count * 3); const v = new THREE.Vector3();
+    const geo = m === 'cap' ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const n of ['position', 'normal']) { const a = geo.attributes[n]; if (!a) continue; const f = new Float32Array(a.count * 3); const v = new THREE.Vector3();
       for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); if (n === 'position') { v.applyMatrix4(o.matrixWorld); if (LIFT[m]) v.addScaledVector(nv.fromBufferAttribute(geo.attributes.normal, i), LIFT[m]); } v.toArray(f, i * 3); } geo.setAttribute(n, new THREE.BufferAttribute(f, 3)); }
     geo.computeBoundingBox(); geo.computeBoundingSphere();
     const face = m === 'face' && g.match(/^t(..)_(top|bot)$/);
@@ -168,6 +190,12 @@ async function start() {
         for (const [i, kind] of ['cu', 'mask', 'silk'].entries()) { const l = put(`l${face[2]}_${kind}`, new THREE.Mesh(geo, faceMat(map, kind)), i + 2); l.position.y = s * 0.03 * (i + 1); } }
       return;
     }
+    const round = g.match(/^p([DC])_(top|bot)$/);
+    if (round || m === 'cap') { const p = geo.attributes.position, uv = new Float32Array(p.count * 2);
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); uv[i * 2] = round ? x / 32 + 0.5 : 0.5 - Math.atan2(z, x) / Math.PI / 2; uv[i * 2 + 1] = round ? z / 32 + 0.5 : (y - CAP[0]) / (CAP[1] - CAP[0]); }
+      if (!round) for (let i = 0; i < p.count; i += 3) { const t = [i, i + 1, i + 2]; if (Math.max(...t.map((v) => uv[v * 2])) - Math.min(...t.map((v) => uv[v * 2])) > 0.5) for (const v of t) if (uv[v * 2] < 0.5) uv[v * 2] += 1; }
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+    if (round) { put(round[1] === 'D' ? 'p_main_pcb' : 'p_coil_pcb', new THREE.Mesh(geo, roundMat(tex[`p${round[1]}-${round[2]}`], round[1] === 'C' ? coils : dark))).castShadow = true; return; }
     const src = o.material, hsl = src.color.getHSL({});
     const mat = look[m]?.() ?? M({ color: src.color, roughness: 0.45, metalness: hsl.s < 0.12 && hsl.l > 0.4 || hsl.s > 0.3 && hsl.h > 0.06 && hsl.h < 0.16 ? 0.85 : 0.1 });
     if (m === 'ring') rings.push(mat);
@@ -232,6 +260,8 @@ async function start() {
   // move: group offsets in mm; hide: groups faded out; flip: tiles turned over; hinge: controller tile tipped up about the board's centre, in degrees; t: camera target; fit: [width, height] in mm to frame; dim: room lights down.
   // when: the part of the scroll to this step in which a group moves or fades, so parts leave before others arrive.
   // scan, flow, sound, click, snap, rings, join, lift: how strongly that step's own animation plays.
+  // Close-ups of the robot pawn: everything else fades, and the pawn's own parts stay where the exploded step left them.
+  const FLOOR = [...BASE, ...LINK, ...T4], SUNK = { men: SKY, ...all(FLOOR, [0, -330, 0]) }, only = (...n) => ['men', ...FLOOR, ...PAWNS.filter((q) => !n.includes(q))];
   const STATES = [
     { az: -30, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS] },
     { az: -16, el: 56, t: [0, 50, 0], fit: [560, 500], dim: 1, wave: 1, move: { men: SKY }, hide: ['men', ...PAWNS] },
@@ -248,10 +278,24 @@ async function start() {
     { az: 135, el: 24, t: [196, 62, -196], fit: [180, 150], lift: 1, head: 1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS], when: { base: [0, 0.5], link: [0, 0.6], guide: [0, 0.6], t: [0.35, 0.95] } },
     { az: 292, el: 12, t: [-243, 32, 110], fit: [190, 120], hush: 1, head: 1.1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS] },
     { az: 326, el: 27, t: [25, 72, 72], fit: [190, 135], drive: 1, move: { men: SKY }, hide: ['men'], when: { p_: [0.55, 1] } },
-    { az: 388, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, move: { men: SKY, ...all([...BASE, ...LINK, ...T4], [0, -330, 0]) }, hide: ['men', ...T4, ...BASE, ...LINK] },
+    { az: 388, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, move: SUNK, hide: ['men', ...FLOOR] },
+    { az: 372, el: 50, t: [25, 100, 75], fit: [44, 36], pawn: 1, room: 1.25, head: 0.7, move: SUNK, hide: only('p_main_pcb', 'p_chips') },
+    { az: 338, el: 56, t: [25, 54, 75], fit: [44, 38], pawn: 1, coil: 1, room: 1.15, head: 0.35, move: SUNK, hide: only('p_coil_pcb') },
+    { az: 392, el: 24, t: [25, 109, 75], fit: [40, 36], pawn: 1, cap: 1, up: 0.07, upShort: 0.03, room: 1.15, head: 0.6, move: SUNK, hide: only('p_supercap', 'p_main_pcb', 'p_chips') },
+    { az: 322, el: 20, t: [25, 78, 75], fit: [150, 90], drive: 1, ghost: 1, up: 0.13, upShort: 0.135, room: 1.05, head: 0.3, move: { men: SKY }, hide: ['men'] },
     { az: 330, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS], when: { p_: [0, 0.4], men: [0.3, 1] } },
   ];
   // Tiles turn about their own centre line.
+  // Names on the close-ups: group, point in the pawn's own mm, text, and the leader's angle and length on screen.
+  const TAGS = {
+    16: [['p_main_pcb', [0, 14.6, -4.7], 'Processor', -88, 2.3], ['p_main_pcb', [0, 14.1, -12.1], 'NFC tag chip', -14, 1.1], ['p_main_pcb', [-5.1, 14.4, -10.9], 'Gyro', -140, 0.7], ['p_main_pcb', [-6.2, 14.3, 1.6], '4 motor drivers', 168, 1.3], ['p_main_pcb', [12.2, 14.8, -1.9], '5 V supply', 8, 0.6], ['p_main_pcb', [2.2, 14.7, 5], 'Charging rectifier', 58, 2.1]],
+    17: [['p_coil_pcb', [10.4, 1.9, 10.4], 'Charging coil, 6 turns', 60, 0.6, '#ff8a1f'], ['p_coil_pcb', [-9.1, 1.9, -2], 'Tag coil, 8 turns', -140, 1.5, '#00dcff']],
+    18: [['p_supercap', [3, 37.2, 0], '5 F supercapacitor', -35, 0.8, '#14e646'], ['p_main_pcb', [12, 13.7, 4], 'Drive board', 25, 0.7]],
+  };
+  const tagBox = stage.appendChild(document.createElement('div')); tagBox.className = 'cb-tags'; tagBox.setAttribute('aria-hidden', 'true');
+  const tags = Object.entries(TAGS).flatMap(([i, l]) => l.map(([g, at, text, turn, len, c]) => { const el = tagBox.appendChild(document.createElement('p')), line = el.appendChild(document.createElement('i')), name = el.appendChild(document.createElement('span')); name.textContent = text; if (c) el.style.setProperty('--c', c);
+    return { i: +i, g: groups[g], at: new THREE.Vector3(...at), el, line, name, len, cos: Math.cos(turn * Math.PI / 180), sin: Math.sin(turn * Math.PI / 180) }; }));
+  const meter = root.querySelector('.cb-gauge'), say = root.querySelector('[data-cb-say]');
   const HUB = Object.fromEntries(['tA1', 'gA1', ...PARTS, ...Object.keys(LAY), 'tE1', 'tA5', 'tE5', 'gE1', 'gA5', 'gE5'].map((n) => [n, [DIR[(RIDE[n] ?? n).slice(1)][0] * 112, 52.8]]));
   // A lifted tile hinges on the link guide at the board's centre.
   const PIVOT = new THREE.Vector3(0, 53, 0), TIP = { tA1: new THREE.Vector3(-1, 0, -1).normalize(), tE5: new THREE.Vector3(1, 0, 1).normalize() }, tip = new THREE.Quaternion();
@@ -276,7 +320,7 @@ async function start() {
     const i = Math.min(STATES.length - 2, Math.floor(progress)), k = ease(progress - i), A = STATES[i], B = STATES[i + 1], windows = Object.entries(B.when ?? {}), f = snap ? 1 : 1 - Math.exp(-dt * 7); snap = false;
     const lay = num(A, B, 'lay', k), dim = num(A, B, 'dim', k), wave = num(A, B, 'wave', k), play = num(A, B, 'play', k), drive = num(A, B, 'drive', k), boom = num(A, B, 'pawn', k);
     const at = (n) => { const w = windows.find(([key]) => n.startsWith(key))?.[1]; return w ? ease(Math.min(1, Math.max(0, (progress - i - w[0]) / (w[1] - w[0])))) : k; };
-    const [scan, flow, sound, click, snapIn, ringUp, join, lift, hush] = ['scan', 'flow', 'sound', 'click', 'snap', 'rings', 'join', 'lift', 'hush'].map((p) => num(A, B, p, k));
+    const [scan, flow, sound, click, snapIn, ringUp, join, lift, hush, coil, cap, ghost] = ['scan', 'flow', 'sound', 'click', 'snap', 'rings', 'join', 'lift', 'hush', 'coil', 'cap', 'ghost'].map((p) => num(A, B, p, k));
     // Each step's own loop: 0 apart, 1 home. A still holds the pose that shows most.
     const loop = (period, down, hold, up, pose) => { if (centred) return pose; const c = (now / 1000) % period; return c < down ? ease(c / down) : c < down + hold ? 1 : c < down + hold + up ? 1 - ease((c - down - hold) / up) : 0; };
     const tClick = loop(5, 1.5, 1.4, 1.5, 0), tLink = loop(6.4, 1.6, 3, 1.2, 0.35), tGuide = centred ? 0.1 : ease(Math.min(1, Math.max(0, ((now / 1000) % 6.4 - 1.5) / 0.9))) * (tLink || 0), tJoin = loop(5.4, 1.7, 1.2, 1.7, 0), tLift = loop(5, 1.5, 1.2, 1.5, 0.8);
@@ -296,16 +340,21 @@ async function start() {
       const seen = (S) => !(S.hide?.includes(n) || S.hide?.includes(own) || n === 'tag' && !S.tag), was = seen(A), will = seen(B), op = was === will ? +was : will ? ease(Math.min(1, kn / 0.4)) : 1 - ease(Math.max(0, kn - 0.6) / 0.4); g.userData.op = op;     // fades happen at the far end of the move
       g.visible = op > 0.02;
       if (n[0] === 'g' && n.length === 3) { g.visible = play + wave + drive > 0.01; continue; }
-      for (const m of g.children) { const mat = m.material, clear = mat.userData.clear || op < 0.99; if (mat === magMat) continue; mat.opacity = (mat.userData.base ?? 1) * op * (n.endsWith('_mask') ? 1.2 - 0.2 * lay : 1); if (mat.transparent !== clear) { mat.transparent = clear; mat.needsUpdate = true; } }
+      for (const m of g.children) { const mat = m.material, see = n === 'p_Shell' ? 1 - 0.84 * ghost : 1, clear = mat.userData.clear || op * see < 0.99; if (mat === magMat) continue; mat.depthWrite = see > 0.99; mat.opacity = (mat.userData.base ?? 1) * op * see * (n.endsWith('_mask') ? 1.2 - 0.2 * lay : 1); if (mat.transparent !== clear) { mat.transparent = clear; mat.needsUpdate = true; } }
     }
     // The controller tile splits into its layers.
     const apart = Math.abs(groups.ltop_silk.userData.off.y - groups.tA1.userData.off.y) > 0.6;
     for (const n of Object.keys(LAY)) groups[n].visible &&= apart;
     for (const m of groups.tA1.children) if (m.userData.whole) m.visible = !apart;
     // Robot pawn: rolls from e2 to e4, waits, rolls back; at the exploded step it comes apart.
-    const cyc = (now / 1000) % 9, roll = cyc < 3 ? ease(cyc / 3) : cyc < 4.5 ? 1 : cyc < 7.5 ? 1 - ease((cyc - 4.5) / 3) : 0;
+    const cyc = centred ? 2.4 : (now / 1000) % 9, roll = cyc < 3 ? ease(cyc / 3) : cyc < 4.5 ? 1 : cyc < 7.5 ? 1 - ease((cyc - 4.5) / 3) : 0;
     pawnZ.v = lerp(pawnZ.v, lerp(75, 125 - 100 * roll, drive), f);
-    for (const n of PAWNS) { const [dx, dy] = PAWN[n], g = groups[n]; g.position.set(25 + dx * boom, 53.6 + dy * boom * 0.86, pawnZ.v); g.position.y += boom * 12 + (1 - g.userData.op) * 60; }
+    for (const n of PAWNS) { const [dx, dy] = PAWN[n], g = groups[n], y = n === 'p_supercap' ? lerp(dy, PAWN.p_main_pcb[1], cap) : dy; g.position.set(25 + dx * boom, 53.6 + y * boom * 0.86, pawnZ.v); g.position.y += boom * 12 + (1 - g.userData.op) * (boom > 0.5 && dy < 24 ? -40 : 60); }
+    // Usable charge: a 100 mm move takes a quarter of it, then the square's coil puts it back.
+    const leg = cyc % 4.5, rest = Math.max(0, (leg - 3) / 1.5), topUp = ghost > 0.5 && leg > 3;
+    gauge.on.value = Math.max(cap, ghost); gauge.level.value = ghost > 0.5 ? (leg < 3 ? 1 - 0.25 * ease(leg / 3) : 0.75 + 0.25 * rest) : centred ? 0.76 : 0.02 + loop(7, 4, 2, 0.8, 1);
+    const beatC = centred ? 0.5 : 0.5 + 0.5 * Math.sin(now / 900); coils.charge.value = coil * (centred ? 1 : ease(beatC)); coils.tagged.value = coil * (centred ? 1 : ease(1 - beatC));
+    if (meter && ghost > 0.5) { meter.style.setProperty('--level', gauge.level.value.toFixed(3)); const t = topUp ? 'Topping up: about 45 s, sped up here' : 'Driving 100 mm: one block'; if (say && say.textContent !== t) say.textContent = t; }
     // Pieces hop to their squares; taken ones shrink away.
     for (const q of men) { if (q.t < 1) q.t = Math.min(1, q.t + dt / 0.55); const e = ease(q.t); q.out = lerp(q.out, q.p.alive ? 0 : 1, centred ? 1 : 1 - Math.exp(-dt * 9));
       q.m.position.set(lerp(q.from.x, q.to[0], e), 53.7 + Math.sin(e * Math.PI) * (q.t < 1 ? q.hop : 0), lerp(q.from.z, q.to[1], e)); q.m.scale.setScalar(Math.max(0.001, 1 - q.out)); q.m.visible = q.out < 0.97; }
@@ -327,12 +376,13 @@ async function start() {
     // Readers scan square by square and stop on the piece they find; light runs along the traces; the speaker, the hooks and the magnets.
     const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], beat = centred ? 99 : (s % 7.4) / 0.28, found = beat >= order.length, sq = found ? 10 : order[Math.floor(beat)], hue = found ? LED.move : LED.from;
     xray.xray.value = num(A, B, 'xray', k); xray.flow.value = flow * 1.5; xray.trail.value = centred ? 0.42 : s * 0.16; xray.spot.value.set((sq % 4 * 50 + 49) / 224, (175 - Math.floor(sq / 4) * 50) / 224); xray.spotCol.value.set(hue).multiplyScalar(scan * 1.6); xray.mat.envMapIntensity = 0.22 + 0.6 * xray.xray.value;
-    const w = Math.max(scan, sound, hush), kind = scan === w ? 0 : sound === w ? 1 : 2;
-    for (const [j, m] of waves.entries()) { m.visible = w > 0.02; if (!m.visible) continue; const c = ((centred ? 0.5 : s * [0.9, 0.7, 0.55][kind]) + j / 4) % 1;
+    const field = coil * coils.charge.value + (topUp ? ghost : 0), w = Math.max(scan, sound, hush, field), kind = scan === w ? 0 : sound === w ? 1 : hush === w ? 2 : 3;
+    for (const [j, m] of waves.entries()) { m.visible = w > 0.02; if (!m.visible) continue; const c = ((centred ? 0.5 : s * [0.9, 0.7, 0.55, 0.8][kind]) + j / 4) % 1;
       if (kind === 0) { m.position.set(X(sq % 4), 54 + UP + c * (found ? 24 : 16), Z(Math.floor(sq / 4))); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(15.5 - c * 4); }
       if (kind === 1) { m.position.set(-17.5, 74 + UP + c * 26, 186); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(6 + c * 16); }
       if (kind === 2) { m.position.set(-246 - c * 46, 38, 110); m.rotation.set(0, Math.PI / 2, 0); m.scale.setScalar(8 + c * 30); }
-      m.material.color.set(kind ? '#ffc828' : hue); m.material.opacity = w * 0.9 * Math.sin(c * Math.PI); }
+      if (kind === 3) { m.position.set(25, coil > ghost ? 38 + c * 15 : 54 + c * 14, pawnZ.v); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(coil > ghost ? 14.4 : 17.5); }
+      m.material.color.set(kind === 3 ? '#ff8a1f' : kind ? '#ffc828' : hue); m.material.opacity = w * 0.9 * Math.sin(c * Math.PI); }
     mark.value = snapIn; const gapUp = groups.link.userData.off.y; bend.value = snapIn * 0.75 * Math.max(0, 1 - Math.abs(gapUp - 1.6) / 1.6);
     magMat.emissiveIntensity = 0.5 * Math.max(click * tClick, join * tJoin, 0);
 
@@ -341,11 +391,16 @@ async function start() {
     cur.t.lerp(ta.fromArray(A.t).lerp(tb.fromArray(B.t), k), cf); cur.w = lerp(cur.w, lerp(A.fit[0], B.fit[0], k), cf); cur.h = lerp(cur.h, lerp(A.fit[1], B.fit[1], k), cf);
     if (stage.dataset.drag === undefined) drag *= Math.exp(-dt * 0.6);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), span = wide ? 0.6 : 0.94, tall = wide ? 0.78 : centred ? 0.9 : 0.4;
-    const dist = Math.max(cur.h / tall / 2 / tan, cur.w / span / 2 / (tan * camera.aspect)), az = THREE.MathUtils.degToRad(cur.az + drag + (centred ? 0 : Math.sin(now / 3800) * 4)), el = THREE.MathUtils.degToRad(cur.el);
+    if (!wide && !centred) camera.setViewOffset(W, H, 0, H * (0.05 + num(A, B, H < 768 ? 'upShort' : 'up', k)), W, H);
+    const room = wide || centred ? 1 : lerp(A.room ?? 1, B.room ?? 1, k) * (H < 768 ? 1 + 0.4 * Math.max(boom, ghost) : 1), dist = room * Math.max(cur.h / tall / 2 / tan, cur.w / span / 2 / (tan * camera.aspect)), az = THREE.MathUtils.degToRad(cur.az + drag + (centred ? 0 : Math.sin(now / 3800) * 4)), el = THREE.MathUtils.degToRad(cur.el);
     camera.position.set(cur.t.x + dist * Math.cos(el) * Math.sin(az), cur.t.y + dist * Math.sin(el), cur.t.z + dist * Math.cos(el) * Math.cos(az)); camera.lookAt(cur.t);
     head.position.copy(camera.position); head.target.position.copy(cur.t);
     renderer.render(scene, camera);
     game.watch?.(visible && play > 0.3);
+    for (const t of tags) { const on = Math.max(0, 1 - Math.max(0, Math.abs(progress - t.i) - 0.12) * 6); t.el.style.opacity = on; if (!on) continue;
+      ta.copy(t.at).add(t.g.position).project(camera); const px = (ta.x + 1) / 2 * W, py = (1 - ta.y) / 2 * H, len = t.len * Math.min(W, H) * (small ? 0.09 : 0.1);
+      t.el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; const w = t.name.offsetWidth, left = t.cos < 0 ? t.cos * len - w : t.cos * len, x = Math.max(6 - px, Math.min(W - (wide ? 46 : 8) - w - px, left)), y = t.sin * len, end = t.cos < 0 ? x + w : x;
+      t.line.style.width = `${Math.hypot(end, y)}px`; t.line.style.transform = `rotate(${Math.atan2(y, end)}rad)`; t.name.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateY(-50%)`; }
 
     const idx = Math.round(progress);
     if (idx !== active) { active = idx; steps.forEach((el2, j) => el2.classList.toggle('is-active', j === idx)); dots.forEach((d, j) => (j === idx ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'))); }
