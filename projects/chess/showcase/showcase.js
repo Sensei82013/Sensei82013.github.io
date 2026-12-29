@@ -385,7 +385,9 @@ async function start() {
       if (kind === 2) { m.position.set(-246 - c * 46, 38, 110); m.rotation.set(0, Math.PI / 2, 0); m.scale.setScalar(8 + c * 30); }
       if (kind === 3) { m.position.set(25, coil > ghost ? 38 + c * 15 : 54 + c * 14, pawnZ.v); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(coil > ghost ? 14.4 : 17.5); }
       m.material.color.set(kind === 3 ? '#ff8a1f' : kind ? '#ffc828' : hue); m.material.opacity = w * 0.9 * Math.sin(c * Math.PI); }
-    mark.value = snapIn; const gapUp = groups.link.userData.off.y; bend.value = snapIn * 0.75 * Math.max(0, 1 - Math.abs(gapUp - 1.6) / 1.6);
+    mark.value = snapIn;
+    const gapUp = groups.link.userData.off.y;
+    bend.value = 0.75 * ease(Math.max(0, Math.min(1, gapUp / 0.55, (3.4 - gapUp) / 0.9)));
     magMat.emissiveIntensity = 0.5 * Math.max(click * tClick, join * tJoin, 0);
 
     const cf = centred ? 1 : f;
