@@ -45,7 +45,7 @@ h3 { font-size: 1.15rem; }
 .wrap { width: min(100% - 3rem, 67rem); margin-inline: auto; }
 .skip { position: absolute; top: -5rem; left: 1rem; padding: .55rem .8rem; background: #fff; z-index: 2; }
 .skip:focus { top: 1rem; }
-.connect-bar { display: flex; justify-content: center; padding: .8rem 1rem; background: #000; }
+.connect-bar { display: flex; justify-content: center; gap: 12px; padding: .8rem 1rem; background: #000; }
 .connect-bar a { padding: .3rem 1.2rem; border: 1px solid #fff; border-radius: 3px; color: #fff; text-decoration: none; }
 .connect-bar a:hover { background: #252525; }
 .connect-bar a:focus-visible { outline-color: #fff; }
@@ -156,6 +156,7 @@ h1, h2, h3 { overflow-wrap: normal; }
 .connect-bar { position: sticky; top: 0; z-index: 60; height: 64px; align-items: center; padding: 8px 16px; }
 .connect-bar a { font-size: 16px; line-height: 24px; padding: 4px 24px; }
 .connect-bar a span { font-family: Arial, sans-serif; font-variant-emoji: text; }
+.connect-bar a img { display: block; }
 .site-header { position: sticky; top: 64px; background: transparent; z-index: 50; }
 /* Frosted, translucent bar; the blur sits on a pseudo-element so the mobile drawer stays fixed to the viewport. */
 .site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / .5); -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4); }
@@ -192,7 +193,6 @@ h1, h2, h3 { overflow-wrap: normal; }
 .site-footer a { color: #69f; }
 .site-footer .footer-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; width: min(89%, 1280px); min-height: 145px; padding: 32px 8px 38px; gap: 32px; }
 .footer-inner p { font: 400 18.6667px/36px var(--mono); }
-.footer-inner small { display: block; margin-top: 10.6667px; font: 400 10.6667px/16px Montserrat, sans-serif; }
 .footer-inner p a { overflow-wrap: anywhere; }
 .footer-inner p > a { font-size: 24px; }
 .footer-inner p > a > span { font-size: 18.6667px; }
