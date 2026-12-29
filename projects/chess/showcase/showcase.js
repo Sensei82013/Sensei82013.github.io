@@ -254,7 +254,8 @@ async function start() {
   // Groups that ride on another: they take its moves and fades, and their own offset only says how far they stand from it.
   const PARTS = ['A1parts', 'A1spk', 'A1esp'], RIDE = { tag: 'tA1', ...all([...Object.keys(LAY), ...PARTS], 'tA1'), ...Object.fromEntries(G4.map((g) => [g, 't' + g.slice(1)])), ...Object.fromEntries(['ring', 'magx', 'magy', 'magc', 'magp'].flatMap((k) => Q4.map((q) => [`${k}_${q}`, `base_${q}`]))) };
   const SKY = [0, 330, 0], HERE = [0, UP, 0], A1 = { tA1: HERE };
-  const GONE = { ...spread(BASE, 60, -620), link: [0, -620, 0], guide: [0, -620, 0] };                        // base out of the picture, below
+  const LINK_UP = { link: [0, 22, 0], guide: [0, 38, 0] };
+  const GONE = { ...spread(BASE, 60, -620), ...LINK_UP };
   const AWAY = { ...spread(['tE5'], 520, UP), tE1: [760, UP, 260], tA5: [-260, UP, -760] };     // the other tiles, off to the sides
   const OFF = ['men', ...BASE, ...LINK, 'tE1', 'tA5', 'tE5', ...PAWNS], NOTILES = ['men', ...T4, ...PAWNS], LIFTED = tiles(170, 330), GAP = 34;
   // move: group offsets in mm; hide: groups faded out; flip: tiles turned over; hinge: controller tile tipped up about the board's centre, in degrees; t: camera target; fit: [width, height] in mm to frame; dim: room lights down.
@@ -271,11 +272,11 @@ async function start() {
     { az: 34, el: 25, t: [-112, 46 + UP, 112], fit: [350, 400], flip: 1, lay: 1, head: 0.8, move: { ...GONE, ...AWAY, ...A1, men: SKY, ...all(PARTS, [0, UP + OPEN, 0]), ...Object.fromEntries(Object.entries(LAY).map(([n, y]) => [n, [0, UP + y, 0]])) }, hide: OFF, when: { flip: [0, 0.5], l: [0.45, 1], A1: [0.45, 1] } },
     { az: 44, el: 36, t: [-18, 66 + UP, 184], fit: [92, 78], flip: 1, sound: 1, head: 0.8, move: { ...GONE, ...AWAY, ...A1, A1spk: [0, UP + 12, 0], men: SKY }, hide: OFF, when: { l: [0, 0.5], A1: [0, 0.5] } },
     { az: 26, el: 42, t: [-16, 59 + UP, 100], fit: [66, 52], flip: 1, head: 0.35, move: { ...GONE, ...AWAY, ...A1, A1esp: [0, UP + 9, 0], men: SKY }, hide: OFF },
-    { az: -98, el: 10, t: [-6, 61, 10], fit: [84, 64], hinge: 34, click: 1, head: 1.1, shade: 1, move: { ...LIFTED, tA1: [0, 0, 0], men: SKY }, hide: ['men', 'tE1', 'tA5', 'tE5', ...PAWNS], when: { flip: [0, 0.4], base: [0.15, 0.7], link: [0.15, 0.7], guide: [0.15, 0.7], tA1: [0.3, 0.8], hinge: [0.45, 1] } },
-    { az: -60, el: 37, t: [0, 56, 0], fit: [68, 54], snap: 1, head: 1.1, shade: 1, move: { ...LIFTED, link: [0, 22, 0], guide: [0, 38, 0], men: SKY }, hide: NOTILES, when: { tA1: [0, 0.6], link: [0.4, 1], guide: [0.4, 1] } },
+    { az: -98, el: 10, t: [-6, 61, 10], fit: [84, 64], hinge: 34, click: 1, head: 1.1, shade: 1, move: { ...LIFTED, tA1: [0, 0, 0], men: SKY }, hide: ['men', 'tE1', 'tA5', 'tE5', ...PAWNS], when: { flip: [0, 0.3], base: [0.05, 0.36], link: [0.4, 0.69], guide: [0.4, 0.69], tA1: [0.71, 1], hinge: [0.35, 0.69], mobileTarget: [0, 0.55] } },
+    { az: -60, el: 37, t: [0, 56, 0], fit: [68, 54], snap: 1, head: 1.1, shade: 1, move: { ...LIFTED, ...LINK_UP, men: SKY }, hide: NOTILES, when: { tA1: [0, 0.55], link: [0.6, 1], guide: [0.6, 1] } },
     { az: -26, el: 33, t: [-92, 54, 96], fit: [190, 140], rings: 1, head: 1, shade: 1, move: { ...LIFTED, ...all(RING, [0, 15, 0]), men: SKY }, hide: NOTILES },
     { az: 24, el: 36, t: [0, 40, 0], fit: [560, 400], join: 1, head: 1.2, shade: 1, move: { ...LIFTED, ...spread(BASE, GAP, 0), ...spread(of('magx'), GAP * 0.35, 0, GAP), ...spread(of('magy'), GAP, 0, GAP * 0.35), link: [0, 58, 0], guide: [0, 78, 0], men: SKY }, hide: NOTILES },
-    { az: 135, el: 24, t: [196, 62, -196], fit: [180, 150], lift: 1, head: 1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS], when: { base: [0, 0.5], link: [0, 0.6], guide: [0, 0.6], t: [0.35, 0.95] } },
+    { az: 135, el: 24, t: [196, 62, -196], fit: [180, 150], lift: 1, head: 1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS], when: { base: [0, 0.36], link: [0.38, 0.65], guide: [0.38, 0.65], t: [0.67, 1] } },
     { az: 292, el: 12, t: [-243, 32, 110], fit: [190, 120], hush: 1, head: 1.1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS] },
     { az: 326, el: 27, t: [25, 72, 72], fit: [190, 135], drive: 1, move: { men: SKY }, hide: ['men'], when: { p_: [0.55, 1] } },
     { az: 388, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, move: SUNK, hide: ['men', ...FLOOR] },
@@ -331,7 +332,8 @@ async function start() {
       const g = groups[n], off = g.userData.off ??= new THREE.Vector3(), kn = at(n), own = RIDE[n] ?? n, ko = at(own), ks = n in LAY || PARTS.includes(n) || n === 'tag' ? kn : ko;
       const a0 = A.move?.[own] ?? zero, b0 = B.move?.[own] ?? zero, a = A.move?.[n] ?? a0, b = B.move?.[n] ?? b0;
       ta.fromArray(a0).lerp(tb.fromArray(b0), ko); for (const c of [0, 1, 2]) ta.setComponent(c, ta.getComponent(c) + lerp(a[c] - a0[c], b[c] - b0[c], ks));
-      if (n === 'link') ta.y -= 22 * snapIn * tLink; if (n === 'guide') ta.y -= snapIn * (22 * tLink + 16 * tGuide);
+      if (n === 'link') ta.y -= num(A, B, 'snap', kn) * 22 * tLink;
+      if (n === 'guide') ta.y -= num(A, B, 'snap', kn) * (22 * tLink + 16 * tGuide);
       if (own.startsWith('base_')) { ta.x *= 1 - join * tJoin; ta.z *= 1 - join * tJoin; }
       off.lerp(ta, f); g.position.copy(off); g.quaternion.identity();
       if (HUB[n]) { const [x, y] = HUB[n]; g.rotation.z = turn; g.position.x += x - (x * cos - y * sin); g.position.y += y - (x * sin + y * cos); }
@@ -383,12 +385,14 @@ async function start() {
       if (kind === 2) { m.position.set(-246 - c * 46, 38, 110); m.rotation.set(0, Math.PI / 2, 0); m.scale.setScalar(8 + c * 30); }
       if (kind === 3) { m.position.set(25, coil > ghost ? 38 + c * 15 : 54 + c * 14, pawnZ.v); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(coil > ghost ? 14.4 : 17.5); }
       m.material.color.set(kind === 3 ? '#ff8a1f' : kind ? '#ffc828' : hue); m.material.opacity = w * 0.9 * Math.sin(c * Math.PI); }
-    mark.value = snapIn; const gapUp = groups.link.userData.off.y; bend.value = snapIn * 0.75 * Math.max(0, 1 - Math.abs(gapUp - 1.6) / 1.6);
+    mark.value = snapIn;
+    const gapUp = groups.link.userData.off.y;
+    bend.value = 0.75 * ease(Math.max(0, Math.min(1, gapUp / 0.55, (3.4 - gapUp) / 0.9)));
     magMat.emissiveIntensity = 0.5 * Math.max(click * tClick, join * tJoin, 0);
 
     const cf = centred ? 1 : f;
     cur.az = lerp(cur.az, lerp(A.az, B.az, k), cf); cur.el = lerp(cur.el, lerp(A.el, B.el, k), cf);
-    cur.t.lerp(ta.fromArray(A.t).lerp(tb.fromArray(B.t), k), cf); cur.w = lerp(cur.w, lerp(A.fit[0], B.fit[0], k), cf); cur.h = lerp(cur.h, lerp(A.fit[1], B.fit[1], k), cf);
+    cur.t.lerp(ta.fromArray(A.t).lerp(tb.fromArray(B.t), wide || centred ? k : at('mobileTarget')), cf); cur.w = lerp(cur.w, lerp(A.fit[0], B.fit[0], k), cf); cur.h = lerp(cur.h, lerp(A.fit[1], B.fit[1], k), cf);
     if (stage.dataset.drag === undefined) drag *= Math.exp(-dt * 0.6);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), span = wide ? 0.6 : 0.94, tall = wide ? 0.78 : centred ? 0.9 : 0.4;
     if (!wide && !centred) camera.setViewOffset(W, H, 0, H * (0.05 + num(A, B, H < 768 ? 'upShort' : 'up', k)), W, H);
