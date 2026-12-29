@@ -274,8 +274,8 @@ async function start() {
   const yellow = mat('#ffd966', { roughness: 0.6 });
   const tome = box(0.075, 0.32, 0.22, [yellow, yellow, mat('#f5f0e6'), yellow, mat('#fff', { map: spine, roughness: 0.6 }), yellow], 0, 0.16, 0);
   const book = group(3.03, 1.5225, 0.17, tome);
-  [['#3f5d7a', 0.045, 0.27, -0.125], ['#8a4b3c', 0.04, 0.24, -0.078], ['#d9d2c6', 0.035, 0.26, 0.062], ['#44624d', 0.05, 0.25, 0.11]].forEach(([c, w, h, x]) => room.add(box(w, h, 0.19, mat(c, { roughness: 0.7 }), 3.03 + x, 1.5225 + h / 2, 0.165)));
-  const leaning = box(0.04, 0.25, 0.19, mat('#c98a3c', { roughness: 0.7 }), 3.205, 1.642, 0.165); leaning.rotation.z = -0.22; room.add(leaning);
+  [['#3f5d7a', 0.045, 0.27, -0.125], ['#8a4b3c', 0.04, 0.24, -0.078], ['#d9d2c6', 0.035, 0.26, 0.062], ['#44624d', 0.05, 0.25, 0.11]].forEach(([c, w, h, x]) => (x > 0 ? book : room).add(x > 0 ? box(w, h, 0.19, mat(c, { roughness: 0.7 }), x, h / 2, -0.005) : box(w, h, 0.19, mat(c, { roughness: 0.7 }), 3.03 + x, 1.5225 + h / 2, 0.165))); // the ones in front of the yellow book open it too
+  const leaning = box(0.04, 0.25, 0.19, mat('#c98a3c', { roughness: 0.7 }), 0.175, 0.1195, -0.005); leaning.rotation.z = -0.22; book.add(leaning);
   add('more', book, (t, it) => { const nudge = Math.max(0, Math.sin(t * 0.8)) ** 8; tome.position.z = nudge * 0.035 + it.k * 0.07; tome.rotation.x = it.k * 0.08; });
 
   // Frames: the portrait opens About, the trio on the left wall opens Photography
