@@ -1,5 +1,5 @@
 """Chess showcase model: base, four tiles, link PCB, guide and pawn from the Chess repo's STEP files -> out/chess-raw.glb (mm, Y up)."""
-import os, sys, collections, numpy as np, trimesh, shapely, shapely.geometry as sg
+import os, re, sys, collections, numpy as np, trimesh, shapely, shapely.geometry as sg
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'musical-flyback-showcase'))
 import conv
 from conv import (STEPCAFControl_Reader, TDocStd_Document, TCollection_ExtendedString, XCAFDoc_DocumentTool, Seq, TDF_Label, TDataStd_Name,
@@ -97,7 +97,7 @@ def walk(l, loc, nm):
     if cs.Length():
         for i in range(1, cs.Length() + 1): walk(cs.Value(i), loc, nm)
         return
-    if not nm or nm.startswith(('main_pcb', 'chips')): return
+    if not nm or nm.startswith(('main_pcb', 'chips', 'supercap')): return
     s = st.GetShape_s(ref).Moved(loc); BRepMesh_IncrementalMesh(s, .04, False, .3, True); ex = TopExp_Explorer(s, TopAbs_FACE)
     key = next(p for p in PM if nm.startswith(p)); side = '_r' if 'right' in nm else '_l' if 'left' in nm else ''
     while ex.More():
@@ -109,10 +109,43 @@ def walk(l, loc, nm):
 fs = Seq(); st.GetFreeShapes(fs)
 for i in range(1, fs.Length() + 1): walk(fs.Value(i), TopLoc_Location(), '')
 
-# the pawn STEP drops the drive board's placements: take the board from its own KiCad export (out/drive.step), underside at Z 12.7
-for (n, c), (v, f) in conv.load('out/drive.step', .04, .6, 1).items():
-    if v[:, 2].max() > 10: continue                  # supercap: already in the pawn STEP
-    big = np.ptp(v[:, 0]) > 25; add('p_chips' if not big else 'p_main_pcb', 'chip' if not big else 'pcbgreen', v + [-100, 100, 12.7], f)
+# the pawn's two boards get their layer textures (ptex.py): flat faces to pD_/pC_ top and bot, the rest stays as edges
+def faces(k, g, v, f):
+    v, f = np.asarray(v), np.asarray(f); n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); n = n[:, 2] / np.maximum(np.linalg.norm(n, axis=1), 1e-12); z = v[f][:, :, 2].mean(1)
+    top, bot = (n > .99) & (z > v[:, 2].max() - .02), (n < -.99) & (z < v[:, 2].min() + .02)
+    for q, mt, m in ((k + '_top', 'face', top), (k + '_bot', 'face', bot), (g, 'fr4', ~(top | bot))): u, i = np.unique(f[m], return_inverse=True); add(q, mt, v[u], i.reshape(-1, 3))
+v, f, b = [], [], 0
+for a in groups['p_coil_pcb'].pop('pcbgreen'): v.append(a[0]); f.append(a[1] + b); b += len(a[0])
+faces('pC', 'p_coil_pcb', np.vstack(v), np.vstack(f))
+
+# the pawn STEP drops the drive board's placements: board from its own KiCad export (out/drive.step), underside at Z 12.7; parts from KiCad's library models, which keep their colours
+PZ = 12.7
+def lathe(p, n=64):
+    p = np.array(p, float); a = np.arange(n) * 2 * np.pi / n; V = np.vstack([np.c_[r * np.cos(a), r * np.sin(a), np.full(n, z)] for r, z in p]); i = np.arange(n); j = (i + 1) % n
+    return V, np.vstack([np.r_[np.c_[k * n + i, k * n + j, k * n + n + j], np.c_[k * n + i, k * n + n + j, k * n + n + i]] for k in range(len(p) - 1)])
+v, f = max(conv.load('out/drive.step', .04, .6, 1).values(), key=lambda q: np.ptp(q[0][:, 0])); faces('pD', 'p_main_pcb', v + [-100, 100, PZ], f)
+LIB = '/usr/share/kicad/3dmodels/'; ZT = PZ + v[:, 2].max()
+for fp in re.split(r'\n\t\(footprint ', open(B + 'PCBs/product/Piece Drive/Piece Drive.kicad_pcb').read())[1:]:
+    x, y, r = ([float(q) for q in re.search(r'\n\t\t\(at ([^)]*)\)', fp)[1].split()] + [0])[:3]; ref = re.search(r'"Reference" "([^"]*)"', fp)[1]; md = re.findall(r'\(model "\$\{KICAD\d*_3DMODEL_DIR\}/([^"]*)"', fp)
+    c, s = np.cos(np.radians(r)), np.sin(np.radians(r)); place = lambda q: q @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + [x - 100, 100 - y, ZT]
+    if ref == 'SC1' or fp.startswith('"') and 'layer "B.Cu"' in fp[:300]: continue
+    PKG = dict(U7=(1.6, 1.6, .5, 2, .5, 2), U1=(4, 4, .55, 7, .5, 7), **{f'U{k}': (2, 2, .75, 4, .5, 0) for k in (3, 4, 5, 6)})      # no KiCad model: a body with its leads, from the data sheets' outlines
+    if ref in PKG:
+        w, h, t, ny, pt, nx = PKG[ref]; bv, bf = box([-w / 2, -h / 2, .02], [w / 2, h / 2, t]); add('p_chips', cmat((.019, .018, .018)), place(bv), bf); d = .03
+        for sg_ in (-1, 1):
+            for k in range(ny): e = (k - (ny - 1) / 2) * pt; bv, bf = box([sg_ * w / 2 - (.2 if sg_ > 0 else d), e - .12, 0], [sg_ * w / 2 + (d if sg_ > 0 else .2), e + .12, .2]); add('p_chips', cmat((.645, .638, .572)), place(bv), bf)
+            for k in range(nx): e = (k - (nx - 1) / 2) * pt; bv, bf = box([e - .12, sg_ * h / 2 - (.2 if sg_ > 0 else d), 0], [e + .12, sg_ * h / 2 + (d if sg_ > 0 else .2), .2]); add('p_chips', cmat((.645, .638, .572)), place(bv), bf)
+        dv, df = lathe([(.001, t + .01), (.18, t + .01)], 16); add('p_chips', cmat((.5, .5, .5)), place(dv + [-w / 2 + .45, h / 2 - .45, 0]), df[:, ::-1]); continue
+    if not md or not os.path.exists(LIB + md[-1]): print('no model', ref, md); continue
+    for (n, col), (q, t) in conv.load(LIB + md[-1], .02, .6, 0).items(): add('p_chips', cmat(col), place(q), t)
+
+# 5 F supercapacitor, sizes from tools/make_robot_pawn.py: a rolled sleeve with a bare top
+Z0, L = ZT + 1.5, 22.3
+add('p_supercap', 'cap', *lathe([(4.3, Z0), (4.85, Z0 + .12), (5, Z0 + .5), (5, Z0 + 2), (4.72, Z0 + 2.5), (4.72, Z0 + 2.8), (5, Z0 + 3.3), (5, Z0 + L - .5), (4.85, Z0 + L - .1), (4.2, Z0 + L)]))
+add('p_supercap', 'steel', *lathe([(4.2, Z0 + L), (4.1, Z0 + L - .3), (.001, Z0 + L - .3)])); add('p_supercap', 'tyre', *lathe([(.001, Z0 + .3), (4.3, Z0 + .3), (4.3, Z0)]))
+for a in (0, np.pi / 2):                                  # vent score
+    bv, bf = box([-2.6, -.12, Z0 + L - .32], [2.6, .12, Z0 + L - .27]); add('p_supercap', 'chip', bv @ np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]), bf)
+for x in (-2.5, 2.5): add('p_supercap', 'steel', *(lambda q: (q[0] + [x, 0, 0], q[1]))(lathe([(.3, Z0 + .4), (.3, PZ - 1.2)], 12)))
 
 sc = trimesh.Scene(); tot = 0
 for g, mats in groups.items():
