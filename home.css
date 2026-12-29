@@ -95,6 +95,18 @@
 .room-live .room-index svg { display: block; }
 .room-thumb { width: 20px; height: 20px; object-fit: cover; border-radius: 5px; filter: brightness(.8); }
 .room-index :is(a, summary):is(:hover, :focus-visible, .is-active) { color: var(--accent); transform: translateX(4px); }
+.room:not(.room-live) .room-index a:is(:hover, :focus-visible) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding-block: 8px;
+  transform: none;
+}
+.room:not(.room-live) a:is(:hover, :focus-visible) .room-desc {
+  display: block;
+  flex-basis: 100%;
+  font: 400 14px/1.45 var(--heading-font);
+  color: var(--muted);
+}
 .room-more summary { list-style: none; }
 .room-more summary::-webkit-details-marker { display: none; }
 .room-more summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 20px; }
