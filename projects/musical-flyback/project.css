@@ -1,4 +1,4 @@
-/* Musical Flyback: dark showcase (tools/extras/musical-flyback-showcase.html) above the synced README. */
+/* Musical Flyback: dark showcase (tools/extras/musical-flyback-showcase.html). */
 :root:has(body.mf-dark) { color-scheme: dark; background: #05070d; }
 .mf-dark {
   --bg: #05070d; --panel: #0c111d; --panel-2: #111829; --ink: #e9edf7; --muted: #98a2b8; --line: #1f2940;
@@ -113,8 +113,7 @@
 .mf-strip b { color: var(--ink); }
 .mf-proto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
 .mf-danger { width: min(100% - 3rem, 78rem); margin: clamp(3rem, 7vw, 6rem) auto 0; padding: 1.1rem 1.3rem; border: 1px solid #6b2a2a; border-left: 4px solid #ff5a4f; border-radius: .8rem; background: #1a0d10; color: #f3cfcb; }
-.mf-notes-title { width: min(100% - 3rem, 61rem); margin: clamp(4rem, 9vw, 7rem) auto 1.2rem; scroll-margin-top: 170px; font: 700 clamp(1.6rem, 3.4vw, 2.4rem)/1.1 var(--mono); }
-.mf-notes-title small { display: block; margin-top: .5rem; color: var(--muted); font: 400 .9rem/1.4 var(--heading-font); }
+.mf-notes { padding-bottom: clamp(3rem, 7vw, 5rem); }
 .mf-anim .mf-reveal { opacity: 0; transform: translateY(1.6rem); transition: opacity .7s, transform .7s cubic-bezier(.2, .7, .2, 1); }
 .mf-anim .mf-reveal.mf-in { opacity: 1; transform: none; }
 
@@ -138,7 +137,7 @@
   .mf-hero-art { order: -1; width: min(100%, 24rem); margin-inline: auto; }
   .mf-stats { grid-template-columns: repeat(2, auto); }
   .mf-toc { top: 152px; }
-  .mf-sec, .mf-danger, .mf-notes-title { width: calc(100% - 2rem); }
+  .mf-sec, .mf-danger { width: calc(100% - 2rem); }
   .mf-step, .mf-board, .mf-proto, .mf-grid-2 { grid-template-columns: minmax(0, 1fr); }
   .mf-tower { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mf-live .mf-step { align-items: flex-end; padding: 0 1rem 2.2rem; }

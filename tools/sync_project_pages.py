@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Rebuild project pages from each project's own GitHub README.
 
-Each page listed in tools/project-sync.json is regenerated from the README of
+By default, each page listed in tools/project-sync.json is regenerated from the README of
 its repository, exactly as GitHub renders it, inside the site's shared header,
 footer and project styling. Images in the repo are copied next to the page as
 WebP; links to other repo files point at GitHub. The last synced commit of each
 repo is kept in tools/project-sync-state.json, so a page is only rewritten when
-its repo changed (pass --force to rebuild anyway).
+its repo changed (pass --force to rebuild anyway). Pages with "embed_readme"
+set to false are rebuilt from their site-only showcase instead.
 
 The About page is built the same way from the GitHub profile README
 (Sensei82013/Sensei82013), named by the config's "about" entry: its tables
@@ -223,13 +224,15 @@ def check_clone(name, repo_dir, full_name, branch):
 
 def build(cfg, repos_dir, state, force):
     slug = cfg['slug']
-    repo_dir = os.path.join(repos_dir, cfg['clone'])
-    branch = cfg.get('branch', 'main')
-    ensure_clone(repo_dir, cfg['repo'])
-    sha = check_clone(slug, repo_dir, cfg['repo'], branch)
-    if not force and state.get(slug, {}).get('commit') == sha:
-        print(f'{slug}: unchanged at {sha[:7]}')
-        return False
+    embed_readme = cfg.get('embed_readme', True)
+    if embed_readme:
+        repo_dir = os.path.join(repos_dir, cfg['clone'])
+        branch = cfg.get('branch', 'main')
+        ensure_clone(repo_dir, cfg['repo'])
+        sha = check_clone(slug, repo_dir, cfg['repo'], branch)
+        if not force and state.get(slug, {}).get('commit') == sha:
+            print(f'{slug}: unchanged at {sha[:7]}')
+            return False
     page_dir = os.path.join(SITE, 'projects', slug)
     page = os.path.join(page_dir, 'index.html')
     old = open(page, encoding='utf-8').read()
@@ -252,6 +255,20 @@ def build(cfg, repos_dir, state, force):
         with open(path, 'rb') as f:
             return f'{m.group(1)}./{m.group(2)}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"'
     head = re.sub(r'((?:href|src)=")\./([^"?]+\.(?:css|js))(?:\?v=\w+)?"', stamp, head)
+    showcase = open(os.path.join(SITE, cfg['showcase']), encoding='utf-8').read().rstrip() if cfg.get('showcase') else ''
+    if not embed_readme:
+        if not showcase:
+            sys.exit(f'{slug}: a non-empty showcase is required when embed_readme is false')
+        updated = f'{head.rstrip()}\n  <main id="main" class="repo-page has-showcase">\n{showcase}\n  </main>{tail}'
+        state.pop(slug, None)
+        if not force and updated == old:
+            print(f'{slug}: showcase unchanged')
+            return False
+        with open(page, 'w', encoding='utf-8') as f:
+            f.write(updated)
+        print(f'{slug}: rebuilt from showcase')
+        return True
+
     rendered = readme_html(cfg['repo'])
 
     # Rebuild images from scratch so files the README dropped go away.
@@ -274,8 +291,6 @@ def build(cfg, repos_dir, state, force):
         body = open(os.path.join(SITE, cfg['extra_top']), encoding='utf-8').read().strip() + '\n' + body
     date = git(repo_dir, 'log', '-1', '--format=%cs')
     full = cfg['repo']
-    # Site-only showcase Tobi asked for (full-width, above the README), kept across syncs.
-    showcase = open(os.path.join(SITE, cfg['showcase']), encoding='utf-8').read().rstrip() if cfg.get('showcase') else ''
     opening = (f'<main id="main" class="repo-page has-showcase">\n{showcase}\n    <div class="wrap project repo-notes">'
                if showcase else '<main id="main" class="wrap project repo-page">')
     closing = '\n    </div>' if showcase else ''
