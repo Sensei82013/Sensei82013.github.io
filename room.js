@@ -120,11 +120,15 @@ async function start() {
 
   // ---- the things you can open
   const items = [];
-  const add = (id, g, tick) => {
+  const add = (id, g, tick, tight = false) => {
     const hit = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-    const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-    hit.scale.copy(s).addScalar(0.06); hit.position.copy(g.worldToLocal(c)); g.add(hit);
-    const it = { id, g, hit, tick, base: g.position.clone(), s: g.scale.x, k: 0, phase: items.length * 1.7 };
+    // measure in the group's own space, so its rotation and scale are not applied to the hit box twice
+    const p = g.position.clone(), q = g.quaternion.clone(), sc = g.scale.clone();
+    g.position.set(0, 0, 0); g.quaternion.identity(); g.scale.setScalar(1); g.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(g);
+    g.position.copy(p); g.quaternion.copy(q); g.scale.copy(sc); g.updateMatrixWorld(true);
+    b.getSize(hit.scale).addScalar(0.04); b.getCenter(hit.position); g.add(hit);
+    const it = { id, g, hit, tick, tight, base: g.position.clone(), s: g.scale.x, k: 0, phase: items.length * 1.7 };
     hit.userData.item = it; items.push(it); scene.add(g); return it;
   };
 
@@ -152,7 +156,7 @@ async function start() {
     const lively = 0.55 + it.k * 0.45;
     sparks.forEach((l) => { const on = Math.random() < lively; l.material.opacity = on ? 0.6 + Math.random() * 0.4 : 0; if (on) bolt(l, 0.35 + Math.random() * 0.45 + it.k * 0.25); });
     teslaGlow.intensity = 0.6 + Math.random() * 1.6 + it.k * 1.5;
-  });
+  }, true);
 
   // Chess: four PCB tiles in a wooden base, one pawn that keeps moving by itself
   const boardTex = canvasTex(256, 256, (g) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#1d1f22' : '#ece6d8'; g.fillRect(x * 32, y * 32, 32, 32); } g.strokeStyle = '#c9a23a'; g.lineWidth = 2; g.strokeRect(127, 0, 2, 256); g.strokeRect(0, 127, 256, 2); });
@@ -240,7 +244,7 @@ async function start() {
   add('about', about, (t, it) => { about.rotation.z = Math.sin(t * 0.7 + 1) * 0.012 * (1 + it.k * 2); });
   const photos = new THREE.Group(); photos.rotation.y = Math.PI / 2;
   const hung = [[0.95, 0.68, './assets/photo-yosemite-pt1.webp', -1.5, 2.0], [0.5, 0.66, './assets/photo-birds.webp', -2.42, 2.12], [0.6, 0.44, './assets/photo-marine-reserve.webp', -2.4, 1.42], [0.55, 0.4, './assets/photo-hawks-canyon.webp', -1.35, 1.3]].map(([w, h, src, x, y]) => { const f = frame(w, h, src); f.position.set(x, y, 0); photos.add(f); return f; });
-  add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }));
+  add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), true);
   // a camera on the top shelf belongs to Photography too
   const cam = group(2.55, 2.2225, 0.17, box(0.2, 0.12, 0.09, mat('#232326', { roughness: 0.45 }), 0, 0.06, 0), box(0.07, 0.035, 0.07, mat('#232326'), -0.01, 0.135, 0), cyl(0.045, 0.05, 0.1, mat('#18181a', { roughness: 0.35 }), 0.01, 0.06, 0.09, 20).rotateX(Math.PI / 2), cyl(0.036, 0.036, 0.004, mat('#4a6a8f', { metalness: 0.9, roughness: 0.08 }), 0.01, 0.06, 0.142, 20).rotateX(Math.PI / 2), cyl(0.012, 0.012, 0.012, mat('#c33'), -0.07, 0.126, 0.01, 10));
   cam.rotation.y = 0.35;
@@ -264,14 +268,14 @@ async function start() {
 
   // ---- hover, focus and clicks
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), look = { x: 0, y: 0, tx: 0, ty: 0 };
-  const hits = items.map((i) => i.hit);
+  const hits = items.map((i) => i.hit), groups = items.map((i) => i.g);
+  items.forEach((i) => { i.g.userData.owner = i; });
   let current = null, pinned = null;
   const text = (a, sel) => a.querySelector(sel)?.textContent.trim() || '';
   const show = (id) => {
     if (id === current) return; current = id; dirty = true;
     links.forEach((a, k) => a.classList.toggle('is-active', k === id));
     main.classList.toggle('room-has-card', !!id);
-    stage.style.cursor = id ? 'pointer' : '';
     if (!id) return;
     const a = links.get(id);
     card.kind.textContent = a.dataset.kind; card.title.textContent = text(a, '.room-name'); card.text.textContent = text(a, '.room-desc');
@@ -283,10 +287,23 @@ async function start() {
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     look.tx = ptr.x; look.ty = ptr.y;
     ray.setFromCamera(ptr, camera);
-    return ray.intersectObjects(hits, false)[0]?.object.userData.item.id || null;
+    // the model itself wins; its padded box only catches near misses (for a mouse, not around tall or spread-out things)
+    for (const h of ray.intersectObjects(groups, true)) {
+      if (!h.object.isMesh || h.object.userData.item) continue;
+      let o = h.object; while (o && !o.userData.owner) o = o.parent;
+      if (o) return o.userData.owner.id;
+    }
+    const loose = e.pointerType === 'mouse' ? hits.filter((h) => !h.userData.item.tight) : hits;
+    return ray.intersectObjects(loose, false)[0]?.object.userData.item.id || null;
   };
-  stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') show(pick(e) || pinned); else pick(e); });
-  stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { show(pinned); look.tx = look.ty = 0; } });
+  let over = null, dwell = 0;
+  stage.addEventListener('pointermove', (e) => {
+    const id = pick(e); if (e.pointerType !== 'mouse' || id === over) return;
+    over = id; stage.style.cursor = id ? 'pointer' : ''; clearTimeout(dwell);
+    // the card keeps the last thing hovered, and a quick pass over something else on the way to its button does not replace it
+    if (id) dwell = setTimeout(() => show(id), current ? 160 : 0);
+  });
+  stage.addEventListener('pointerleave', () => { look.tx = look.ty = 0; over = null; clearTimeout(dwell); });
   stage.addEventListener('click', (e) => {
     const id = pick(e), touch = e.pointerType && e.pointerType !== 'mouse';
     if (!id) { pinned = null; show(null); return; }
@@ -294,8 +311,9 @@ async function start() {
     pinned = id; show(id); go(id);
   });
   links.forEach((a, id) => {
-    a.addEventListener('pointerenter', () => show(id)); a.addEventListener('focus', () => show(id));
-    a.addEventListener('pointerleave', () => show(pinned)); a.addEventListener('blur', () => show(pinned));
+    // not on touch: the card opening above the list would move the link out from under the finger
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(id); });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) show(id); });
   });
   more.addEventListener('toggle', () => { if (more.open) { pinned = 'more'; show('more'); } else if (pinned === 'more') { pinned = null; show(null); } });
 
