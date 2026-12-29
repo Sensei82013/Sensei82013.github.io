@@ -623,7 +623,8 @@ async function start() {
       if (!o.isMesh) return;
       const metal = o.parent.name === 'metal';
       o.material = mat('#fff', { vertexColors: true, roughness: metal ? 0.33 : 0.52, metalness: metal ? 0.78 : 0 });
-      shade(o); o.raycast = () => {}; // the fitted item box covers the CAD
+      // Test the actual rails before the books behind them, not just the fallback box.
+      shade(o);
     });
     pet.remove(rails); pet.add(machine); dirty = true;
   }).catch(err => console.warn('Using recycler fallback', err));
