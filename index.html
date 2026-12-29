@@ -11,6 +11,7 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script src="./motion.js" defer></script>
   <script src="./site.js" defer></script>
+  <script type="module" src="./room.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +25,7 @@
           <a href="./" aria-current="page">Projects</a>
           <details class="project-menu">
             <summary aria-label="Show project pages"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
-            <ul><li><a href="./projects/tesla-coil/">Tesla Coil</a></li><li><a href="./projects/filament-extruder/">Filament Extruder</a></li><li><a href="./projects/reflow-oven/">Reflow Oven</a></li><li><a href="./projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="./projects/per/">Purdue Electric Racing</a></li><li><a href="./projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="./projects/chess/">Chess</a></li><li><a href="./projects/cap/">Climate Action Plan</a></li></ul>
+            <ul><li><a href="./projects/tesla-coil/">Tesla Coil</a></li><li><a href="./projects/filament-extruder/">Filament Extruder</a></li><li><a href="./projects/reflow-oven/">Reflow Oven</a></li><li><a href="./projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="./projects/per/">Purdue Electric Racing</a></li><li><a href="./projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="./projects/chess/">Chess</a></li><li><a data-item="cap" data-kind="In the news" data-cta="Read the story" href="./projects/cap/">Climate Action Plan</a></li></ul>
           </details>
         </div>
         <a href="./photography/">Photography</a>
@@ -38,82 +39,42 @@
     <h2 id="search-title">Search this site</h2>
     <label for="site-query">Page or project name</label>
     <input id="site-query" type="search" autocomplete="off">
-    <ul class="search-results"><li><a href="./">Home</a></li><li><a href="./projects/tesla-coil/">Tesla Coil</a></li><li><a href="./projects/filament-extruder/">Filament Extruder</a></li><li><a href="./projects/reflow-oven/">Reflow Oven</a></li><li><a href="./projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="./projects/per/">Purdue Electric Racing</a></li><li><a href="./projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="./projects/chess/">Chess</a></li><li><a href="./projects/cap/">Climate Action Plan</a></li><li><a href="./photography/">Photography</a></li><li><a href="./about/">About Tobi</a></li><li><a href="./photography/yosemite-pt1/">Yosemite pt1 (2023)</a></li><li><a href="./photography/yosemitie-pt2/">Yosemitie pt2 (2023)</a></li><li><a href="./photography/yosemitie-pt3/">Yosemitie pt3 (2023)</a></li><li><a href="./photography/gila/">Gila (2023)</a></li><li><a href="./photography/birds/">Birds (2023)</a></li><li><a href="./photography/canyon/">Canyon (2023)</a></li><li><a href="./photography/rock-tree/">Rock Tree (2023)</a></li><li><a href="./photography/on-the-wall/">On The Wall (2022)</a></li><li><a href="./photography/marine-reserve/">Marine Reserve (2023)</a></li><li><a href="./photography/cabos/">Cabos (2024)</a></li><li><a href="./photography/roadtrippin/">Roadtrippin (2023)</a></li><li><a href="./photography/blue-eyes/">Blue Eyes (2023)</a></li><li><a href="./photography/estrellitas/">Estrellitas (2022)</a></li><li><a href="./photography/hawks-canyon/">Hawks Canyon (2024)</a></li></ul>
+    <ul class="search-results"><li><a href="./">Home</a></li><li><a href="./projects/tesla-coil/">Tesla Coil</a></li><li><a href="./projects/filament-extruder/">Filament Extruder</a></li><li><a href="./projects/reflow-oven/">Reflow Oven</a></li><li><a href="./projects/musical-flyback/">Musical Flyback Transformer</a></li><li><a href="./projects/per/">Purdue Electric Racing</a></li><li><a href="./projects/pet-bottle-recycler/">PET Bottle Recycler</a></li><li><a href="./projects/chess/">Chess</a></li><li><a data-item="cap" data-kind="In the news" data-cta="Read the story" href="./projects/cap/">Climate Action Plan</a></li><li><a href="./photography/">Photography</a></li><li><a href="./about/">About Tobi</a></li><li><a href="./photography/yosemite-pt1/">Yosemite pt1 (2023)</a></li><li><a href="./photography/yosemitie-pt2/">Yosemitie pt2 (2023)</a></li><li><a href="./photography/yosemitie-pt3/">Yosemitie pt3 (2023)</a></li><li><a href="./photography/gila/">Gila (2023)</a></li><li><a href="./photography/birds/">Birds (2023)</a></li><li><a href="./photography/canyon/">Canyon (2023)</a></li><li><a href="./photography/rock-tree/">Rock Tree (2023)</a></li><li><a href="./photography/on-the-wall/">On The Wall (2022)</a></li><li><a href="./photography/marine-reserve/">Marine Reserve (2023)</a></li><li><a href="./photography/cabos/">Cabos (2024)</a></li><li><a href="./photography/roadtrippin/">Roadtrippin (2023)</a></li><li><a href="./photography/blue-eyes/">Blue Eyes (2023)</a></li><li><a href="./photography/estrellitas/">Estrellitas (2022)</a></li><li><a href="./photography/hawks-canyon/">Hawks Canyon (2024)</a></li></ul>
     <p class="search-empty" hidden>No matching pages.</p>
   </dialog>
-  <main id="main" class="wrap home">
-    <section class="home-section home-tesla">
-      <img class="limited-image" src="./assets/home-01.webp" width="592" height="1077" style="--image-ratio: calc(592 / 1077)" alt="CAD rendering of the Tesla coil" fetchpriority="high">
-      <div class="home-copy">
-        <h1>500,000 VOLT TESLA COIL</h1>
-        <p>Purely for fun. Click to see the full design and manufacturing.</p>
-        <p class="home-muted">It's pretty cool according to my friends and professors...</p>
-        <p><a class="button" href="./projects/tesla-coil/"><span>See more 👀</span></a></p>
-        <p class="home-soon">More coming soon!</p>
+  <main id="main" class="room">
+    <div class="room-side">
+      <div class="room-intro">
+        <h1>Tobi Spitz</h1>
+        <p>Electrical engineer and maker. Everything in this room is something I built or shot, so poke around.</p>
       </div>
-    </section>
-    <section class="home-section home-chess">
-      <img class="limited-image" src="./assets/chess-board.webp" width="1300" height="894" style="--image-ratio: calc(1300 / 894)" alt="The four PCB chess tiles, as rendered by KiCad, sitting in the carved-wood-style base" loading="lazy" decoding="async">
-      <div class="home-copy">
-        <h2>CHESS ♟️</h2>
-        <p>Four PCB tiles with an NFC coil under every square, set in a 3D-printed, carved-wood-style base.</p>
-        <p><a class="button" href="./projects/chess/"><span>See Chess ➡️</span></a></p>
+      <div class="room-card" aria-live="polite">
+        <p class="room-card-kind"></p>
+        <h2 class="room-card-title"></h2>
+        <p class="room-card-text"></p>
+        <a class="room-card-open" href="./"><span>Open</span> <b aria-hidden="true">→</b></a>
       </div>
-    </section>
-    <section class="home-section home-flyback">
-      <figure>
-        <img src="./assets/home-02.webp" width="600" height="414" alt="High voltage plasma arc" loading="lazy">
-        <figcaption>15kV at 1kHz and &lt;100mA</figcaption>
-      </figure>
-      <figure class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/dJZtLxLYU8c" title="Musical Flyback Transformer demo" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <figcaption><a class="video-fallback" href="https://www.youtube.com/watch?v=dJZtLxLYU8c" aria-label="Watch on YouTube: What a REAL Electric Keyboard Should Sound Like">What a REAL Electric Keyboard Should Sound Like</a></figcaption>
-      </figure>
-      <div class="home-copy">
-        <h2>Musical Flyback Transformer</h2>
-      </div>
-      <p><a class="button" href="./projects/musical-flyback/"><span>See Musical Flyback ➡️</span></a></p>
-    </section>
-    <section class="home-section home-racing">
-      <div class="racing-overview">
-        <h2>PURDUE&nbsp; ELECTRIC&nbsp; RACING 🏎</h2>
-        <img src="./assets/home-03.webp" width="896" height="684" alt="Purdue Electric Racing car and team" loading="lazy">
-      </div>
-      <div class="racing-detail">
-        <img src="./assets/home-04.webp" width="1280" height="426" alt="Collector plate installed in the battery module" loading="lazy">
-        <p>Temperature and voltage measuring PCB for 79.4V battery modules at Formula Electric Racing</p>
-        <img src="./assets/home-05.webp" width="1261" height="363" alt="Close-up of collector plate circuit boards" loading="lazy">
-      </div>
-      <p><a class="button" href="./projects/per/"><span>See Collector Plates ➡️</span></a></p>
-    </section>
-    <section class="home-section home-extruder">
-      <div class="home-copy">
-        <h2>FILAMENT♨️EXTRUDER</h2>
-        <p>My first attempt at combatting the single-use plastic problem.</p>
-      </div>
-      <img class="limited-image" src="./assets/home-06.webp" width="925" height="1170" style="--image-ratio: calc(925 / 1170)" alt="CAD rendering of the filament extruder" loading="lazy">
-      <div class="extruder-images">
-        <img src="./assets/home-07.webp" width="968" height="971" alt="CAD rendering of the filament extruder controller board" loading="lazy">
-        <img src="./assets/home-08.webp" width="1280" height="982" alt="Filament extruder controller board with its connections labeled" loading="lazy">
-      </div>
-      <p><a class="button" href="./projects/filament-extruder/"><span>See Filament Extruder ➡️</span></a></p>
-    </section>
-    <section class="home-section home-reflow">
-      <img class="limited-image" src="./assets/home-09.webp" width="915" height="891" style="--image-ratio: calc(915 / 891)" alt="CAD rendering of the oven controller PCB" loading="lazy">
-      <div class="home-copy">
-        <h2>Reflow Oven🧑‍🍳</h2>
-        <p>. . . This is honestly just an excuse to make more PCBs.</p>
-      </div>
-      <p class="showcase-action"><a class="button" href="./projects/reflow-oven/"><span>See Reflow Oven ➡️</span></a></p>
-    </section>
-    <section class="home-section home-photography">
-      <img class="limited-image" src="./assets/photo-yosemite-pt1.webp" width="1150" height="863" style="--image-ratio: calc(1150 / 863)" alt="Sunlight over a river in Yosemite" loading="lazy">
-      <div class="home-copy">
-        <h2>Photography</h2>
-        <p>I really enjoy wildlife photography :)</p>
-        <p><a class="button" href="./photography/">See Photos ➡️</a></p>
-      </div>
-    </section>
+      <nav class="room-index" aria-label="Everything in the room">
+        <ul>
+          <li><a data-item="tesla-coil" data-kind="Project" data-cta="See the Tesla Coil" href="./projects/tesla-coil/"><img class="room-thumb" src="./assets/home-01.webp" width="592" height="1077" alt="CAD rendering of the Tesla coil" loading="lazy" decoding="async"><span class="room-name">Tesla Coil</span><span class="room-desc">500,000 volts, purely for fun. It's pretty cool according to my friends and professors...</span></a></li>
+          <li><a data-item="chess" data-kind="Project" data-cta="See Chess" href="./projects/chess/"><img class="room-thumb" src="./assets/chess-board.webp" width="1300" height="894" alt="The four PCB chess tiles sitting in the carved-wood-style base" loading="lazy" decoding="async"><span class="room-name">Chess</span><span class="room-desc">Four PCB tiles with an NFC coil under every square, set in a 3D-printed, carved-wood-style base.</span></a></li>
+          <li><a data-item="musical-flyback" data-kind="Project" data-cta="See Musical Flyback" href="./projects/musical-flyback/"><img class="room-thumb" src="./assets/home-02.webp" width="600" height="414" alt="High voltage plasma arc" loading="lazy" decoding="async"><span class="room-name">Musical Flyback</span><span class="room-desc">A plasma arc that plays music. What a REAL electric keyboard should sound like.</span></a></li>
+          <li><a data-item="reflow-oven" data-kind="Project" data-cta="See Reflow Oven" href="./projects/reflow-oven/"><img class="room-thumb" src="./assets/home-09.webp" width="915" height="891" alt="CAD rendering of the oven controller PCB" loading="lazy" decoding="async"><span class="room-name">Reflow Oven</span><span class="room-desc">A toaster oven turned PCB reflow oven. This is honestly just an excuse to make more PCBs.</span></a></li>
+          <li><a data-item="filament-extruder" data-kind="Project" data-cta="See Filament Extruder" href="./projects/filament-extruder/"><img class="room-thumb" src="./assets/home-06.webp" width="925" height="1170" alt="CAD rendering of the filament extruder" loading="lazy" decoding="async"><span class="room-name">Filament Extruder</span><span class="room-desc">My first attempt at combatting the single-use plastic problem: wasted 3D prints, spooled back into filament.</span></a></li>
+          <li><a data-item="pet-bottle-recycler" data-kind="Project" data-cta="See PET Bottle Recycler" href="./projects/pet-bottle-recycler/"><img class="room-thumb" src="./assets/pet-0.webp" width="1350" height="1002" alt="PET bottle recycler" loading="lazy" decoding="async"><span class="room-name">PET Bottle Recycler</span><span class="room-desc">Turning PET bottles into 3D printer filament, with the tedious parts automated.</span></a></li>
+          <li><a data-item="photography" data-kind="Photography" data-cta="See Photos" href="./photography/"><img class="room-thumb" src="./assets/photo-yosemite-pt1.webp" width="1150" height="863" alt="Sunlight over a river in Yosemite" loading="lazy" decoding="async"><span class="room-name">Photography</span><span class="room-desc">I really enjoy wildlife photography :)</span></a></li>
+          <li><a data-item="about" data-kind="About" data-cta="Meet Tobi" href="./about/"><img class="room-thumb" src="./about/repo/about-01.webp" width="768" height="750" alt="Tobi Spitz" loading="lazy" decoding="async"><span class="room-name">About me</span><span class="room-desc">Hi, I'm Tobi. Electrical engineer from US+Argentina, vegetarian drummer, sci-fi nerd, and maker at heart.</span></a></li>
+        </ul>
+        <details class="room-more">
+          <summary data-item="more" data-kind="On the shelf"><span class="room-name">More projects</span><span class="room-desc">The yellow book on the shelf keeps the rest.</span></summary>
+          <ul>
+            <li><a href="./projects/per/"><span class="room-name">Purdue Electric Racing</span><span class="room-desc">Voltage and temperature measuring PCBs for 79V battery modules.</span></a></li>
+            <li><a data-item="cap" data-kind="In the news" data-cta="Read the story" href="./projects/cap/"><span class="room-name">Climate Action Plan</span><span class="room-desc">Getting Purdue to commit to a climate action plan.</span></a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+    <div class="room-canvas" aria-hidden="true"></div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
