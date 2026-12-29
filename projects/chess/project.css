@@ -94,7 +94,7 @@
 .cb-hint { position: absolute; inset: auto 0 1.1rem; color: var(--muted); font-size: .7rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .cb-rail { position: absolute; top: 50%; right: 1rem; z-index: 3; display: grid; margin: 0; padding: 0; list-style: none; transform: translateY(-50%); }
 .cb-rail a { display: grid; place-items: center; width: 26px; height: 26px; }
-.cb-rail a::before { content: ""; width: 9px; height: 9px; border: 1px solid #8d8d8d; }
+.cb-rail a::before { content: ""; width: 9px; height: 9px; border: 1px solid #8d8d8d; background: var(--bg, #000); }
 .cb-rail a:hover::before { border-color: var(--ink); background: #555; }
 .cb-rail a[aria-current]::before { width: 13px; height: 13px; border-color: var(--ink); background: var(--ink); }
 
@@ -209,7 +209,8 @@
   .cb-live .cb-step { align-items: flex-end; padding: 0 1rem 1.6rem; }
   .cb-live .cb-card { width: 100%; padding: 1rem; }
   .cb-hint { display: none; }
-  .cb-rail { right: .1rem; top: 325px; }
+  .cb-rail { right: .1rem; top: 372px; }
+  .cb-rail a { height: 20px; }
   .cb-grid, .cb-app { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-grid .cb-wide { grid-row: auto; }
   .cb-pawn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -218,6 +219,8 @@
   .cb-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-part img { height: 9.5rem; }
 }
+/* Short desktop windows: the step dots centre in the space below the sticky header and section links. */
+@media (min-width: 900px) and (max-height: 767px) { .cb-rail { top: calc(50% + 79px); } .cb-rail a { height: 20px; } }
 /* Too short to fit the step dots between the sticky header and the card. */
 @media (max-width: 899px) and (max-height: 767px), (max-height: 600px) { .cb-rail { display: none; } }
 @media (max-width: 520px) {

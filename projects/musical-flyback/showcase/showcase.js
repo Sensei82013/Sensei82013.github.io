@@ -67,6 +67,8 @@ async function start() {
     const src = o.material;
     const mat = look[m === 'copper' && g.startsWith('pcb') ? 'copper' : m]?.() ?? M({ color: src.color, roughness: 0.5, metalness: src.color.getHSL({}).s < 0.12 && src.color.getHSL({}).l > 0.4 ? 0.85 : 0.1 });
     if (g.startsWith('pcb_cu')) mat.side = THREE.DoubleSide;
+    // The board layers' stored normals are averaged across edges, which shades the flat faces as dents.
+    if (g.startsWith('pcb_')) mat.flatShading = true;
     mat.userData.base = mat.opacity; mat.userData.seeThrough = mat.transparent;
     const mesh = new THREE.Mesh(o.geometry, mat); mesh.applyMatrix4(o.matrixWorld);
     (groups[g] ??= new THREE.Group()).add(mesh);
@@ -114,7 +116,8 @@ async function start() {
   const resize = () => { W = stage.clientWidth; H = stage.clientHeight; wide = W >= 900 && !centred;
     renderer.setSize(W, H, false); camera.aspect = W / H;
     if (wide) camera.setViewOffset(W, H, -W * 0.15, -H * 0.05, W, H); else if (!centred) camera.setViewOffset(W, H, 0, H * 0.06, W, H);
-    camera.updateProjectionMatrix(); };
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera); }; // Resizing clears the canvas after this frame's draw; redraw so it does not blink.
   new ResizeObserver(resize).observe(stage); resize();
 
   const measure = () => { const first = steps[0].getBoundingClientRect(), last = steps.at(-1).getBoundingClientRect();
@@ -152,6 +155,8 @@ async function start() {
     const az = THREE.MathUtils.degToRad(cur.az + drag + Math.sin(now / 3800) * 5), el = THREE.MathUtils.degToRad(cur.el);
     camera.position.set(cur.t.x + dist * Math.cos(el) * Math.sin(az), cur.t.y + dist * Math.sin(el), cur.t.z + dist * Math.cos(el) * Math.cos(az));
     camera.lookAt(cur.t);
+    // Keep the depth range tight around the model: the board's layers sit 0.02 mm apart and flicker otherwise.
+    camera.near = Math.max(5, dist * 0.1); camera.far = dist + 3000; camera.updateProjectionMatrix();
     // Lit tubes and the arc.
     const flick = 0.82 + Math.random() * 0.18;
     for (const m of glass) { m.emissiveIntensity = cur.lit * 1.1 * flick; m.color.setHex(0xa9cdff).lerp(neon, cur.lit); m.opacity = Math.min(1, m.opacity + cur.lit * 0.6); }

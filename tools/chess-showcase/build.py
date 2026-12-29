@@ -35,7 +35,18 @@ def ring(cx, cy, cut):
 for i in range(8):
     for j in range(8):
         x, y = (i - 3.5) * 50, (j - 3.5) * 50
-        add('base_' + ('S' if y < 0 else 'N') + ('W' if x < 0 else 'E'), 'ring', *ring(x, y, abs(x) < 30 and abs(y) < 30))
+        add('ring_' + ('S' if y < 0 else 'N') + ('W' if x < 0 else 'E'), 'ring', *ring(x, y, abs(x) < 30 and abs(y) < 30))
+
+# ---- 6 x 3 mm magnets, at the holes in the corner prints: seam faces (magx_, magy_), columns under L2-L5 and the centre post (magc_)
+def disc(c, ax):
+    m = trimesh.creation.cylinder(radius=2.95, height=3, sections=28); v = m.vertices
+    return (v if ax == 2 else np.roll(v, ax + 1, 1)) + c, m.faces
+for q, sx, sy in (('SW', -1, -1), ('SE', 1, -1), ('NW', -1, 1), ('NE', 1, 1)):
+    for a, z in ((226.5, 14), (226.5, 36), (150, 4), (50, 4)):
+        add('magx_' + q, 'magnet', *disc([sx * 1.7, sy * a, z], 0)); add('magy_' + q, 'magnet', *disc([sx * a, sy * 1.7, z], 1))
+    for a in (50, 150):
+        for b in (49.25, 149.25): add('magc_' + q, 'magnet', *disc([sx * a, sy * b, 48.2], 2))
+    for z in (45.3, 48.3): add('magp_' + q, 'magnet', *disc([sx * 5.61, sy * 6.9, z], 2))
 
 # ---- link PCB and its guide
 for (n, c), (v, f) in conv.load(B + 'PCBs/product/Link Post/Link Post.step', .12, .9, 1).items():
@@ -61,12 +72,13 @@ for t, (x, y) in {'A1-D4': (-224, -224), 'E1-H4': (0, -224), 'A5-D8': (-224, 0),
         by = collections.defaultdict(list)
         for (n, c), (v, f) in r.items(): by[n].append((c, v, f))
         for n, q in by.items():
+            g = k + {'LS1': '_spk', 'U10': '_esp'}.get(n, '_parts')
             a = np.vstack([v for _, v, _ in q]); lo, hi = a.min(0), a.max(0); d = hi - lo
             if n.rstrip('0123456789') in ('R', 'C', 'L', 'FB') and d[:2].max() < 1.8:      # chip passives: two tinned ends and a body
                 ax = int(d[1] > d[0]); body = min(q, key=lambda e: sum(e[0] or (9,)))[0] if n[0] != 'C' else (.45, .33, .2); e = np.zeros(3); e[ax] = d[ax] * .25; s = np.full(3, .02); s[ax] = 0
                 add(k + '_parts', cmat((.6, .6, .6)), *(lambda b: (b[0] + o, b[1]))(box(lo + s, hi - s))); add(k + '_parts', cmat(body), *(lambda b: (b[0] + o, b[1]))(box(lo + e, hi - e)))
             else:
-                for c, v, f in q: add(k + '_parts', cmat(c), v + o, f)
+                for c, v, f in q: add(g, cmat(c), v + o, f)
     else:
         by = collections.defaultdict(list)
         for (n, c), (v, f) in r.items(): by[n].append((np.ptp(v, 0).prod(), c, v.min(0), v.max(0)))

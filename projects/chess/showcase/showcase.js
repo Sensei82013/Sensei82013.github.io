@@ -95,7 +95,7 @@ async function start() {
   const layerMap = (name) => loader.loadAsync(at(`./${name}.webp`)).then((t) => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = small ? 4 : 8; return t; });
   const texNames = Object.keys(TILES).flatMap((k) => [`t${k}-top`, `t${k}-bot`]);
   const [gltf, ...maps] = await Promise.all([
-    new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
+    new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb?v=73521ad5'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
     ...texNames.map(layerMap),
   ]);
   const tex = Object.fromEntries(texNames.map((n, i) => [n, maps[i]]));
@@ -103,18 +103,21 @@ async function start() {
   // A board face drawn from its layer plots: R silkscreen, G copper, B solder mask opening.
   // full: all of it; silk, mask, cu: that layer alone, see-through elsewhere.
   const BODY = {
-    full: 'float bare = l.b * (1.0 - l.r); vec3 c = mix(vec3(0.002), vec3(0.009), l.g); c = mix(c, vec3(0.5), bare * l.g); c = mix(c, vec3(0.008), bare * (1.0 - l.g)); c = mix(c, vec3(0.62), l.r); diffuseColor.rgb = c; lMetal = bare * l.g; lRough = mix(0.62, 0.85, l.r);',
+    full: 'float bare = l.b * (1.0 - l.r); vec3 c = mix(vec3(0.002), vec3(0.009), l.g); c = mix(c, vec3(0.5), bare * l.g); c = mix(c, vec3(0.008), bare * (1.0 - l.g)); c = mix(c, vec3(0.62), l.r); float cu = l.g * xray; c = mix(c, vec3(0.006), xray); c = mix(c, vec3(0.86, 0.36, 0.15), cu); diffuseColor.rgb = c; lMetal = max(bare * l.g, cu); lRough = mix(mix(0.62, 0.85, l.r), 0.34, cu); float band = exp(-pow((fract((vLay.x * 0.35 + vLay.y) - trail) - 0.5) * 16.0, 2.0)); lGlow = l.g * (vec3(1.0, 0.42, 0.1) * band * flow + spotCol * smoothstep(0.076, 0.07, distance(vLay, spot)) * step(0.055, distance(vLay, spot)));',
     silk: 'diffuseColor.rgb = vec3(0.92); diffuseColor.a *= l.r; lRough = 0.8;',
     mask: 'diffuseColor.rgb = vec3(0.012); diffuseColor.a *= 0.82 * (1.0 - l.b); lRough = 0.5;',
     cu: 'diffuseColor.rgb = vec3(0.86, 0.36, 0.15); diffuseColor.a *= l.g; lMetal = 1.0; lRough = 0.34;',
   };
-  const faceMat = (map, kind) => {
+  // The controller tile's playing side can fade its mask and silkscreen away to show the copper (xray), run light along the traces (flow) and light one coil (spot).
+  const xray = { xray: { value: 0 }, trail: { value: 0 }, flow: { value: 0 }, spot: { value: new THREE.Vector2() }, spotCol: { value: new THREE.Color(0) } }, plain = { xray: { value: 0 }, trail: { value: 0 }, flow: { value: 0 }, spot: { value: new THREE.Vector2(9, 9) }, spotCol: { value: new THREE.Color(0) } };
+  const faceMat = (map, kind, extra = plain) => {
     const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, transparent: kind !== 'full', alphaTest: kind === 'silk' || kind === 'cu' ? 0.35 : 0, envMapIntensity: kind === 'cu' ? 1 : 0.22 });
     m.onBeforeCompile = (s) => {
-      s.uniforms.layers = { value: map };
+      s.uniforms.layers = { value: map }; if (kind === 'full') Object.assign(s.uniforms, extra);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLay;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay = uv;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLay; uniform sampler2D layers;')
-        .replace('#include <map_fragment>', `vec3 l = texture2D(layers, vLay).rgb; float lMetal = 0.0, lRough = 0.5; ${BODY[kind]}`)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLay; uniform sampler2D layers; uniform float xray, trail, flow; uniform vec2 spot; uniform vec3 spotCol;')
+        .replace('#include <map_fragment>', `vec3 l = texture2D(layers, vLay).rgb; float lMetal = 0.0, lRough = 0.5; vec3 lGlow = vec3(0.0); ${BODY[kind]}`)
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += lGlow;')
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = lRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = lMetal;');
     };
     m.customProgramCacheKey = () => 'cb-' + kind;
@@ -122,8 +125,16 @@ async function start() {
   };
 
   const M = (o) => new THREE.MeshStandardMaterial(o);
+  const bend = { value: 0 }, mark = { value: 0 }, magMat = M({ color: 0xd6dae0, roughness: 0.22, metalness: 1, emissive: 0x00dcff, emissiveIntensity: 0 });
   const look = {
-    print: () => M({ color: 0x1b1c20, roughness: 0.62, metalness: 0.05 }),
+    // The four hooks on the centre post bend out of the link PCB's way (bend, in mm at their tips).
+    print: () => { const m = M({ color: 0x1b1c20, roughness: 0.62, metalness: 0.05 }); m.onBeforeCompile = (s) => { s.uniforms.bend = bend; s.uniforms.mark = mark;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float bend; varying float vHook;').replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec2 h = abs(position.xz); vHook = step(15.2, h.x) * step(h.x, 19.0) * step(0.9, h.y) * step(h.y, 6.1) * step(28.05, position.y);
+        float up = clamp((position.y - 28.0) / 20.0, 0.0, 1.2); transformed.x += sign(position.x) * vHook * bend * up * up;`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float mark; varying float vHook;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.08, 0.72, 0.28), mark * step(0.99, vHook));'); };
+      m.customProgramCacheKey = () => 'cb-print'; return m; },
+    magnet: () => magMat,
     ring: () => M({ color: 0xcfe6ee, roughness: 0.25, transparent: true, opacity: 0.85, emissive: 0x00dcff, emissiveIntensity: 0.12 }),
     guide: () => M({ color: 0xff6e00, roughness: 0.5 }),
     mask: () => M({ color: 0x15171b, roughness: 0.4 }),
@@ -145,12 +156,13 @@ async function start() {
     const [g, m] = (o.name || o.parent.name).split('__');
     const geo = o.geometry.clone(); for (const n of ['position', 'normal']) { const a = geo.attributes[n]; if (!a) continue; const f = new Float32Array(a.count * 3); const v = new THREE.Vector3();
       for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); if (n === 'position') { v.applyMatrix4(o.matrixWorld); if (LIFT[m]) v.addScaledVector(nv.fromBufferAttribute(geo.attributes.normal, i), LIFT[m]); } v.toArray(f, i * 3); } geo.setAttribute(n, new THREE.BufferAttribute(f, 3)); }
+    geo.computeBoundingBox(); geo.computeBoundingSphere();
     const face = m === 'face' && g.match(/^t(..)_(top|bot)$/);
     if (face) {
       const [x0, z0] = TILES[face[1]], p = geo.attributes.position, uv = new Float32Array(p.count * 2), map = tex[`t${face[1]}-${face[2]}`];
       for (let i = 0; i < p.count; i++) { uv[i * 2] = (p.getX(i) - x0) / 224; uv[i * 2 + 1] = (p.getZ(i) - z0) / 224; }
       geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      const mesh = put('t' + face[1], new THREE.Mesh(geo, faceMat(map, 'full'))); mesh.receiveShadow = true; mesh.userData.whole = face[1] === 'A1';
+      const mesh = put('t' + face[1], new THREE.Mesh(geo, faceMat(map, 'full', face[1] === 'A1' && face[2] === 'top' ? xray : plain))); mesh.receiveShadow = true; mesh.userData.whole = face[1] === 'A1'; if (mesh.userData.whole && face[2] === 'top') xray.mat = mesh.material;
       if (face[1] === 'A1') { const s = face[2] === 'top' ? 1 : -1;
         for (const [i, kind] of ['cu', 'mask', 'silk'].entries()) { const l = put(`l${face[2]}_${kind}`, new THREE.Mesh(geo, faceMat(map, kind)), i + 2); l.position.y = s * 0.03 * (i + 1); } }
       return;
@@ -158,9 +170,10 @@ async function start() {
     const src = o.material, hsl = src.color.getHSL({});
     const mat = look[m]?.() ?? M({ color: src.color, roughness: 0.45, metalness: hsl.s < 0.12 && hsl.l > 0.4 || hsl.s > 0.3 && hsl.h > 0.06 && hsl.h < 0.16 ? 0.85 : 0.1 });
     if (m === 'ring') rings.push(mat);
-    const mesh = put(/^t.._/.test(g) ? (g === 'tA1_parts' ? 'A1parts' : g.slice(0, 3)) : g, new THREE.Mesh(geo, mat));
+    const mesh = put(/^t.._/.test(g) ? ({ tA1_parts: 'A1parts', tA1_spk: 'A1spk', tA1_esp: 'A1esp' }[g] ?? g.slice(0, 3)) : g, new THREE.Mesh(geo, mat));
     if (g.startsWith('p_')) mesh.castShadow = true;
-    if (m === 'print') mesh.receiveShadow = true;
+    if (m === 'print') mesh.receiveShadow = mesh.castShadow = true;
+    if (m === 'magnet' || m === 'ring') mesh.castShadow = true;
   });
 
   // The LEDs: light through the dashed slits on each square's octagon rims (18 and 21 mm from its centre).
@@ -201,6 +214,10 @@ async function start() {
   const men = game.pieces.map((p) => { const m = new THREE.Mesh(geos[p.type + p.white] ??= voxGeo(p.type, p.white), voxMat); m.castShadow = m.receiveShadow = true; if (!p.white) m.rotation.y = Math.PI;
     m.position.set(X(file(p.sq)), 53.7, Z(rank(p.sq))); group('men').add(m); return { p, m, from: m.position.clone(), t: 1, out: 0 }; });
   voxMat.userData.base = 1;
+  // A tagged piece over c3 for the reader step, and the rings that stand for the reader's field and the speaker's sound.
+  const tagged = new THREE.Mesh(voxGeo('N', 1), M({ vertexColors: true, roughness: 0.42 })), coin = new THREE.Mesh(new THREE.TorusGeometry(10, 0.7, 8, 40).rotateX(Math.PI / 2), M({ color: 0xffb060, roughness: 0.3, metalness: 1 }));
+  tagged.position.set(X(2), 53.6, Z(2)); coin.position.set(X(2), 52.4, Z(2)); put('tag', tagged); put('tag', coin);
+  const waves = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.018, 6, 72), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })); m.renderOrder = 7; m.visible = false; return scene.add(m) && m; });
   let pulse = 0;
   const sync = (m) => { for (const q of men) { const to = [X(file(q.p.sq)), Z(rank(q.p.sq))]; if (!q.to || q.to[0] !== to[0] || q.to[1] !== to[1]) { q.from.copy(q.m.position); q.to = to; q.t = m ? 0 : 1; } }
     for (const c of cells) c.to.set(0); for (const [s, col] of game.lit) cells[rank(s) * 8 + file(s)].to.set(col); pulse = 1; };
@@ -208,34 +225,46 @@ async function start() {
 
   // The robot pawn: exploded offsets are the ones used by the repo's own render script.
   const PAWN = { p_Shell: [0, 84], p_supercap: [0, 40], p_main_pcb: [0, 24], p_chips: [0, 24], p_line_led: [0, 17], p_line_sensor: [0, 17], p_motor_r: [3, 11], p_motor_l: [-3, 11], p_Hub_r: [9, 11], p_Hub_l: [-9, 11], p_tyre_r: [16, 11], p_tyre_l: [-16, 11], p_Chassis: [0, 0], p_coil_wires: [0, -3], p_ferrite: [0, -9], p_coil_pcb: [0, -15], p_felt: [0, -21], p_Bumper: [0, -27], p_screw: [0, -36] };
-  const BASE = ['base_SW', 'base_SE', 'base_NW', 'base_NE'], T4 = ['tA1', 'tE1', 'tA5', 'tE5'], G4 = ['gA1', 'gE1', 'gA5', 'gE5'], LINK = ['link', 'guide'], PAWNS = Object.keys(PAWN);
-  const LAY = { lbot_silk: 96, lbot_mask: 58, lbot_cu: 20, ltop_cu: -56, ltop_mask: -94, ltop_silk: -132 }, UP = 60;      // the open tile, flipped: parts on top
+  const Q4 = ['SW', 'SE', 'NW', 'NE'], of = (kind) => Q4.map((q) => `${kind}_${q}`), BASE = of('base'), RING = of('ring'), T4 = ['tA1', 'tE1', 'tA5', 'tE5'], G4 = ['gA1', 'gE1', 'gA5', 'gE5'], LINK = ['link', 'guide'], PAWNS = Object.keys(PAWN);
+  const LAY = { lbot_silk: 96, lbot_mask: 58, lbot_cu: 20, ltop_cu: -56, ltop_mask: -94, ltop_silk: -132 }, UP = 60, OPEN = 134;      // the open tile, flipped: parts on top
   const DIR = { SW: [-1, 1], SE: [1, 1], NW: [-1, -1], NE: [1, -1], A1: [-1, 1], E1: [1, 1], A5: [-1, -1], E5: [1, -1] };
-  const spread = (names, d, y) => Object.fromEntries(names.map((n) => { const [a, b] = DIR[n.slice(-2)]; return [n, [a * d, y, b * d]]; }));
+  const spread = (names, d, y, e = d) => Object.fromEntries(names.map((n) => { const [a, b] = DIR[n.slice(-2)]; return [n, [a * d, y, b * e]]; }));
   const tiles = (d, y) => spread(T4, d, y), all = (names, at) => Object.fromEntries(names.map((n) => [n, at]));
+  // Groups that ride on another: they take its moves and fades, and their own offset only says how far they stand from it.
+  const PARTS = ['A1parts', 'A1spk', 'A1esp'], RIDE = { tag: 'tA1', ...all([...Object.keys(LAY), ...PARTS], 'tA1'), ...Object.fromEntries(G4.map((g) => [g, 't' + g.slice(1)])), ...Object.fromEntries(['ring', 'magx', 'magy', 'magc', 'magp'].flatMap((k) => Q4.map((q) => [`${k}_${q}`, `base_${q}`]))) };
   const SKY = [0, 330, 0], HERE = [0, UP, 0], A1 = { tA1: HERE };
   const GONE = { ...spread(BASE, 60, -620), link: [0, -620, 0], guide: [0, -620, 0] };                        // base out of the picture, below
   const AWAY = { ...spread(['tE5'], 520, UP), tE1: [760, UP, 260], tA5: [-260, UP, -760] };     // the other tiles, off to the sides
-  const OFF = ['men', ...BASE, ...LINK, 'tE1', 'tA5', 'tE5'];
-  // move: group offsets in mm; hide: groups faded out; flip: tiles turned over; t: camera target; fit: [width, height] in mm to frame; dim: room lights down.
+  const OFF = ['men', ...BASE, ...LINK, 'tE1', 'tA5', 'tE5', ...PAWNS], NOTILES = ['men', ...T4, ...PAWNS], LIFTED = tiles(170, 330), GAP = 34;
+  // move: group offsets in mm; hide: groups faded out; flip: tiles turned over; hinge: controller tile tipped up about the board's centre, in degrees; t: camera target; fit: [width, height] in mm to frame; dim: room lights down.
   // when: the part of the scroll to this step in which a group moves or fades, so parts leave before others arrive.
+  // scan, flow, sound, click, snap, rings, join, lift: how strongly that step's own animation plays.
   const STATES = [
     { az: -30, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS] },
     { az: -16, el: 56, t: [0, 50, 0], fit: [560, 500], dim: 1, wave: 1, move: { men: SKY }, hide: ['men', ...PAWNS] },
     { az: 24, el: 32, t: [0, 74, 0], fit: [760, 560], move: { ...tiles(42, 110), men: SKY }, hide: ['men', ...PAWNS] },
-    { az: 32, el: 34, t: [0, 62, 0], fit: [120, 110], move: { ...tiles(300, 190), guide: [0, 26, 0], link: [0, 12, 0], men: SKY }, hide: ['men', ...PAWNS] },
-    { az: -32, el: 27, t: [0, 92, 0], fit: [860, 640], move: { ...tiles(62, 250), ...spread(BASE, 62, -30), guide: [0, 76, 0], link: [0, 46, 0], men: SKY }, hide: ['men', ...PAWNS] },
-    { az: 4, el: 46, t: [-112, 52 + UP, 112], fit: [300, 270], flip: 1, move: { ...GONE, ...AWAY, ...A1, men: SKY }, hide: [...OFF, ...PAWNS], when: { base: [0, 0.75], link: [0, 0.75], guide: [0, 0.75], flip: [0.42, 1], tE: [0.15, 0.8], tA5: [0.15, 0.8] } },
-    { az: 34, el: 25, t: [-112, 46 + UP, 112], fit: [350, 400], flip: 1, lay: 1, move: { ...GONE, ...AWAY, ...A1, men: SKY, A1parts: [0, UP + 134, 0], ...Object.fromEntries(Object.entries(LAY).map(([n, y]) => [n, [0, UP + y, 0]])) }, hide: [...OFF, ...PAWNS] },
-    { az: -34, el: 27, t: [25, 72, 72], fit: [190, 135], drive: 1, move: { men: SKY }, hide: ['men'], when: { base: [0.3, 0.85], link: [0.3, 0.85], guide: [0.3, 0.85], l: [0, 0.4], A1parts: [0, 0.4], tA1: [0.35, 0.85], flip: [0.35, 0.8], tE: [0.3, 0.85], tA5: [0.3, 0.85], p_: [0.75, 1] } },
-    { az: 28, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, move: { men: SKY, ...all([...BASE, ...LINK, ...T4], [0, -330, 0]) }, hide: ['men', ...T4, 'A1parts', ...BASE, ...LINK] },
-    { az: -30, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS], when: { p_: [0, 0.4], men: [0.3, 1] } },
+    { az: -18, el: 40, t: [-112, 62 + UP, 118], fit: [215, 190], xray: 1, scan: 1, tag: 1, head: 0.3, move: { ...GONE, ...AWAY, ...A1, tag: [0, UP + 26, 0], men: SKY }, hide: OFF, when: { base: [0, 0.75], link: [0, 0.75], guide: [0, 0.75], tE: [0.1, 0.75], tA5: [0.1, 0.75], tag: [0.6, 1] } },
+    { az: 16, el: 54, t: [-102, 54 + UP, 158], fit: [118, 96], xray: 1, flow: 1, head: 0.5, move: { ...GONE, ...AWAY, ...A1, tag: [0, UP + 90, 0], men: SKY }, hide: OFF },
+    { az: 34, el: 25, t: [-112, 46 + UP, 112], fit: [350, 400], flip: 1, lay: 1, head: 0.8, move: { ...GONE, ...AWAY, ...A1, men: SKY, ...all(PARTS, [0, UP + OPEN, 0]), ...Object.fromEntries(Object.entries(LAY).map(([n, y]) => [n, [0, UP + y, 0]])) }, hide: OFF, when: { flip: [0, 0.5], l: [0.45, 1], A1: [0.45, 1] } },
+    { az: 44, el: 36, t: [-18, 66 + UP, 184], fit: [92, 78], flip: 1, sound: 1, head: 0.8, move: { ...GONE, ...AWAY, ...A1, A1spk: [0, UP + 12, 0], men: SKY }, hide: OFF, when: { l: [0, 0.5], A1: [0, 0.5] } },
+    { az: 26, el: 42, t: [-16, 59 + UP, 100], fit: [66, 52], flip: 1, head: 0.35, move: { ...GONE, ...AWAY, ...A1, A1esp: [0, UP + 9, 0], men: SKY }, hide: OFF },
+    { az: -98, el: 10, t: [-6, 61, 10], fit: [84, 64], hinge: 34, click: 1, head: 1.1, shade: 1, move: { ...LIFTED, tA1: [0, 0, 0], men: SKY }, hide: ['men', 'tE1', 'tA5', 'tE5', ...PAWNS], when: { flip: [0, 0.4], base: [0.15, 0.7], link: [0.15, 0.7], guide: [0.15, 0.7], tA1: [0.3, 0.8], hinge: [0.45, 1] } },
+    { az: -60, el: 37, t: [0, 56, 0], fit: [68, 54], snap: 1, head: 1.1, shade: 1, move: { ...LIFTED, link: [0, 22, 0], guide: [0, 38, 0], men: SKY }, hide: NOTILES, when: { tA1: [0, 0.6], link: [0.4, 1], guide: [0.4, 1] } },
+    { az: -26, el: 33, t: [-92, 54, 96], fit: [190, 140], rings: 1, head: 1, shade: 1, move: { ...LIFTED, ...all(RING, [0, 15, 0]), men: SKY }, hide: NOTILES },
+    { az: 24, el: 36, t: [0, 40, 0], fit: [560, 400], join: 1, head: 1.2, shade: 1, move: { ...LIFTED, ...spread(BASE, GAP, 0), ...spread(of('magx'), GAP * 0.35, 0, GAP), ...spread(of('magy'), GAP, 0, GAP * 0.35), link: [0, 58, 0], guide: [0, 78, 0], men: SKY }, hide: NOTILES },
+    { az: 135, el: 24, t: [196, 62, -196], fit: [180, 150], lift: 1, head: 1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS], when: { base: [0, 0.5], link: [0, 0.6], guide: [0, 0.6], t: [0.35, 0.95] } },
+    { az: 292, el: 12, t: [-243, 32, 110], fit: [190, 120], hush: 1, head: 1.1, shade: 1, move: { men: SKY }, hide: ['men', ...PAWNS] },
+    { az: 326, el: 27, t: [25, 72, 72], fit: [190, 135], drive: 1, move: { men: SKY }, hide: ['men'], when: { p_: [0.55, 1] } },
+    { az: 388, el: 14, t: [25, 112, 75], fit: [90, 205], pawn: 1, move: { men: SKY, ...all([...BASE, ...LINK, ...T4], [0, -330, 0]) }, hide: ['men', ...T4, ...BASE, ...LINK] },
+    { az: 330, el: 33, t: [0, 46, 0], fit: [690, 460], play: 1, hide: [...PAWNS], when: { p_: [0, 0.4], men: [0.3, 1] } },
   ];
   // Tiles turn about their own centre line.
-  const HUB = Object.fromEntries(Object.entries({ tA1: 'A1', gA1: 'A1', A1parts: 'A1', ...Object.fromEntries(Object.keys(LAY).map((n) => [n, 'A1'])), tE1: 'E1', tA5: 'A5', tE5: 'E5', gE1: 'E1', gA5: 'A5', gE5: 'E5' }).map(([n, k]) => [n, [DIR[k][0] * 112, 52.8]]));
+  const HUB = Object.fromEntries(['tA1', 'gA1', ...PARTS, ...Object.keys(LAY), 'tE1', 'tA5', 'tE5', 'gE1', 'gA5', 'gE5'].map((n) => [n, [DIR[(RIDE[n] ?? n).slice(1)][0] * 112, 52.8]]));
+  // A lifted tile hinges on the link guide at the board's centre.
+  const PIVOT = new THREE.Vector3(0, 53, 0), TIP = { tA1: new THREE.Vector3(-1, 0, -1).normalize(), tE5: new THREE.Vector3(1, 0, 1).normalize() }, tip = new THREE.Quaternion();
   const names = Object.keys(groups), zero = [0, 0, 0];
   const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * k * (k * (6 * k - 15) + 10), num = (A, B, p, k) => lerp(A[p] ?? 0, B[p] ?? 0, k);
-  const cur = { flip: 0, az: -30, el: 33, t: new THREE.Vector3(0, 46, 0), w: 640, h: 440 }, ta = new THREE.Vector3(), tb = new THREE.Vector3(), pawnZ = { v: 125 };
+  const cur = { flip: 0, az: -30, el: 33, t: new THREE.Vector3(0, 46, 0), hinge: 0, lift: 0, w: 640, h: 440 }, ta = new THREE.Vector3(), tb = new THREE.Vector3(), pawnZ = { v: 125 };
   let drag = 0, progress = 0, active = -1, visible = false, wide = false, W = 1, H = 1, onScreen = true;
 
   const resize = () => { W = stage.clientWidth; H = stage.clientHeight; wide = W >= 900 && !centred; renderer.setSize(W, H, false); camera.aspect = W / H;
@@ -254,18 +283,27 @@ async function start() {
     const i = Math.min(STATES.length - 2, Math.floor(progress)), k = ease(progress - i), A = STATES[i], B = STATES[i + 1], windows = Object.entries(B.when ?? {}), f = snap ? 1 : 1 - Math.exp(-dt * 7); snap = false;
     const lay = num(A, B, 'lay', k), dim = num(A, B, 'dim', k), wave = num(A, B, 'wave', k), play = num(A, B, 'play', k), drive = num(A, B, 'drive', k), boom = num(A, B, 'pawn', k);
     const at = (n) => { const w = windows.find(([key]) => n.startsWith(key))?.[1]; return w ? ease(Math.min(1, Math.max(0, (progress - i - w[0]) / (w[1] - w[0])))) : k; };
+    const [scan, flow, sound, click, snapIn, ringUp, join, lift, hush] = ['scan', 'flow', 'sound', 'click', 'snap', 'rings', 'join', 'lift', 'hush'].map((p) => num(A, B, p, k));
+    // Each step's own loop: 0 apart, 1 home. A still holds the pose that shows most.
+    const loop = (period, down, hold, up, pose) => { if (centred) return pose; const c = (now / 1000) % period; return c < down ? ease(c / down) : c < down + hold ? 1 : c < down + hold + up ? 1 - ease((c - down - hold) / up) : 0; };
+    const tClick = loop(5, 1.5, 1.4, 1.5, 0), tLink = loop(6.4, 1.6, 3, 1.2, 0.35), tGuide = centred ? 0.1 : ease(Math.min(1, Math.max(0, ((now / 1000) % 6.4 - 1.5) / 0.9))) * (tLink || 0), tJoin = loop(5.4, 1.7, 1.2, 1.7, 0), tLift = loop(5, 1.5, 1.2, 1.5, 0.8);
+    cur.hinge = lerp(cur.hinge, lerp(A.hinge ?? 0, B.hinge ?? 0, at('hinge')) * (1 - tClick * click), f); cur.lift = lerp(cur.lift, 13 * lift * tLift, f);
     cur.flip = lerp(cur.flip, lerp(A.flip ?? 0, B.flip ?? 0, at('flip')), f);
     const turn = cur.flip * Math.PI, cos = Math.cos(turn), sin = Math.sin(turn);
     for (const n of names) {
-      const g = groups[n], off = g.userData.off ??= new THREE.Vector3(), kn = at(n), own = n in LAY || n === 'A1parts' ? 'tA1' : G4.includes(n) ? 't' + n.slice(1) : n;
-      const a0 = A.move?.[own] ?? zero, b0 = B.move?.[own] ?? zero, a = A.move?.[n] ?? a0, b = B.move?.[n] ?? b0, ko = at(own);     // layers, parts and lights ride on their tile; only their distance from it has its own timing
-      ta.fromArray(a0).lerp(tb.fromArray(b0), ko); for (const c of [0, 1, 2]) ta.setComponent(c, ta.getComponent(c) + lerp(a[c] - a0[c], b[c] - b0[c], own === n ? 0 : G4.includes(n) ? ko : kn));
-      off.lerp(ta, f); g.position.copy(off);
+      const g = groups[n], off = g.userData.off ??= new THREE.Vector3(), kn = at(n), own = RIDE[n] ?? n, ko = at(own), ks = n in LAY || PARTS.includes(n) || n === 'tag' ? kn : ko;
+      const a0 = A.move?.[own] ?? zero, b0 = B.move?.[own] ?? zero, a = A.move?.[n] ?? a0, b = B.move?.[n] ?? b0;
+      ta.fromArray(a0).lerp(tb.fromArray(b0), ko); for (const c of [0, 1, 2]) ta.setComponent(c, ta.getComponent(c) + lerp(a[c] - a0[c], b[c] - b0[c], ks));
+      if (n === 'link') ta.y -= 22 * snapIn * tLink; if (n === 'guide') ta.y -= snapIn * (22 * tLink + 16 * tGuide);
+      if (own.startsWith('base_')) { ta.x *= 1 - join * tJoin; ta.z *= 1 - join * tJoin; }
+      off.lerp(ta, f); g.position.copy(off); g.quaternion.identity();
       if (HUB[n]) { const [x, y] = HUB[n]; g.rotation.z = turn; g.position.x += x - (x * cos - y * sin); g.position.y += y - (x * sin + y * cos); }
-      const was = !A.hide?.includes(n), will = !B.hide?.includes(n), op = was === will ? +was : will ? ease(Math.min(1, kn / 0.4)) : 1 - ease(Math.max(0, kn - 0.6) / 0.4); g.userData.op = op;     // fades happen at the far end of the move
+      const tilt = own === 'tA1' ? cur.hinge : own === 'tE5' ? cur.lift : 0;
+      if (tilt > 0.01 && n !== 'tag') { tip.setFromAxisAngle(TIP[own], THREE.MathUtils.degToRad(tilt)); g.position.sub(PIVOT).applyQuaternion(tip).add(PIVOT); g.quaternion.premultiply(tip); }
+      const seen = (S) => !(S.hide?.includes(n) || S.hide?.includes(own) || n === 'tag' && !S.tag), was = seen(A), will = seen(B), op = was === will ? +was : will ? ease(Math.min(1, kn / 0.4)) : 1 - ease(Math.max(0, kn - 0.6) / 0.4); g.userData.op = op;     // fades happen at the far end of the move
       g.visible = op > 0.02;
       if (n[0] === 'g' && n.length === 3) { g.visible = play + wave + drive > 0.01; continue; }
-      for (const m of g.children) { const mat = m.material, clear = mat.userData.clear || op < 0.99; mat.opacity = (mat.userData.base ?? 1) * op * (n.endsWith('_mask') ? 1.2 - 0.2 * lay : 1); if (mat.transparent !== clear) { mat.transparent = clear; mat.needsUpdate = true; } }
+      for (const m of g.children) { const mat = m.material, clear = mat.userData.clear || op < 0.99; if (mat === magMat) continue; mat.opacity = (mat.userData.base ?? 1) * op * (n.endsWith('_mask') ? 1.2 - 0.2 * lay : 1); if (mat.transparent !== clear) { mat.transparent = clear; mat.needsUpdate = true; } }
     }
     // The controller tile splits into its layers.
     const apart = Math.abs(groups.ltop_silk.userData.off.y - groups.tA1.userData.off.y) > 0.6;
@@ -289,9 +327,21 @@ async function start() {
     }
     for (const g of Object.values(glow)) g.geometry.attributes.glow.needsUpdate = true;
     glowMat.uniforms.gain.value = 0.95 + dim * 2;
-    for (const m of rings) { m.emissive.setHSL((s * 0.05) % 1, 1, 0.5); m.emissiveIntensity = 0.1 + 0.55 * Math.max(0, 1 - Math.abs(progress - 4)); }
-    scene.environmentIntensity = lerp(0.5, 0.05, dim); key.intensity = lerp(2, 0.1, dim); rim.intensity = lerp(1.1, 0.1, dim) * (1 - 0.8 * drive); head.intensity = lerp(0.4, 0.04, dim) + 0.8 * Math.max(0, 1 - Math.abs(progress - 5));
-    key.castShadow = !small && groups.men.visible || drive > 0.05 && boom < 0.5;
+    for (const m of rings) { m.emissive.setHSL((s * 0.05 + 0.5) % 1, 1, 0.5); m.emissiveIntensity = 0.1 + 0.6 * ringUp; }
+    scene.environmentIntensity = lerp(0.5, 0.05, dim); key.intensity = lerp(2, 0.1, dim) * (1 - 0.7 * num(A, B, 'xray', k)); rim.intensity = lerp(1.1, 0.1, dim) * (1 - 0.8 * drive); head.intensity = lerp(0.4, 0.04, dim) + num(A, B, 'head', k);
+    key.castShadow = !small && groups.men.visible || drive > 0.05 && boom < 0.5 || !small && num(A, B, 'shade', k) > 0.5;
+
+    // Readers scan square by square and stop on the piece they find; light runs along the traces; the speaker, the hooks and the magnets.
+    const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15], beat = centred ? 99 : (s % 7.4) / 0.28, found = beat >= order.length, sq = found ? 10 : order[Math.floor(beat)], hue = found ? LED.move : LED.from;
+    xray.xray.value = num(A, B, 'xray', k); xray.flow.value = flow * 1.5; xray.trail.value = centred ? 0.42 : s * 0.16; xray.spot.value.set((sq % 4 * 50 + 49) / 224, (175 - Math.floor(sq / 4) * 50) / 224); xray.spotCol.value.set(hue).multiplyScalar(scan * 1.6); xray.mat.envMapIntensity = 0.22 + 0.6 * xray.xray.value;
+    const w = Math.max(scan, sound, hush), kind = scan === w ? 0 : sound === w ? 1 : 2;
+    for (const [j, m] of waves.entries()) { m.visible = w > 0.02; if (!m.visible) continue; const c = ((centred ? 0.5 : s * [0.9, 0.7, 0.55][kind]) + j / 4) % 1;
+      if (kind === 0) { m.position.set(X(sq % 4), 54 + UP + c * (found ? 24 : 16), Z(Math.floor(sq / 4))); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(15.5 - c * 4); }
+      if (kind === 1) { m.position.set(-17.5, 74 + UP + c * 26, 186); m.rotation.set(Math.PI / 2, 0, 0); m.scale.setScalar(6 + c * 16); }
+      if (kind === 2) { m.position.set(-246 - c * 46, 38, 110); m.rotation.set(0, Math.PI / 2, 0); m.scale.setScalar(8 + c * 30); }
+      m.material.color.set(kind ? '#ffc828' : hue); m.material.opacity = w * 0.9 * Math.sin(c * Math.PI); }
+    mark.value = snapIn; const gapUp = groups.link.userData.off.y; bend.value = snapIn * 0.75 * Math.max(0, 1 - Math.abs(gapUp - 1.6) / 1.6);
+    magMat.emissiveIntensity = 0.5 * Math.max(click * tClick, join * tJoin, 0);
 
     const cf = centred ? 1 : f;
     cur.az = lerp(cur.az, lerp(A.az, B.az, k), cf); cur.el = lerp(cur.el, lerp(A.el, B.el, k), cf);
