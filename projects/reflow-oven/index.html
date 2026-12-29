@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Reflow Oven | Tobi Spitz</title>
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="./project.css">
+  <link rel="stylesheet" href="./project.css?v=61d93941">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <script src="../../motion.js" defer></script>
   <script src="../../site.js" defer></script>
@@ -48,7 +48,7 @@
       <a class="breadcrumb" href="../../">← All projects</a>
       <h1>Reflow Oven Controller</h1>
       <div class="actions"><a class="button primary" href="https://github.com/Sensei82013/Reflow-Oven">View GitHub repository <span aria-hidden="true">↗</span></a></div>
-      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Reflow-Oven#readme">Reflow-Oven README</a>, commit <a href="https://github.com/Sensei82013/Reflow-Oven/commit/4d7db8653c9e00be2783f54138442bb9cf7f9374"><code>4d7db86</code></a> (2026-12-21).</p>
+      <p class="repo-source">From the <a href="https://github.com/Sensei82013/Reflow-Oven#readme">Reflow-Oven README</a>, commit <a href="https://github.com/Sensei82013/Reflow-Oven/commit/22f93b9bc5a73106b31573f81eff823bbf7d470a"><code>22f93b9</code></a> (2026-12-29).</p>
     </div>
     <article class="content markdown-body">
 <p>A toaster oven converted into a PCB reflow oven, driven by a custom
@@ -58,6 +58,66 @@ Nextion touch panel.</p>
 small web app over SWD (working today) or from the Nextion panel
 (in progress).</p>
 <p>I built it after college, while job hunting, to get more hands-on PCBA design and manufacturing experience. Having a reflow oven was also a good excuse to keep making more PCBs.</p>
+<p>It started from the Autodesk Instructables <a href="https://www.instructables.com/DIY-REFLOW-OVEN/">DIY Reflow Oven</a>. My spin is the custom PCB and a scrappy 3D-printed fixture that holds it on the oven.</p>
+<p><a class="repo-image" href="repo/docs-images-render-iso.webp"><img src="repo/docs-images-render-iso.webp" alt="The controller board, rendered from the KiCad files" width="1585" height="1319" fetchpriority="high" decoding="async"></a></p>
+<hr>
+<h2 id="the-oven">The oven</h2>
+<p>A $6 toaster oven from Goodwill, the custom PCB, a thermocouple and a solid state relay, HVAC aluminium tape and some thermal insulation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><a class="repo-image" href="repo/docs-images-oven.webp"><img src="repo/docs-images-oven.webp" alt="The toaster oven with the Nextion panel beside it" width="1280" height="765" loading="lazy" decoding="async"></a></th>
+<th><a class="repo-image" href="repo/docs-images-board-on-st-link.webp"><img src="repo/docs-images-board-on-st-link.webp" alt="The controller board wired to an ST-Link V2" width="845" height="1052" loading="lazy" decoding="async"></a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The oven with the touch panel</td>
+<td>The board on the ST-Link V2 (J2, SWD)</td>
+</tr>
+<tr>
+<td><a class="repo-image" href="repo/docs-images-solder-paste-ic.webp"><img src="repo/docs-images-solder-paste-ic.webp" alt="An IC with a lot of solder paste" width="221" height="201" loading="lazy" decoding="async"></a></td>
+<td><a class="repo-image" href="repo/docs-images-solder-after-reflow.webp"><img src="repo/docs-images-solder-after-reflow.webp" alt="IC solder joints after running the oven's solder paste profile" width="690" height="417" loading="lazy" decoding="async"></a></td>
+</tr>
+<tr>
+<td>IC with solder paste (I went way overkill)</td>
+<td>After running the solder paste profile in the oven</td>
+</tr>
+</tbody>
+</table></div>
+<p>I then used the same thermocouple, solid state relay, heating element, PCB and touchscreen idea for a thermal chamber, to test other PCBs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><a class="repo-image" href="repo/docs-images-thermal-chamber.webp"><img src="repo/docs-images-thermal-chamber.webp" alt="The wooden thermal chamber with its touch panel" width="902" height="1203" loading="lazy" decoding="async"></a></th>
+<th><a class="repo-image" href="repo/docs-images-thermal-chamber-panel.webp"><img src="repo/docs-images-thermal-chamber-panel.webp" alt="The thermal chamber's touch panel and wiring" width="1280" height="706" loading="lazy" decoding="async"></a></th>
+</tr>
+</thead>
+</table></div>
+<h2 id="the-board">The board</h2>
+<p>Rendered from <code>Hardware/KiCad</code> with KiCad 9. Black mask and gold to match the boards I had made. Parts whose 3D models only lived on my PC (the terminal blocks, slide switch, crystal and USB connector) are shown with the closest KiCad library models. The 8 MHz crystal Y1 is drawn because it is in the design, but it is not fitted on the built board (see below).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><a class="repo-image" href="repo/docs-images-render-top.webp"><img src="repo/docs-images-render-top.webp" alt="Top of the board" width="1456" height="1727" loading="lazy" decoding="async"></a></th>
+<th><a class="repo-image" href="repo/docs-images-render-bottom.webp"><img src="repo/docs-images-render-bottom.webp" alt="Bottom of the board" width="1457" height="1727" loading="lazy" decoding="async"></a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top</td>
+<td>Bottom</td>
+</tr>
+<tr>
+<td><a class="repo-image" href="repo/docs-images-schematic-screenshot.webp"><img src="repo/docs-images-schematic-screenshot.webp" alt="Schematic in KiCad" width="1280" height="852" loading="lazy" decoding="async"></a></td>
+<td><a class="repo-image" href="repo/docs-images-pcb-layout.webp"><img src="repo/docs-images-pcb-layout.webp" alt="PCB layout in KiCad" width="972" height="1162" loading="lazy" decoding="async"></a></td>
+</tr>
+<tr>
+<td>Schematic (<a href="https://github.com/Sensei82013/Reflow-Oven/blob/main/docs/schematic.pdf">PDF</a>)</td>
+<td>Layout</td>
+</tr>
+</tbody>
+</table></div>
 <hr>
 <h2 id="system">System</h2>
 <pre class="mermaid">flowchart LR
@@ -190,6 +250,7 @@ Software/
     Thermo_Monitor/ the live firmware (all current work)
     Reflow_Oven_STM32_SOURCE_V1_1/  original 2021 firmware, Nextion HMI
     Reflow_Oven_STM32_Source/       earlier revision
+docs/               photos, board renders and the schematic PDF
 skill.md            project goal, architecture and the pitfalls found so far
 </code></pre></div>
 <hr>
