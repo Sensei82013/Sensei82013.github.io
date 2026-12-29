@@ -417,17 +417,6 @@ async function start() {
   requestAnimationFrame(frame);
 }
 
-// Render tabs, the tile flip and one-time reveals: small page behaviours, no WebGL needed.
-for (const tabs of document.querySelectorAll('[data-cb-tabs]')) {
-  const buttons = [...tabs.querySelectorAll('button')], panels = [...document.querySelectorAll(`[data-cb-panel="${tabs.dataset.cbTabs}"]`)];
-  const show = (name) => { buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.show === name)); panels.forEach((p) => { p.hidden = p.dataset.name !== name; }); };
-  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.show)));
-  tabs.hidden = false; show(buttons[0].dataset.show);
-}
-const flip = document.querySelector('.cb-flip');
-if (flip) { const grid = document.querySelector('.cb-tiles'), links = [...grid.querySelectorAll('.cb-tile a')]; flip.hidden = false;
-  const set = (under) => { grid.classList.toggle('is-under', under); flip.setAttribute('aria-pressed', under); flip.textContent = under ? 'Show playing side' : 'Flip all four'; links.forEach((a) => { a.inert = a.classList.contains('cb-under') !== under; }); };
-  grid.classList.add('is-flippable'); set(false); flip.addEventListener('click', () => set(!grid.classList.contains('is-under'))); }
 if ('IntersectionObserver' in window && !reduce) {
   const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('cb-in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.cb-reveal').forEach((el) => io.observe(el)); document.documentElement.classList.add('cb-anim');
