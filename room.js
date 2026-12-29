@@ -849,12 +849,20 @@ async function start() {
   const aim = target.clone(), destination = new THREE.Vector3(), eye = new THREE.Vector3();
   let closeUp = null;
   const zoom = (item, preview = true) => {
+    if (item && preview) show(item.id);
+    else if (item && current !== item.id) show(null);
     if (closeUp === item) return;
     closeUp = item; dirty = true;
     detail.forEach(sync => sync());
-    if (item) show(preview ? item.id : null);
-    else if (current === 'about') show(null);
   };
+  // Keep the intro available while moving from a frame or About to its link.
+  const dismissIntro = (e) => {
+    if (current !== 'about' || e?.pointerType === 'touch') return;
+    if (card.root.contains(e?.relatedTarget) || card.open.matches(':focus-visible')) return;
+    show(null);
+  };
+  main.querySelector('.room-side').addEventListener('pointerleave', dismissIntro);
+  card.open.addEventListener('blur', dismissIntro);
   const moveCamera = (t, dt) => {
     if (closeUp) {
       const [x, y, z, height, width] = shots[closeUp === camItem ? 'camera' : closeUp.id];
@@ -907,11 +915,15 @@ async function start() {
     stage.style.cursor = item ? 'pointer' : '';
     clearTimeout(dwell);
     // A short dwell avoids flying between projects on the way to the card's button.
-    dwell = setTimeout(() => zoom(item), item ? 200 : 140);
+    dwell = setTimeout(() => {
+      zoom(item);
+      if (!item) dismissIntro();
+    }, item ? 200 : current === 'about' ? 300 : 140);
   });
-  stage.addEventListener('pointerleave', () => {
+  stage.addEventListener('pointerleave', (e) => {
     look.tx = look.ty = 0; over = null; clearTimeout(dwell);
     stage.style.cursor = ''; zoom(null);
+    if (!main.contains(e.relatedTarget)) dismissIntro(e);
   });
   stage.addEventListener('click', (e) => {
     const touch = e.pointerType && e.pointerType !== 'mouse';
@@ -922,7 +934,10 @@ async function start() {
   });
   links.forEach((a, id) => {
     const item = items.find(it => it.id === id);
-    const leave = () => { if (closeUp === item) zoom(null); };
+    const leave = (e) => {
+      if (closeUp === item) zoom(null);
+      if (id === 'about' && e.type === 'blur') dismissIntro(e);
+    };
     // Keep tap navigation unchanged: first tap previews, second tap opens.
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') zoom(item, id !== 'about'); });
     a.addEventListener('pointerleave', leave);
