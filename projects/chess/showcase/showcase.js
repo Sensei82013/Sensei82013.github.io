@@ -94,8 +94,9 @@ async function start() {
   const loader = new THREE.TextureLoader();
   const layerMap = (name) => loader.loadAsync(at(`./${name}.webp`)).then((t) => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = small ? 4 : 8; return t; });
   const texNames = Object.keys(TILES).flatMap((k) => [`t${k}-top`, `t${k}-bot`]);
-  const [gltf, ...maps] = await Promise.all([
+  const [gltf, menGltf, ...maps] = await Promise.all([
     new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(at('./chess.glb?v=73521ad5'), ok, (e) => { if (bar && e.total) bar.style.width = `${(e.loaded / e.total) * 100}%`; }, fail)),
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(at('./men.glb?v=7f069c8c')),
     ...texNames.map(layerMap),
   ]);
   const tex = Object.fromEntries(texNames.map((n, i) => [n, maps[i]]));
@@ -193,33 +194,25 @@ async function start() {
   for (const k of Object.keys(TILES)) { const g = quad.clone(), im = new THREE.InstancedMesh(g, glowMat, 16); im.geometry.setAttribute('glow', new THREE.InstancedBufferAttribute(new Float32Array(48), 3)); im.frustumCulled = false; im.renderOrder = 6; im.userData.n = 0; glow[k] = im; group('g' + k).add(im); }
   const cells = []; for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const im = glow[tileOf(f, r)], i = im.userData.n++; im.setMatrixAt(i, mat4.makeTranslation(X(f), 53.75, Z(r))); cells.push({ f, r, a: im.geometry.attributes.glow, i, c: new THREE.Color(0), to: new THREE.Color(0) }); }
 
-  // 8-bit pieces turned into voxels: each sprite row becomes a disc (the knight and the king's cross stay flat, the queen's points stand in a ring).
-  const PX = 2.9, QUEEN = [1, 1.8, 1.8, 5, 4, 3, 4, 2.2, 2.2, 2.2, 3, 4, 5, 5];     // radius of each layer, ball to base
-  const voxGeo = (type, white) => {
-    const rows = SPRITES[type], n = type === 'Q' ? QUEEN.length : rows.length, has = (x, y, z) => { if (x < 0 || x > 11 || z < 0 || z > 11 || y < 0 || y >= n) return false; const row = rows[y];
-      if (type === 'N' && y < n - 3) return row[x] !== '.' && Math.abs(z - 5.5) < 2.6; if (type === 'K' && y < 4) return row[x] !== '.' && Math.abs(z - 5.5) < 1.1;
-      const r = Math.hypot(x - 5.5, z - 5.5), ax = Math.abs(x - 5.5), az = Math.abs(z - 5.5);
-      if (type === 'Q') return r < QUEEN[y] || ((y === 1 || y === 2) && ((ax === 3.5 && az === 3.5) || (Math.max(ax, az) === 4.5 && Math.min(ax, az) === 0.5)));
-      if (row[Math.min(11, 6 + Math.floor(r))] === '.' && !(row.slice(6 + Math.floor(r)).includes('o') && y === 1)) return false;
-      if (type === 'R' && y === 0 && r > 2) return ((Math.atan2(z - 5.5, x - 5.5) / Math.PI + 1) * 4 + 0.5) % 1 < 0.6; return true; };
-    const pos = [], nor = [], col = [], light = [0.9, 0.9, 0.9], dark = [0.02, 0.02, 0.023], body = white ? light : dark, trim = white ? dark : light;
-    const faces = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-    for (let y = 0; y < n; y++) for (let x = 0; x < 12; x++) for (let z = 0; z < 12; z++) { if (!has(x, y, z)) continue;
-      const c = y === n - 1 || (type === 'Q' && y === 6) || (type === 'N' && y === 3 && x === 5) ? trim : body, k = 0.88 + ((x * 7 + y * 13 + z * 5) % 5) * 0.03;
-      for (const [a, b, d] of faces) { if (has(x + a, y - b, z + d)) continue;
-        const u = a ? [0, 1, 0] : [1, 0, 0], v = [b * u[2] - d * u[1], d * u[0] - a * u[2], a * u[1] - b * u[0]], cx = x - 5.5 + a / 2, cy = n - 1 - y + 0.5 + b / 2, cz = z - 5.5 + d / 2;
-        for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { pos.push((cx + (u[0] * p + v[0] * q) / 2) * PX, (cy + (u[1] * p + v[1] * q) / 2) * PX, (cz + (u[2] * p + v[2] * q) / 2) * PX); nor.push(a, b, d); col.push(c[0] * k, c[1] * k, c[2] * k); } } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; };
-  const geos = {}, voxMat = M({ vertexColors: true, roughness: 0.42 });
-  const men = game.pieces.map((p) => { const m = new THREE.Mesh(geos[p.type + p.white] ??= voxGeo(p.type, p.white), voxMat); m.castShadow = m.receiveShadow = true; if (!p.white) m.rotation.y = Math.PI;
+  // The physical pieces: round, all on the robot pawn's 31 mm base (tools/chess-showcase/men.py). The knight stands side on, so its outline reads from the front.
+  menGltf.scene.updateMatrixWorld(true);
+  const manGeo = (type, white) => { const pos = [], nor = [], col = [], idx = [], v = new THREE.Vector3();
+    for (const part of ['body', 'ring']) menGltf.scene.getObjectByName(`${type}_${part}`).traverse((o) => { if (!o.isMesh) return; const { position: p, normal: n } = o.geometry.attributes, at0 = pos.length / 3, nm = new THREE.Matrix3().getNormalMatrix(o.matrixWorld), c = part === 'body' && white ? [0.88, 0.88, 0.86] : part === 'body' ? [0.02, 0.02, 0.023] : [0.012, 0.012, 0.013];
+      for (let i = 0; i < p.count; i++) { pos.push(...v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld)); nor.push(...v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize()); col.push(...c); }
+      for (const i of o.geometry.index.array) idx.push(at0 + i); });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+    return type === 'N' || type === 'B' ? g.rotateY(0.4) : g; };
+  const geos = {}, manMat = M({ vertexColors: true, roughness: 0.42 });
+  const men = game.pieces.map((p) => { const m = new THREE.Mesh(geos[p.type + p.white] ??= manGeo(p.type, p.white), manMat); m.castShadow = m.receiveShadow = true; if (!p.white) m.rotation.y = Math.PI;
     m.position.set(X(file(p.sq)), 53.7, Z(rank(p.sq))); group('men').add(m); return { p, m, from: m.position.clone(), t: 1, out: 0 }; });
-  voxMat.userData.base = 1;
+  manMat.userData.base = 1;
   // A tagged piece over c3 for the reader step, and the rings that stand for the reader's field and the speaker's sound.
-  const tagged = new THREE.Mesh(voxGeo('N', 1), M({ vertexColors: true, roughness: 0.42 })), coin = new THREE.Mesh(new THREE.TorusGeometry(10, 0.7, 8, 40).rotateX(Math.PI / 2), M({ color: 0xffb060, roughness: 0.3, metalness: 1 }));
-  tagged.position.set(X(2), 53.6, Z(2)); coin.position.set(X(2), 52.4, Z(2)); put('tag', tagged); put('tag', coin);
+  const tagged = new THREE.Mesh(manGeo('N', 1), M({ vertexColors: true, roughness: 0.42 })), coin = new THREE.Mesh(new THREE.TorusGeometry(10, 0.7, 8, 40).rotateX(Math.PI / 2), M({ color: 0xffb060, roughness: 0.3, metalness: 1 }));
+  tagged.position.set(X(2), 53.6, Z(2)); tagged.rotation.y = -0.45; coin.position.set(X(2), 52.4, Z(2)); put('tag', tagged); put('tag', coin);
   const waves = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.018, 6, 72), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })); m.renderOrder = 7; m.visible = false; return scene.add(m) && m; });
   let pulse = 0;
-  const sync = (m) => { for (const q of men) { const to = [X(file(q.p.sq)), Z(rank(q.p.sq))]; if (!q.to || q.to[0] !== to[0] || q.to[1] !== to[1]) { q.from.copy(q.m.position); q.to = to; q.t = m ? 0 : 1; } }
+  const sync = (m) => { const moved = []; for (const q of men) { const to = [X(file(q.p.sq)), Z(rank(q.p.sq))]; if (!q.to || q.to[0] !== to[0] || q.to[1] !== to[1]) { q.from.copy(q.m.position); q.to = to; q.t = m && !centred ? 0 : 1; moved.push(q); } }
+    for (const q of moved) q.hop = q.p.type === 'N' || (q.p.type === 'R' && moved.length > 1) ? 92 : 26;      // over the others: knights, and the rook when castling
     for (const c of cells) c.to.set(0); for (const [s, col] of game.lit) cells[rank(s) * 8 + file(s)].to.set(col); pulse = 1; };
   game.listeners.push(sync); sync();
 
@@ -314,8 +307,8 @@ async function start() {
     pawnZ.v = lerp(pawnZ.v, lerp(75, 125 - 100 * roll, drive), f);
     for (const n of PAWNS) { const [dx, dy] = PAWN[n], g = groups[n]; g.position.set(25 + dx * boom, 53.6 + dy * boom * 0.86, pawnZ.v); g.position.y += boom * 12 + (1 - g.userData.op) * 60; }
     // Pieces hop to their squares; taken ones shrink away.
-    for (const q of men) { if (q.t < 1) q.t = Math.min(1, q.t + dt / 0.55); const e = ease(q.t); q.out = lerp(q.out, q.p.alive ? 0 : 1, 1 - Math.exp(-dt * 9));
-      q.m.position.set(lerp(q.from.x, q.to[0], e), 53.7 + Math.sin(e * Math.PI) * (q.t < 1 ? 26 : 0), lerp(q.from.z, q.to[1], e)); q.m.scale.setScalar(Math.max(0.001, 1 - q.out)); q.m.visible = q.out < 0.97; }
+    for (const q of men) { if (q.t < 1) q.t = Math.min(1, q.t + dt / 0.55); const e = ease(q.t); q.out = lerp(q.out, q.p.alive ? 0 : 1, centred ? 1 : 1 - Math.exp(-dt * 9));
+      q.m.position.set(lerp(q.from.x, q.to[0], e), 53.7 + Math.sin(e * Math.PI) * (q.t < 1 ? q.hop : 0), lerp(q.from.z, q.to[1], e)); q.m.scale.setScalar(Math.max(0.001, 1 - q.out)); q.m.visible = q.out < 0.97; }
     // LEDs.
     pulse *= Math.exp(-dt * 1.2);
     const s = now / 1000, dz = (125 - pawnZ.v) / 100;
