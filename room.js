@@ -284,7 +284,7 @@ async function start() {
   add('about', about, (t, it) => { about.rotation.z = Math.sin(t * 0.7 + 1) * 0.012 * (1 + it.k * 2); });
   const photos = new THREE.Group(); photos.rotation.y = Math.PI / 2;
   const hung = [[0.95, 0.68, './assets/photo-yosemite-pt1.webp', -1.5, 2.0], [0.5, 0.66, './assets/photo-birds.webp', -2.42, 2.12], [0.6, 0.44, './assets/photo-marine-reserve.webp', -2.4, 1.42], [0.55, 0.4, './assets/photo-hawks-canyon.webp', -1.35, 1.3]].map(([w, h, src, x, y]) => { const f = frame(w, h, src); f.position.set(x, y, 0); photos.add(f); return f; });
-  add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), true);
+  add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), 'always');
   // the degree, under the portrait
   const diploma = canvasTex(512, 384, (g) => {
     g.fillStyle = '#f6efdc'; g.fillRect(0, 0, 512, 384); g.strokeStyle = '#b8912f'; g.lineWidth = 6; g.strokeRect(16, 16, 480, 352); g.lineWidth = 1.5; g.strokeRect(26, 26, 460, 332);
@@ -361,7 +361,8 @@ async function start() {
       if (o) return o.userData.owner.id;
       reach = h.distance; break;
     }
-    const loose = hits.filter((h) => !h.userData.item.tight); // tall or spread-out things (coil, photo wall) are picked by their meshes only
+    // a tight item's box is too roomy for a mouse (the coil) or covers bare wall between its parts (the photos, 'always')
+    const loose = hits.filter((h) => { const t = h.userData.item.tight; return !t || (t !== 'always' && e.pointerType !== 'mouse'); });
     const near = ray.intersectObjects(loose, false)[0];
     return near && near.distance < reach ? near.object.userData.item.id : null;
   };
