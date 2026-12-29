@@ -352,14 +352,18 @@ async function start() {
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     look.tx = ptr.x; look.ty = ptr.y;
     ray.setFromCamera(ptr, camera);
-    // the model itself wins; its padded box only catches near misses (for a mouse, not around tall or spread-out things)
-    for (const h of ray.intersectObjects(groups, true)) {
-      if (!h.object.isMesh || h.object.userData.item) continue;
+    // whatever is in front wins: a model selects its item, and furniture or decoration in front of one blocks it.
+    // An item's padded box only catches near misses, in front of whatever the ray reaches first.
+    let reach = Infinity;
+    for (const h of ray.intersectObjects(scene.children, true)) {
+      if (!h.object.isMesh || !h.object.visible || h.object.userData.item) continue;
       let o = h.object; while (o && !o.userData.owner) o = o.parent;
       if (o) return o.userData.owner.id;
+      reach = h.distance; break;
     }
     const loose = e.pointerType === 'mouse' ? hits.filter((h) => !h.userData.item.tight) : hits;
-    return ray.intersectObjects(loose, false)[0]?.object.userData.item.id || null;
+    const near = ray.intersectObjects(loose, false)[0];
+    return near && near.distance < reach ? near.object.userData.item.id : null;
   };
   let over = null, dwell = 0;
   stage.addEventListener('pointermove', (e) => {
