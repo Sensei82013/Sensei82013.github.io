@@ -5,7 +5,7 @@
   --accent: #5b8cff; --arc: #b79bff; --paper: #0c111d;
   background: var(--bg); color: var(--ink); overflow-x: clip;
 }
-.mf-dark main { --heading-font: var(--mono); overflow-x: clip; }
+.mf-dark main { --heading-font: var(--mono); --mf-toc-top: 120px; overflow-x: clip; }
 .mf-dark a { color: #8fb0ff; }
 .mf-dark :focus-visible { outline-color: #fff; }
 .mf-dark .site-header::before { background: rgb(5 7 13 / .72); }
@@ -41,7 +41,7 @@
 .mf-bolt path + path { animation-delay: -.55s; }
 @keyframes mf-arc { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes mf-float { 50% { transform: translateY(-1.2%) rotate(.6deg); } }
-.mf-toc-bar { position: sticky; top: 120px; z-index: 5; margin-bottom: 1rem; background: var(--bg); }
+.mf-toc-bar { position: sticky; top: var(--mf-toc-top); z-index: 5; margin-bottom: 1rem; background: var(--bg); }
 .mf-toc { display: flex; gap: .3rem; width: max-content; max-width: calc(100% - 2rem); margin-inline: auto; padding: .35rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); scrollbar-width: none; }
 .mf-dark .mf-toc a { flex: none; padding: .4rem .8rem; border-radius: 99px; color: var(--muted); font: 700 .72rem/1 var(--mono); text-decoration: none; }
 .mf-dark .mf-toc a:hover { background: var(--panel-2); color: var(--ink); }
@@ -148,7 +148,11 @@
   .mf-dark .markdown-body pre.mermaid { justify-content: flex-start; overflow-x: auto; }
   .mf-dark .markdown-body pre.mermaid svg { flex: none; width: auto; height: 14rem; max-width: none !important; }
 }
-@media (max-width: 650px) { .mf-toc-bar { top: 152px; } }
+@media (max-width: 650px) { .mf-dark main { --mf-toc-top: 152px; } }
+@media (max-height: 540px) {
+  .mf-rail { inset-block: calc(var(--mf-toc-top) + 3rem) 0; block-size: max-content; margin-block: auto; transform: none; }
+}
+@media (max-height: 340px) { .mf-rail { gap: .15rem; } }
 @media (prefers-reduced-motion: reduce) {
   .mf-hero-art img, .mf-bolt path { animation: none; }
   .mf-bolt path + path { display: none; }
