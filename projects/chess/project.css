@@ -64,7 +64,8 @@
 .cb-say b { flex: 1; font-weight: 400; }
 .cb-pause { min-height: 36px; padding: .2rem .8rem; border: 1px solid var(--line); background: none; color: var(--muted); font: 400 .76rem/1 var(--mono); cursor: pointer; }
 .cb-pause:hover { border-color: var(--ink); color: var(--ink); }
-.cb-toc { position: sticky; top: 120px; z-index: 5; display: flex; width: max-content; max-width: calc(100% - 2rem); margin: 0 auto 1rem; overflow-x: auto; border: 1px solid var(--line); background: rgb(0 0 0 / .9); scrollbar-width: none; }
+.cb-toc-bar { position: sticky; top: 120px; z-index: 5; margin-bottom: 1rem; background: var(--bg); }
+.cb-toc { display: flex; width: max-content; max-width: calc(100% - 2rem); margin-inline: auto; overflow-x: auto; border: 1px solid var(--line); scrollbar-width: none; }
 .cb-dark .cb-toc a { flex: none; padding: .75rem .85rem; border-right: 1px solid var(--line); color: var(--muted); font-size: .7rem; line-height: 1; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
 .cb-dark .cb-toc a:last-child { border-right: 0; }
 .cb-dark .cb-toc a:hover { background: var(--ink); color: #000; }
@@ -187,7 +188,7 @@
 .cb-part img { flex: none; width: 100%; height: 15rem; padding: 1.2rem; object-fit: contain; }
 .cb-dark .cb-part figcaption { display: grid; justify-items: center; gap: .6rem; min-height: 6.4rem; background: var(--panel); text-align: center; }
 .cb-part svg { color: var(--ink); }
-.cb-notes { padding-bottom: clamp(3rem, 7vw, 5rem); }
+.cb-notes { margin-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
 .cb-anim .cb-reveal { opacity: 0; transform: translateY(16px); transition: opacity .4s steps(6), transform .4s steps(6); }
 .cb-anim .cb-reveal.cb-in { opacity: 1; transform: none; }
 
@@ -217,7 +218,6 @@
   .cb-stats { grid-template-columns: repeat(2, 1fr); width: 100%; }
   .cb-stats div:nth-child(2) { border-right: 0; }
   .cb-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .cb-toc { top: 152px; }
   .cb-sec { width: calc(100% - 2rem); }
   .cb-step, .cb-board, .cb-origin { grid-template-columns: minmax(0, 1fr); }
   .cb-live .cb-step { align-items: flex-end; padding: 0 1rem 1.6rem; }
@@ -234,6 +234,7 @@
   .cb-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-part img { height: 9.5rem; }
 }
+@media (max-width: 650px) { .cb-toc-bar { top: 152px; } }
 /* Short desktop windows: the step dots centre in the space below the sticky header and section links. */
 @media (min-width: 900px) and (max-height: 879px) { .cb-rail { top: calc(50% + 79px); } .cb-rail a { height: 20px; } }
 /* No room for the step dots between the sticky header and the card. */
