@@ -207,7 +207,7 @@ async function start() {
   const noteTex = (ch) => canvasTex(64, 64, (g) => { g.font = '52px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#b79cff'; g.fillText(ch, 32, 34); });
   const notes = ['\u266A', '\u266B', '\u266A'].map((ch, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: noteTex(ch), transparent: true, depthWrite: false })); s.scale.setScalar(0.11); s.userData.o = i / 3; fly.add(s); return s; });
   let nextArc = 0;
-  add('musical-flyback', fly, (t, it) => {
+  const flyItem = add('musical-flyback', fly, (t, it) => {
     const beat = 0.5 + 0.5 * Math.sin(t * 7.3) * Math.sin(t * 2.1);
     if (t >= nextArc) {
       nextArc = t + 0.045;
@@ -231,12 +231,16 @@ async function start() {
         : l ? mat(l[0], { roughness: l[1], metalness: l[2], side: g.startsWith('pcb_') ? THREE.DoubleSide : THREE.FrontSide, flatShading: g.startsWith('pcb_') })
           : mat(o.material.color, { roughness: 0.5 });
       const mesh = new THREE.Mesh(o.geometry, mt); mesh.applyMatrix4(o.matrixWorld); mesh.castShadow = !mt.transparent; tower.add(mesh);
+      mesh.raycast = () => {}; // picked by the item's box: the board meshes are too dense to raycast on every pointer move
       if (g === 'rods') rods.expandByObject(mesh);
     });
     const b = new THREE.Box3().setFromObject(tower), k = TOWER / (b.max.y - b.min.y);
     tower.scale.setScalar(k); tower.position.set(-(b.min.x + b.max.x) / 2 * k, -b.min.y * k, -(b.min.z + b.max.z) / 2 * k);
     if (!rods.isEmpty()) rods.getCenter(spark).multiplyScalar(k).add(tower.position);
     fly.remove(standIn); fly.add(tower); dirty = true;
+    // refit the click box to the tower (fly is unrotated; its hover scale cancels out in local space)
+    const fit = b.clone().applyMatrix4(tower.updateMatrix() || tower.matrix);
+    fit.getSize(flyItem.hit.scale).addScalar(0.04); fit.getCenter(flyItem.hit.position);
   }).catch(() => {});
 
   // Reflow oven, after the photo: foil-lined toaster oven with a board on the rack, and the red touchscreen controller beside it
