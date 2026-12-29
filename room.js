@@ -1,6 +1,5 @@
 // Home page: a living-room corner where every object is a page. Hover or focus for a close-up
-// and a description in the left column. Without WebGL or JavaScript the same links
-// stay on the page as a plain list of cards.
+// and a description in the glass panel. The links and room still work without WebGL.
 const main = document.querySelector('.room');
 const stage = main?.querySelector('.room-canvas');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,11 +16,14 @@ const more = main.querySelector('.room-more');
 if (stage) start().catch((err) => { console.warn('3D room unavailable:', err); main.classList.remove('room-live'); });
 
 async function start() {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: true });
+  if (!context) return;
   const [THREE, { RoomEnvironment }, { mergeGeometries }] = await Promise.all([
     import(`${vendor}three.module.min.js`), import(`${vendor}RoomEnvironment.js`), import(`${vendor}BufferGeometryUtils.js`),
   ]);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, context });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -140,11 +142,11 @@ async function start() {
   const red = mat('#b4201d', { roughness: 0.42 });
 
   // ---- the room shell
-  const W = 5.45, D = 3.4, H = 3.1, T = 0.14;
+  const W = 9, D = 8, H = 5, T = 0.14;
   const spruce = texture('spruce');
-  spruce.wrapS = THREE.RepeatWrapping; spruce.repeat.set(2, 1);
-  const wallMat = mat('#efbf8d', { map: spruce, roughness: 0.78 });
-  const floor = mat('#ae7c57', { map: spruce, roughness: 0.5 });
+  spruce.wrapS = spruce.wrapT = THREE.RepeatWrapping; spruce.repeat.set(3, 1.5);
+  const wallMat = mat('#ba855c', { map: spruce, roughness: 0.78 });
+  const floor = mat('#966449', { map: spruce, roughness: 0.5 });
   const edge = timber('#81563e'), oak = timber('#8a5739'), door = timber('#a96a40');
   const dark = mat('#3b3a3d', { roughness: 0.5 });
   const room = new THREE.Group();
@@ -720,12 +722,6 @@ async function start() {
     face.position.z = 0.029; f.add(face);
     return batch(f);
   };
-  const about = frame(0.62, 0.62, links.get('about').querySelector('img').src, '#946338');
-  about.scale.setScalar(0.56);
-  about.position.set(2.92, 2.2225 + 0.342 * about.scale.y, 0.20);
-  about.rotation.y = 0.24;
-  shadow(2.92, 2.2225, 0.21, 0.46, 0.18);
-  add('about', about);
   const photos = new THREE.Group(); photos.rotation.y = Math.PI / 2;
   const hung = [
     [0.62, 1.05, 'photo-yosemitie-pt2-01', 2.65, 2.25],
@@ -745,7 +741,10 @@ async function start() {
     g.font = 'italic 34px Georgia, serif'; g.fillText('Tobi Spitz', 256, 196); g.font = '700 25px Georgia, serif'; g.fillText('Electrical Engineering', 256, 244);
     g.fillStyle = '#cfb991'; g.beginPath(); g.arc(256, 306, 30, 0, 7); g.fill(); g.strokeStyle = '#8e6f3e'; g.lineWidth = 3; g.beginPath(); g.arc(256, 306, 22, 0, 7); g.stroke();
   });
-  const degree = frame(0.56, 0.44, diploma); degree.position.set(0.85, 1.97, 0); room.add(degree);
+  const degree = frame(0.56, 0.44, diploma);
+  const portrait = frame(0.43, 0.43, links.get('about').querySelector('img').src, '#693e24');
+  portrait.position.y = -0.58;
+  add('about', group(0.85, 2.07, 0, degree, portrait));
 
   // A mounted front page, with the graphic from the Climate Action Plan coverage.
   const head = text(links.get('cap'), '.room-name').toUpperCase();
@@ -799,14 +798,19 @@ async function start() {
   const camItem = add('photography', cam, (t, it) => { cam.rotation.y = 0.35 + Math.sin(t * 0.5) * 0.12 + it.k * 0.2; });
 
   // ---- camera, sizing
-  const target = new THREE.Vector3(2.56, 0.94, 1.05), dir = new THREE.Vector3(1, 0.52, 1.25).normalize();
+  const target = new THREE.Vector3(2.56, 1.24, 1.05), dir = new THREE.Vector3(1, 0.52, 1.25).normalize();
+  let viewAspect;
   let dist = 12, dirty = true;
   const size = () => {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    const v = THREE.MathUtils.degToRad(camera.fov) / 2, hfov = Math.atan(Math.tan(v) * camera.aspect);
-    dist = Math.max(2.52 / Math.sin(v), 3.74 / Math.sin(hfov));
-    camera.updateProjectionMatrix(); dirty = true;
+    // Render behind the glass, but center each shot in the unobstructed area.
+    const inset = parseFloat(getComputedStyle(stage).paddingLeft);
+    viewAspect = (w - inset) / h;
+    renderer.setSize(w, h, false);
+    camera.setViewOffset(w, h, -inset / 2, 0, w, h);
+    const v = THREE.MathUtils.degToRad(camera.fov) / 2, hfov = Math.atan(Math.tan(v) * viewAspect);
+    dist = Math.max(2.28 / Math.sin(v), 3.35 / Math.sin(hfov));
+    dirty = true;
   };
   new ResizeObserver(size).observe(stage);
 
@@ -821,7 +825,9 @@ async function start() {
     main.classList.toggle('room-has-card', !!id);
     if (!id) return;
     const a = links.get(id);
-    card.kind.textContent = a.dataset.kind; card.title.textContent = text(a, '.room-name'); card.text.textContent = text(a, '.room-desc');
+    card.kind.textContent = a.dataset.kind;
+    card.title.textContent = a.dataset.title || text(a, '.room-name');
+    card.text.textContent = text(a, '.room-desc');
     card.open.hidden = id === 'more'; if (id !== 'more') { card.open.href = a.href; card.open.querySelector('span').textContent = a.dataset.cta || 'Open'; }
   };
   const go = (id) => { if (id === 'more') { more.open = true; more.querySelector('a')?.focus({ preventScroll: true }); more.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } else location.href = links.get(id).href; };
@@ -837,22 +843,23 @@ async function start() {
     more: [0.31, 0.25, 1, 1.18, 1.32],
     photography: [1, 0.07, 0.12, 4.6, 4.1],
     camera: [0.61, 0.29, 1, 1.04, 1.12],
-    about: [0.24, 0.09, 1, 1.13, 1.15],
+    about: [0.19, 0.06, 1, 2.96, 1.9],
     cap: [1, 0.04, 0.09, 3, 2.37],
   };
   const aim = target.clone(), destination = new THREE.Vector3(), eye = new THREE.Vector3();
   let closeUp = null;
-  const zoom = (item) => {
+  const zoom = (item, preview = true) => {
     if (closeUp === item) return;
     closeUp = item; dirty = true;
     detail.forEach(sync => sync());
-    if (item) show(item.id);
+    if (item) show(preview ? item.id : null);
+    else if (current === 'about') show(null);
   };
   const moveCamera = (t, dt) => {
     if (closeUp) {
       const [x, y, z, height, width] = shots[closeUp === camItem ? 'camera' : closeUp.id];
       closeUp.hit.getWorldPosition(destination);
-      eye.set(x, y, z).normalize().multiplyScalar(Math.max(height, width / camera.aspect)).add(destination);
+      eye.set(x, y, z).normalize().multiplyScalar(Math.max(height, width / viewAspect)).add(destination);
     } else {
       destination.copy(target);
       eye.copy(dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, reduce ? 0 : -look.x * 0.055 + Math.sin(t * 0.25) * 0.014);
@@ -917,7 +924,7 @@ async function start() {
     const item = items.find(it => it.id === id);
     const leave = () => { if (closeUp === item) zoom(null); };
     // Keep tap navigation unchanged: first tap previews, second tap opens.
-    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') zoom(item); });
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') zoom(item, id !== 'about'); });
     a.addEventListener('pointerleave', leave);
     a.addEventListener('focus', () => {
       if (!a.matches(':focus-visible')) return;
@@ -941,6 +948,7 @@ async function start() {
   let visible = true, raf = 0, lastShadow = 0;
   const frame_ = () => {
     raf = 0;
+    if (context.isContextLost()) return;
     const dt = clock.getDelta(), t = reduce ? 2.4 : clock.elapsedTime;
     look.x += (look.tx - look.x) * Math.min(1, dt * 4 + (reduce ? 1 : 0)); look.y += (look.ty - look.y) * Math.min(1, dt * 4 + (reduce ? 1 : 0));
     for (const it of items) {
@@ -955,13 +963,19 @@ async function start() {
       lastShadow = t;
     }
     renderer.render(scene, camera); dirty = false;
+    if (!main.classList.contains('room-live')) main.classList.add('room-live');
     if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame_);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame_); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(stage);
   document.addEventListener('visibilitychange', kick);
-  if (reduce) { const poll = () => { if (dirty) kick(); requestAnimationFrame(poll); }; poll(); }
-  main.classList.add('room-live', 'room-ready'); main.dataset.items = items.length; size();
+  if (reduce) { const poll = () => { if (dirty && !context.isContextLost()) kick(); requestAnimationFrame(poll); }; poll(); }
+  canvas.addEventListener('webglcontextlost', () => {
+    main.classList.remove('room-live');
+    dirty = false;
+  });
+  canvas.addEventListener('webglcontextrestored', () => { dirty = true; kick(); });
+  main.dataset.items = items.length; size();
   // screen position of each object, for tests
   window.__room = () => items.map((it) => { const p = it.hit.getWorldPosition(new THREE.Vector3()).project(camera), r = renderer.domElement.getBoundingClientRect(); return [it.id, r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; });
   kick();
