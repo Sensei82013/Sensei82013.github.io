@@ -11,7 +11,6 @@ const card = {
   title: main.querySelector('.room-card-title'), text: main.querySelector('.room-card-text'),
   open: main.querySelector('.room-card-open'),
 };
-const more = main.querySelector('.room-more');
 
 if (stage) start().catch((err) => { console.warn('3D room unavailable:', err); main.classList.remove('room-live'); });
 
@@ -253,15 +252,15 @@ async function start() {
 
   // ---- the things you can open
   const items = [];
-  const add = (id, g, tick, tight = false) => {
+  const add = (id, g, tick, padding = 0.04) => {
     const hit = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     // measure in the group's own space, so its rotation and scale are not applied to the hit box twice
     const p = g.position.clone(), q = g.quaternion.clone(), sc = g.scale.clone();
     g.position.set(0, 0, 0); g.quaternion.identity(); g.scale.setScalar(1); g.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(g);
     g.position.copy(p); g.quaternion.copy(q); g.scale.copy(sc); g.updateMatrixWorld(true);
-    b.getSize(hit.scale).addScalar(0.04); b.getCenter(hit.position); g.add(hit);
-    const it = { id, g, hit, tick, tight, k: 0 };
+    b.getSize(hit.scale).addScalar(padding); b.getCenter(hit.position); g.add(hit);
+    const it = { id, g, hit, tick, padding, k: 0 };
     hit.userData.item = it; items.push(it); scene.add(g); return it;
   };
 
@@ -382,7 +381,7 @@ async function start() {
   }
   tesla.rotation.y = 0.32;
   tesla.scale.setScalar(1.5);
-  add('tesla-coil', batch(tesla), null, true);
+  const coilItem = add('tesla-coil', batch(tesla));
 
   // The face combines the four PCB plots; the six piece shapes come from the Chess showcase.
   const sq = 0.066;
@@ -464,7 +463,7 @@ async function start() {
     arcGlow.position.copy(spark); halo.position.copy(spark);
     arcGlow.intensity = 0.27 + beat * 0.41 + it.k * 0.41; halo.scale.setScalar(0.8 + beat * 0.7);
     notes.forEach((s) => { const u = (t * 0.22 + s.userData.o) % 1; s.position.set(spark.x + 0.1 + Math.sin(u * 9 + s.userData.o * 9) * 0.07 + u * 0.1, spark.y + 0.08 + u * 0.42, spark.z + 0.1); s.material.opacity = Math.sin(u * Math.PI) * (0.55 + it.k * 0.45); });
-  });
+  }, 0.24);
   levels('musical-flyback', 'tower.glb', `${vendor}../tower.glb`, (gltf) => {
     // materials by the names written into the GLB, as on the project page
     const look = { print: ['#4a5368', 0.62, 0.1], heatsink: ['#b4bac6', 0.32, 0.95], fan: ['#1c1f27', 0.45, 0], ferrite: ['#2b2c31', 0.6, 0], bobbin: ['#e9e2cf', 0.55, 0], copper: ['#cf7a3c', 0.32, 1], hvwire: ['#c21f2b', 0.45, 0],
@@ -489,7 +488,7 @@ async function start() {
     // Refit the click box to the loaded tower.
     tower.updateMatrix();
     const fit = b.applyMatrix4(tower.matrix);
-    fit.getSize(flyItem.hit.scale).addScalar(0.04); fit.getCenter(flyItem.hit.position);
+    fit.getSize(flyItem.hit.scale).addScalar(flyItem.padding); fit.getCenter(flyItem.hit.position);
     nextArc = 0;
     return tower;
   });
@@ -674,35 +673,39 @@ async function start() {
     pet.remove(rails); pet.add(machine); dirty = true;
   }).catch(err => console.warn('Using recycler fallback', err));
 
-  // The yellow cover slides out separately from the rest of the row.
-  const spine = canvasTex(256, 1024, (g) => {
-    g.fillStyle = '#ffd966'; g.fillRect(0, 0, 256, 1024);
-    g.fillStyle = '#211905';
-    for (const y of [40, 974]) {
-      g.fillRect(25, y, 206, 8); g.fillRect(25, y + 14, 206, 3);
-    }
-    g.translate(128, 512); g.rotate(Math.PI / 2); g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 89px Montserrat, Arial, sans-serif'; g.fillText('MORE PROJECTS', 0, 0, 840);
-  });
+  // Both spines face the overview camera. Frame the pair together so switching
+  // books doesn't move the other title out from under the pointer.
   const pages = mat('#e7d8bb');
-  const volume = (x, w, h, color, title = false) => {
-    const cover = mat(color), d = title ? 0.22 : 0.19;
-    const g = group(x, h / 2, 0, box(w - 0.007, h - 0.012, d - 0.014, pages, 0, 0, 0),
-      box(w, h, 0.01, title ? mat('#fff', { map: spine }) : cover, 0, 0, d / 2 - 0.005));
-    for (const side of [-1, 1]) {
-      g.add(box(0.004, h, d, cover, side * (w - 0.004) / 2, 0, 0));
-      if (!title) for (const band of [0.32, 0.365]) g.add(box(w * 0.92, 0.004, 0.002, brass, 0, side * band * h, d / 2));
-    }
-    return batch(g);
+  const bookCentre = new THREE.Vector3(3.05, 1.7025, 0.19);
+  const book = (id, offset, color, ink) => {
+    const spine = canvasTex(448, 1024, (g, w, h) => {
+      g.fillStyle = color; g.fillRect(0, 0, w, h);
+      g.fillStyle = ink;
+      for (const y of [54, h - 80]) {
+        g.fillRect(32, y, w - 64, 8); g.fillRect(32, y + 19, w - 64, 3);
+      }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'bold 72px Georgia, serif';
+      const words = text(links.get(id), '.room-name').toUpperCase().split(' ');
+      words.forEach((word, i) => g.fillText(word, w / 2, h / 2 + (i - (words.length - 1) / 2) * 88, w - 58));
+      if (id === 'per') {
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) {
+          if ((i + j) % 2) g.fillRect(134 + i * 30, 194 + j * 30, 30, 30);
+        }
+      } else {
+        g.beginPath(); g.moveTo(151, 300); g.quadraticCurveTo(142, 170, 292, 168);
+        g.quadraticCurveTo(302, 295, 173, 295); g.lineTo(257, 204); g.fill();
+      }
+    });
+    const cover = mat(color);
+    const volume = group(0, 0, 0, box(0.15, 0.348, 0.186, pages),
+      box(0.158, 0.36, 0.01, mat('#fff', { map: spine }), 0, 0, 0.095));
+    for (const side of [-1, 1]) volume.add(box(0.004, 0.36, 0.2, cover, side * 0.077, 0, 0));
+    const binding = group(0, 0, 0, batch(volume));
+    binding.position.copy(bookCentre); binding.rotateY(0.46).translateX(offset);
+    return add(id, binding, (t, it) => { volume.position.z = it.k * 0.065; }, 0.012);
   };
-  const tome = volume(0, 0.075, 0.32, '#ffd966', true);
-  const book = group(3.03, 1.5225, 0.17, tome, volume(-0.125, 0.045, 0.27, '#3f5d7a'),
-    volume(-0.078, 0.04, 0.24, '#8a4b3c'), volume(0.062, 0.035, 0.26, '#d9d2c6'),
-    volume(0.11, 0.05, 0.25, '#44624d'), volume(0.185, 0.04, 0.25, '#c98a3c').rotateZ(-0.22));
-  add('more', book, (t, it) => {
-    tome.position.z = Math.max(0, Math.sin(t * 0.8)) ** 8 * 0.035 + it.k * 0.07;
-    tome.rotation.x = it.k * 0.08;
-  });
+  const books = [book('per', -0.085, '#ffd366', '#271c14'), book('cap', 0.085, '#23614e', '#ffebc0')];
 
   // Frames: the portrait opens About, the gallery on the left wall opens Photography
   // Recess the print and mat inside the four rails, rather than painting the frame on the print.
@@ -731,7 +734,7 @@ async function start() {
   ].map(([w, h, src, z, y]) => {
     const f = frame(w, h, './assets/' + src + '.webp'); f.position.set(-z, y, 0); photos.add(f); return f;
   });
-  add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), 'always');
+  add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), 0);
   // The degree hangs beside the shelves.
   const diploma = canvasTex(1024, 768, (g) => {
     g.scale(2, 2);
@@ -816,7 +819,8 @@ async function start() {
 
   // ---- hover, focus and clicks
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), look = { x: 0, y: 0, tx: 0, ty: 0 };
-  const hits = items.map((i) => i.hit);
+  // Unpadded objects (e.g. the gallery with gaps between frames) need a direct hit.
+  const hits = items.filter(i => i.padding).map(i => i.hit);
   items.forEach((i) => { i.g.userData.owner = i; });
   let current = null, pinned = null;
   const show = (id) => {
@@ -828,9 +832,9 @@ async function start() {
     card.kind.textContent = a.dataset.kind;
     card.title.textContent = a.dataset.title || text(a, '.room-name');
     card.text.textContent = text(a, '.room-desc');
-    card.open.hidden = id === 'more'; if (id !== 'more') { card.open.href = a.href; card.open.querySelector('span').textContent = a.dataset.cta || 'Open'; }
+    card.open.href = a.href;
+    card.open.querySelector('span').textContent = a.dataset.cta || 'Open';
   };
-  const go = (id) => { if (id === 'more') { more.open = true; more.querySelector('a')?.focus({ preventScroll: true }); more.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } else location.href = links.get(id).href; };
   // Close-ups use the item's local centre. Direction, distance and minimum horizontal
   // framing vary by subject: look down on the board and straight at the wall prints.
   const shots = {
@@ -840,7 +844,7 @@ async function start() {
     'reflow-oven': [0.36, 0.32, 1, 1.97, 2.55],
     'filament-extruder': [0.36, 0.31, 1, 1.65, 1.55],
     'pet-bottle-recycler': [0.43, 0.52, 1, 1.39, 1.92],
-    more: [0.31, 0.25, 1, 1.18, 1.32],
+    books: [0.62, 0.22, 1, 1.17, 1.25],
     photography: [1, 0.07, 0.12, 4.6, 4.1],
     camera: [0.61, 0.29, 1, 1.04, 1.12],
     about: [0.19, 0.06, 1, 2.96, 1.9],
@@ -865,8 +869,10 @@ async function start() {
   card.open.addEventListener('blur', dismissIntro);
   const moveCamera = (t, dt) => {
     if (closeUp) {
-      const [x, y, z, height, width] = shots[closeUp === camItem ? 'camera' : closeUp.id];
-      closeUp.hit.getWorldPosition(destination);
+      const isBook = books.includes(closeUp);
+      const [x, y, z, height, width] = isBook ? shots.books : closeUp === camItem ? shots.camera : shots[closeUp.id];
+      if (isBook) destination.copy(bookCentre);
+      else closeUp.hit.getWorldPosition(destination);
       eye.set(x, y, z).normalize().multiplyScalar(Math.max(height, width / viewAspect)).add(destination);
     } else {
       destination.copy(target);
@@ -879,6 +885,8 @@ async function start() {
     camera.position.lerp(eye, ease);
     camera.lookAt(aim);
   };
+  // Some browsers still dispatch clicks as MouseEvents without a pointerType.
+  const isMouse = e => !e.pointerType || e.pointerType === 'mouse';
   const pick = (e) => {
     const r = renderer.domElement.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -893,21 +901,33 @@ async function start() {
       if (o) return o.userData.owner;
       reach = h.distance; break;
     }
-    // a tight item's box is too roomy for a mouse (the coil) or covers bare wall between its parts (the photos, 'always')
-    const loose = hits.filter((h) => { const t = h.userData.item.tight; return !t || (t !== 'always' && e.pointerType !== 'mouse'); });
-    const near = ray.intersectObjects(loose, false)[0];
-    return near && near.distance < reach ? near.object.userData.item : null;
+    const near = ray.intersectObjects(hits, false)[0];
+    if (near && near.distance < reach) return near.object.userData.item;
+    // Retain a tower over empty space, never over a different visible project.
+    return isMouse(e) && inTowerBounds(e, r) ? over : null;
   };
   let over = null, dwell = 0;
   const anchor = new THREE.Vector2();
-  // The camera moves the subject away from the pointer. Keep its original click
-  // target until the mouse actually moves, even when the background changes.
   const atAnchor = e => over && closeUp === over && Math.hypot(e.clientX - anchor.x, e.clientY - anchor.y) < 14;
+  // Keep a continuous target from the original hover point to the moving tower.
+  // Project the box, not the thin rods or winding, and don't let the anchor drift.
+  const projection = new THREE.Matrix4(), bounds = new THREE.Box3();
+  const inTowerBounds = (e, r) => {
+    if (closeUp !== over || (over !== flyItem && over !== coilItem)) return false;
+    const margin = r.height * 0.07;
+    projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(over.hit.matrixWorld);
+    bounds.min.setScalar(-0.5); bounds.max.setScalar(0.5);
+    bounds.applyMatrix4(projection);
+    return e.clientX >= Math.min(anchor.x, r.left + (1 + bounds.min.x) * r.width / 2) - margin &&
+      e.clientX <= Math.max(anchor.x, r.left + (1 + bounds.max.x) * r.width / 2) + margin &&
+      e.clientY >= Math.min(anchor.y, r.top + (1 - bounds.max.y) * r.height / 2) - margin &&
+      e.clientY <= Math.max(anchor.y, r.top + (1 - bounds.min.y) * r.height / 2) + margin;
+  };
   stage.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || atAnchor(e)) return;
     const item = pick(e);
     if (item === over) {
-      if (item) anchor.set(e.clientX, e.clientY);
+      if (item && closeUp !== item) anchor.set(e.clientX, e.clientY);
       return;
     }
     anchor.set(e.clientX, e.clientY);
@@ -926,11 +946,12 @@ async function start() {
     if (!main.contains(e.relatedTarget)) dismissIntro(e);
   });
   stage.addEventListener('click', (e) => {
-    const touch = e.pointerType && e.pointerType !== 'mouse';
-    const id = (!touch && atAnchor(e) ? over : pick(e))?.id;
-    if (!id) { pinned = null; zoom(null); show(null); return; }
-    if (touch && pinned !== id && id !== 'more') { pinned = id; show(id); return; }
-    pinned = id; show(id); go(id);
+    const touch = !isMouse(e);
+    const item = !touch && atAnchor(e) ? over : pick(e);
+    if (!item) { pinned = null; zoom(null); show(null); return; }
+    show(item.id);
+    if (touch && pinned !== item) { pinned = item; dirty = true; return; }
+    location.href = links.get(item.id).href;
   });
   links.forEach((a, id) => {
     const item = items.find(it => it.id === id);
@@ -948,15 +969,6 @@ async function start() {
     });
     a.addEventListener('blur', leave);
   });
-  more.addEventListener('toggle', () => {
-    if (more.open) {
-      pinned = 'more';
-      if (!closeUp) show('more');
-    } else if (pinned === 'more') {
-      pinned = null;
-      if (!closeUp) show(null);
-    }
-  });
 
   // ---- loop
   const clock = new THREE.Clock();
@@ -967,7 +979,7 @@ async function start() {
     const dt = clock.getDelta(), t = reduce ? 2.4 : clock.elapsedTime;
     look.x += (look.tx - look.x) * Math.min(1, dt * 4 + (reduce ? 1 : 0)); look.y += (look.ty - look.y) * Math.min(1, dt * 4 + (reduce ? 1 : 0));
     for (const it of items) {
-      const on = it === closeUp || (!closeUp && it.id === pinned) ? 1 : 0;
+      const on = it === closeUp || (!closeUp && it === pinned) ? 1 : 0;
       it.k += (on - it.k) * (reduce ? 1 : Math.min(1, dt * 9));
       it.tick?.(t, it);
     }
