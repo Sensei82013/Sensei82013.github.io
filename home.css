@@ -45,7 +45,7 @@
   top: 50%;
   right: calc((100cqw - var(--width) * .73) / 2);
   transform: translateY(-50%);
-  background: url("./assets/room/overview.webp") center / cover;
+  background: url("./assets/room/overview.webp?v=b7d22995") center / cover;
   mask-image: linear-gradient(transparent, #000 12% 88%, transparent), linear-gradient(90deg, transparent, #000 10% 96%, transparent);
   mask-composite: intersect;
 }
