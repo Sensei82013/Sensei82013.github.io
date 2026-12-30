@@ -693,8 +693,14 @@ async function start() {
           if ((i + j) % 2) g.fillRect(134 + i * 30, 194 + j * 30, 30, 30);
         }
       } else {
-        g.beginPath(); g.moveTo(151, 300); g.quadraticCurveTo(142, 170, 292, 168);
-        g.quadraticCurveTo(302, 295, 173, 295); g.lineTo(257, 204); g.fill();
+        g.strokeStyle = ink; g.lineWidth = 9;
+        for (const bend of [-1, 0, 1]) {
+          g.beginPath(); g.moveTo(112, 242);
+          g.quadraticCurveTo(224, 242 + bend * 124, 336, 242); g.stroke();
+        }
+        for (const x of [112, 336]) {
+          g.beginPath(); g.arc(x, 242, 17, 0, Math.PI * 2); g.fill();
+        }
       }
     });
     const cover = mat(color);
@@ -705,7 +711,7 @@ async function start() {
     binding.position.copy(bookCentre); binding.rotateY(0.46).translateX(offset);
     return add(id, binding, (t, it) => { volume.position.z = it.k * 0.065; }, 0.012);
   };
-  const books = [book('per', -0.085, '#ffd366', '#271c14'), book('cap', 0.085, '#23614e', '#ffebc0')];
+  const books = [book('per', -0.085, '#ffd366', '#271c14'), book('pitch-strings', 0.085, '#243c78', '#ccf4ff')];
 
   // Frames: the portrait opens About, the gallery on the left wall opens Photography
   // Recess the print and mat inside the four rails, rather than painting the frame on the print.

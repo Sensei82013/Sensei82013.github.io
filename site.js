@@ -106,9 +106,10 @@
 (() => {
   const search = document.querySelector('.site-search');
   // Parts 2 and 3 retain the original album's "Yosemitie" spelling.
+  // The Pitch Strings book links to a repo named Pinch Strings.
   const searchText = (value) => {
     const label = value.toLowerCase();
-    return `${label} ${label.replaceAll('yosemitie', 'yosemite')}`;
+    return `${label} ${label.replaceAll('yosemitie', 'yosemite').replaceAll('pitch strings', 'pinch strings')}`;
   };
   document.querySelector('.search-toggle').addEventListener('click', () => {
     search.showModal();
