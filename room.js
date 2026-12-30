@@ -885,6 +885,8 @@ async function start() {
     camera.position.lerp(eye, ease);
     camera.lookAt(aim);
   };
+  // Some browsers still dispatch clicks as MouseEvents without a pointerType.
+  const isMouse = e => !e.pointerType || e.pointerType === 'mouse';
   const pick = (e) => {
     const r = renderer.domElement.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -902,7 +904,7 @@ async function start() {
     const near = ray.intersectObjects(hits, false)[0];
     if (near && near.distance < reach) return near.object.userData.item;
     // Retain a tower over empty space, never over a different visible project.
-    return e.pointerType === 'mouse' && inTowerBounds(e, r) ? over : null;
+    return isMouse(e) && inTowerBounds(e, r) ? over : null;
   };
   let over = null, dwell = 0;
   const anchor = new THREE.Vector2();
@@ -944,7 +946,7 @@ async function start() {
     if (!main.contains(e.relatedTarget)) dismissIntro(e);
   });
   stage.addEventListener('click', (e) => {
-    const touch = e.pointerType && e.pointerType !== 'mouse';
+    const touch = !isMouse(e);
     const item = !touch && atAnchor(e) ? over : pick(e);
     if (!item) { pinned = null; zoom(null); show(null); return; }
     show(item.id);
