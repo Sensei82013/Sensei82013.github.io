@@ -900,17 +900,19 @@ async function start() {
       reach = h.distance; break;
     }
     const near = ray.intersectObjects(hits, false)[0];
-    return near && near.distance < reach ? near.object.userData.item : null;
+    if (near && near.distance < reach) return near.object.userData.item;
+    // Retain a tower over empty space, never over a different visible project.
+    return e.pointerType === 'mouse' && inTowerBounds(e, r) ? over : null;
   };
   let over = null, dwell = 0;
   const anchor = new THREE.Vector2();
+  const atAnchor = e => over && closeUp === over && Math.hypot(e.clientX - anchor.x, e.clientY - anchor.y) < 14;
   // Keep a continuous target from the original hover point to the moving tower.
   // Project the box, not the thin rods or winding, and don't let the anchor drift.
   const projection = new THREE.Matrix4(), bounds = new THREE.Box3();
-  const atAnchor = (e) => {
-    if (!over || closeUp !== over) return false;
-    if (over !== flyItem && over !== coilItem) return Math.hypot(e.clientX - anchor.x, e.clientY - anchor.y) < 14;
-    const r = canvas.getBoundingClientRect(), margin = r.height * 0.07;
+  const inTowerBounds = (e, r) => {
+    if (closeUp !== over || (over !== flyItem && over !== coilItem)) return false;
+    const margin = r.height * 0.07;
     projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(over.hit.matrixWorld);
     bounds.min.setScalar(-0.5); bounds.max.setScalar(0.5);
     bounds.applyMatrix4(projection);
@@ -923,7 +925,7 @@ async function start() {
     if (e.pointerType !== 'mouse' || atAnchor(e)) return;
     const item = pick(e);
     if (item === over) {
-      if (item) anchor.set(e.clientX, e.clientY);
+      if (item && closeUp !== item) anchor.set(e.clientX, e.clientY);
       return;
     }
     anchor.set(e.clientX, e.clientY);
