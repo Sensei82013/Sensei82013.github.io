@@ -131,7 +131,6 @@
 .connect-bar a span { color: var(--accent); font-size: 21px; }
 .footer-inner p, .footer-inner p a, .footer-inner p a span { font: 500 14px/1.5 var(--heading-font); }
 .footer-inner p a { display: inline; color: var(--ink); }
-.footer-inner small { margin-top: 5px; }
 .footer-links { margin: 0 22px 0 0; }
 .footer-links a { background: transparent; }
 .footer-links a:hover { background: #fff1; }

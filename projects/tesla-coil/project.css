@@ -269,11 +269,6 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
   background: #5f6368;
 }
 .coil-footer-icons img { width: 28px; height: 28px; }
-.coil-footer small {
-  display: block;
-  padding-top: 10.6667px;
-  font: 400 10.6667px/16px var(--heading-font);
-}
 @media (max-width: 767px) {
   .project .coil-row.content-block { padding-block: 0; }
   .project .coil-frame { padding-inline: 5px; }
@@ -417,8 +412,6 @@ html:has(.tesla-page)::-webkit-scrollbar-thumb { background: #ccc; border-radius
 .project .coil-type-74 { font-family: var(--mono); font-size: 18.6667px; font-weight: 400; line-height: 28px; color: rgb(67, 67, 67); text-align: left; font-style: normal; font-variant: normal; vertical-align: baseline; }
 .project .coil-type-75 { font-family: var(--mono); font-size: 24px; font-weight: 400; line-height: 36px; color: rgb(0, 0, 0); text-align: left; font-style: normal; text-decoration: none; }
 .project .coil-type-76 { font-family: var(--mono); font-size: 18.6667px; font-weight: 400; line-height: 28px; color: rgb(109, 158, 235); text-align: left; font-style: normal; font-variant: normal; text-decoration: underline; vertical-align: baseline; }
-.project .coil-type-77 { display: block; }
-.project .coil-type-78 { font-family: var(--heading-font); font-size: 10.6667px; font-weight: 400; line-height: 16px; color: rgb(28, 28, 28); text-align: left; font-style: normal; font-variant: normal; }
 @media (max-width: 767px) {
 .project .coil-inset-1 { padding-top: 24px; padding-bottom: 0; }
 .project .coil-type-1 { font-size: 22.6667px; line-height: 34px; }
