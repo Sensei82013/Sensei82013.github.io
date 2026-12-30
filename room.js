@@ -733,12 +733,12 @@ async function start() {
   };
   const photos = new THREE.Group(); photos.rotation.y = Math.PI / 2;
   const hung = [
-    [0.62, 1.05, 'photo-yosemitie-pt2-01', 2.65, 2.25],
-    [0.62, 1.05, 'room/blackbird', 1.88, 2.25],
-    [0.62, 0.38, 'photo-rock-tree-22', 2.65, 1.39],
-    [0.62, 0.38, 'photo-yosemitie-pt3-09', 1.88, 1.39],
+    [0.62, 1.05, 'photography/yosemitie-pt2/photo-yosemitie-pt2-01', 2.65, 2.25],
+    [0.62, 1.05, 'assets/room/blackbird', 1.88, 2.25],
+    [0.62, 0.38, 'photography/rock-tree/photo-rock-tree-22', 2.65, 1.39],
+    [0.62, 0.38, 'photography/yosemitie-pt3/photo-yosemitie-pt3-09', 1.88, 1.39],
   ].map(([w, h, src, z, y]) => {
-    const f = frame(w, h, './assets/' + src + '.webp'); f.position.set(-z, y, 0); photos.add(f); return f;
+    const f = frame(w, h, './' + src + '.webp'); f.position.set(-z, y, 0); photos.add(f); return f;
   });
   add('photography', photos, (t, it) => hung.forEach((f, i) => { f.rotation.z = Math.sin(t * 0.6 + i * 2) * 0.01 * (1 + it.k * 2); }), 0);
   // The degree hangs beside the shelves.
